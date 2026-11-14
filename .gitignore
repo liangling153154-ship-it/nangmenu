@@ -5,7 +5,7 @@
 !index.html
 !assets/
 
-# Trong assets/ chi giu anh ma index.html tham chieu (45 anh)
+# Trong assets/ chi giu anh ma index.html tham chieu (46 anh)
 assets/*
 !assets/ame-cam.png
 !assets/americano.png
@@ -41,6 +41,7 @@ assets/*
 !assets/sinh-to-xoai-glass.png
 !assets/sketch-nang-new.png
 !assets/sua-chua-chanh-leo-glass.png
+!assets/sua-tuoi-hat-de-nuong.png
 !assets/sua-tuoi-mat-gung-nong.png
 !assets/sua-tuoi-tran-chau.png
 !assets/tra-dao-atiso-glass.png
