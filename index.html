@@ -389,7 +389,14 @@
   @media print {
     html, body { background: var(--paper); }
     .menu-wrapper { padding: 0; }
-    .menu-board { box-shadow: none; }
+    .menu-board {
+      box-shadow: none;
+      /* Bảng dựng theo quy ước 10px = 1mm, nhưng CSS coi 1px = 0.2646mm,
+         nên ở tỉ lệ 1:1 bảng rộng tới 1323mm và tràn thành nhiều trang.
+         zoom 0.37795 đưa 5000×3530px về đúng 500×353mm, vừa khít 1 trang.
+         Dùng zoom (không dùng transform) để hộp bố cục co lại theo. */
+      zoom: 0.37795;
+    }
   }
 </style>
 </head>
@@ -449,10 +456,10 @@
                   <span class="name-en" lang="en">Bac Xiu</span>
                   <span class="price">35</span>
                 </div>
-                <!-- Cà phê muối — tách khỏi Bạc sỉu, chờ ảnh thật -->
+                <!-- Cà phê muối — tách khỏi Bạc sỉu -->
                 <div class="product">
                   <div class="shot">
-                    <div class="ph-shot" style="width:223px; height:290px;">Chờ ảnh</div>
+                    <img src="assets/ca-phe-muoi.png" alt="Cà phê muối" width="1024" height="1536" style="width:194px; height:291px; border-radius:14px;">
                   </div>
                   <span class="name">Cà phê muối</span>
                   <span class="name-en" lang="en">Salted Coffee</span>
@@ -515,10 +522,10 @@
                   <span class="name-en" lang="en">Americano</span>
                   <span class="price">35</span>
                 </div>
-                <!-- Ame cam — cạnh Americano, chờ ảnh thật -->
+                <!-- Ame cam — cạnh Americano -->
                 <div class="product">
                   <div class="shot">
-                    <div class="ph-shot" style="width:236px; height:315px;">Chờ ảnh</div>
+                    <img src="assets/ame-cam.png" alt="Ame cam" width="1254" height="1254" style="width:280px; height:280px; border-radius:14px;">
                   </div>
                   <span class="name">Ame cam</span>
                   <span class="name-en" lang="en">Orange Americano</span>
@@ -716,7 +723,7 @@
               </div>
               <div class="product">
                 <div class="shot">
-                  <div class="ph-shot" style="width:230px; height:244px;">Chờ ảnh</div>
+                  <img src="assets/sua-tuoi-mat-gung-nong.png" alt="Sữa tươi mật gừng nóng" width="1254" height="1254" style="width:244px; height:244px; border-radius:14px;">
                 </div>
                 <span class="name">Sữa tươi mật gừng<br>nóng</span>
                 <span class="name-en" lang="en">Hot Ginger Honey Milk</span>
@@ -889,7 +896,7 @@
             </div>
             <div class="product">
               <div class="shot">
-                <div class="ph-shot" style="width:230px; height:310px;">Chờ ảnh</div>
+                <img src="assets/nuoc-dua-hat-sen.png" alt="Nước dừa hạt sen" width="1254" height="1254" style="width:290px; height:290px; border-radius:14px;">
               </div>
               <span class="name">Nước dừa<br>hạt sen</span>
               <span class="name-en" lang="en">Coconut Lotus Seed Water</span>
