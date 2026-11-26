@@ -104,6 +104,8 @@
   --card-muted:  #5a5347;                 /* tên tiếng Anh + nhãn vị (≈ 6.4:1) */
   --card-price:  #944e18;                 /* giá đồng cháy (≈ 5.5:1) */
   --card-rule:   rgba(11, 61, 68, .14);   /* kẻ mảnh chân thẻ */
+  --card-opt-bg:   rgba(148, 78, 24, .07);/* nền tùy chọn làm nóng */
+  --card-opt-line: rgba(148, 78, 24, .24);/* viền mảnh tùy chọn làm nóng */
 
   /* --- Nền ngoài màn hình xem --- */
   --stage-bg:    #1c2325;
@@ -127,6 +129,8 @@
   --fs-story:      26px;   /* chuyện ngắn trên thẻ (7.4pt) */
   --fs-tag:        21px;   /* nhãn hương vị trên thẻ (6.0pt) */
   --fs-price:      42px;   /* giá món (11.9pt) */
+  --fs-option:     22px;   /* tùy chọn làm nóng (6.2pt) */
+  --fs-opt-price:  25px;   /* phụ phí tùy chọn (7.1pt) */
   --fs-footer:     23px;   /* chân trang (6.5pt) */
 
   /* --- Nhịp khoảng cách & hình học (bội số của 4 / 8) --- */
@@ -485,8 +489,14 @@ body {
 
 .dish-footer {
   margin-top: auto;
-  padding-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid var(--card-rule);
+  display: flex;
+  flex-direction: column;
+  row-gap: 12px;
+}
+
+.dish-price-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -511,6 +521,50 @@ body {
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--card-price);
+}
+
+.dish-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 12px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: var(--card-opt-bg);
+  border: 1px solid var(--card-opt-line);
+}
+
+.dish-option-label {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-option);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--card-ink);
+}
+
+.od-icon--warm {
+  --od-icon-size: 22px;
+  color: var(--card-price);
+}
+
+.dish-option-en {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--card-muted);
+}
+
+.dish-option-price {
+  flex: none;
+  font-family: var(--font-num);
+  font-size: var(--fs-opt-price);
+  font-weight: 700;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--card-price);
 }
@@ -669,8 +723,21 @@ body {
               <div class="dish-accent" aria-hidden="true"></div>
               <p class="dish-story">Cà phê ủ đậm hòa lớp kem hạt dẻ rang thơm bùi, hậu ngọt dịu kéo dài.</p>
               <div class="dish-footer">
-                <span class="dish-tag">Đậm vị · Bùi thơm</span>
-                <span class="dish-price od-nowrap">55K</span>
+                <div class="dish-price-row">
+                  <span class="dish-tag">Đậm vị · Bùi thơm</span>
+                  <span class="dish-price od-nowrap">55K</span>
+                </div>
+                <div class="dish-option">
+                  <span class="dish-option-label">
+                    <svg class="od-icon od-icon--warm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                      <path d="M12 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                      <path d="M17 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                    </svg>
+                    Làm nóng · <em class="dish-option-en">Hot</em>
+                  </span>
+                  <span class="dish-option-price od-nowrap">+5K</span>
+                </div>
               </div>
             </div>
           </article>
@@ -686,8 +753,21 @@ body {
               <div class="dish-accent" aria-hidden="true"></div>
               <p class="dish-story">Matcha Nhật đánh mịn phủ trên nền sữa hạt dẻ béo bùi, êm dịu vị trà xanh.</p>
               <div class="dish-footer">
-                <span class="dish-tag">Êm dịu · Béo thơm</span>
-                <span class="dish-price od-nowrap">60K</span>
+                <div class="dish-price-row">
+                  <span class="dish-tag">Êm dịu · Béo thơm</span>
+                  <span class="dish-price od-nowrap">60K</span>
+                </div>
+                <div class="dish-option">
+                  <span class="dish-option-label">
+                    <svg class="od-icon od-icon--warm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                      <path d="M12 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                      <path d="M17 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                    </svg>
+                    Làm nóng · <em class="dish-option-en">Hot</em>
+                  </span>
+                  <span class="dish-option-price od-nowrap">+5K</span>
+                </div>
               </div>
             </div>
           </article>
@@ -732,8 +812,10 @@ body {
               <div class="dish-accent" aria-hidden="true"></div>
               <p class="dish-story">Trà hổ phách thanh nhẹ quyện vị chua dịu từ quả mác kham tươi mát lành.</p>
               <div class="dish-footer">
-                <span class="dish-tag">Thanh trà · Dịu mát</span>
-                <span class="dish-price od-nowrap">50K</span>
+                <div class="dish-price-row">
+                  <span class="dish-tag">Thanh trà · Dịu mát</span>
+                  <span class="dish-price od-nowrap">50K</span>
+                </div>
               </div>
             </div>
           </article>
@@ -749,8 +831,10 @@ body {
               <div class="dish-accent" aria-hidden="true"></div>
               <p class="dish-story">Ép tươi giữ trọn hương quả núi đá chua thanh, hậu ngọt mát dần nơi cổ họng.</p>
               <div class="dish-footer">
-                <span class="dish-tag">Ép tươi · Giải nhiệt</span>
-                <span class="dish-price od-nowrap">45K</span>
+                <div class="dish-price-row">
+                  <span class="dish-tag">Ép tươi · Giải nhiệt</span>
+                  <span class="dish-price od-nowrap">45K</span>
+                </div>
               </div>
             </div>
           </article>
