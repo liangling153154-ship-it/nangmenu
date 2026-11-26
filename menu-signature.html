@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NÂNG CAFE — Signature Menu (A4 dọc)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bitter:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+
+<style>
+/* OD-LAYOUT-PRIMITIVES v1 — structure only: display, flex/grid, overflow, wrapping, ratio, geometry.
+   Put this @layer first; product CSS outside the layer wins ordinary layout rules.
+   Native hidden and closed-dialog states take precedence over component display rules. */
+@layer od-layout {
+  [hidden]:not([hidden="until-found" i]) { display: none !important; }
+  dialog:not([open]) { display: none !important; }
+
+  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+
+  /* containers */
+  .od-stack   { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+  .od-row     { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+  .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
+  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+  .od-fill    { flex: 1 1 0; min-width: 0; }
+  .od-fixed   { flex: none; }
+  .od-grid    { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
+
+  /* stacked information: each piece is its own line — never sibling inline spans */
+  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+  .od-tile { display: grid; grid-template-rows: auto 1fr; }
+  :where(.od-tile) > :where(*) { display: block; }
+
+  /* media keeps its intrinsic ratio by default; never a distorted or cropped
+     cover by accident. height:auto lets the ratio win over an <img height="…">
+     attribute. Cropping to a uniform box is an explicit opt-in: set --od-ratio
+     AND add .od-media-cover together (per the core rule, only where a crop is
+     deliberate — tile thumbs, decorative fills — never on full-frame content). */
+  .od-media { display: block; width: 100%; height: auto; aspect-ratio: var(--od-ratio, auto); }
+  .od-media-cover { object-fit: cover; }
+
+  /* functional inline SVG icons opt into bounded geometry; content SVGs keep their own */
+  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
+
+  /* data text only — authored copy is rewritten to its budget instead */
+  .od-truncate { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .od-clamp-2, .od-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .od-clamp-2 { -webkit-line-clamp: 2; }
+  .od-clamp-3 { -webkit-line-clamp: 3; }
+  .od-lines-2 { min-height: calc(2 * 1.4em); }   /* block-level reservation for a shared baseline */
+  .od-nowrap  { white-space: nowrap; }           /* 数字+单位 · 价格+起 · 日期+星期 */
+  .od-keep    { word-break: keep-all; overflow-wrap: anywhere; } /* CJK labels break at spaces / <wbr> first */
+
+  /* screen skeleton (optional): bars take their own space, the middle scrolls — no padding guessed for chrome */
+  .od-screen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+  .od-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+
+  /* horizontal rail: the next item peeks at the edge; trailing room survives overflow */
+  .od-rail { display: flex; gap: var(--od-gap, 8px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+             padding-inline: var(--od-rail-pad, 16px); scroll-padding-inline: var(--od-rail-pad, 16px); }
+  .od-rail::-webkit-scrollbar { display: none; }
+  :where(.od-rail) > :where(*) { flex: none; scroll-snap-align: start; }
+  :where(.od-rail) > :where(:last-child) { margin-inline-end: var(--od-rail-pad, 16px); }
+
+  .od-spacer { flex: none; visibility: hidden; pointer-events: none; }
+  .od-touch  { min-width: 44px; min-height: 44px; }
+}
+:root [hidden]:where(:not([hidden="until-found" i])) { display: none; }
+/* /OD-LAYOUT-PRIMITIVES v1 */
+</style>
+
+<style>
+/* ==========================================================
+   NÂNG CAFE — SIGNATURE MENU (ĐỘC LẬP)
+   Khổ in: A4 dọc 210 × 297 mm · quy ước 10px = 1mm → 2100 × 2970 px
+
+   Định hướng thị giác:
+   Đảo sắc độ so với menu cơ bản (index.html — nền giấy kem sáng):
+   dùng nền xanh teal đậm đặc trưng của Nâng (#0b3d44) làm mặt trang,
+   viền vàng đồng mảnh, điểm nhấn cam (#f2a05c) và 4 thẻ món giấy kem
+   sáng (#f6eddd) có độ tương phản cao, bố cục tạp chí 2 chương cân đối
+   (01 Hạt dẻ Cao Bằng · 02 Mác kham rừng đá — mỗi chương 2 món).
+
+   Toàn bộ bảng màu, bộ chữ, thang cỡ chữ và nhịp khoảng cách tập trung
+   trong :root để dễ chỉnh sửa sau này.
+   ========================================================== */
+
+:root {
+  /* --- Bảng màu thương hiệu đảo sắc độ --- */
+  --teal-deep:   #0b3d44;                 /* nền mặt trang chủ đạo */
+  --teal-frame:  #083036;                 /* viền bóng nhẹ dưới thẻ */
+  --paper:       #f6eddd;                 /* nền thẻ món + chữ chính trên teal (≈ 10.7:1) */
+  --paper-soft:  #e0d5c3;                 /* chữ đoạn dẫn trên teal (≈ 8.3:1) */
+  --gold:        #e5b978;                 /* vàng đồng sáng: nhãn, tiêu đề phụ trên teal (≈ 6.9:1) */
+  --gold-line:   rgba(229, 185, 120, .36);/* đường kẻ mảnh và khung viền trang */
+  --gold-soft:   rgba(229, 185, 120, .20);/* viền ảnh hero */
+  --orange:      #f2a05c;                 /* cam Nâng: chấm tròn số chương, vạch nhấn */
+
+  /* --- Màu chữ trên thẻ giấy kem (#f6eddd) --- */
+  --card-ink:    #0b3d44;                 /* tên món (≈ 10.7:1) */
+  --card-body:   #243e43;                 /* câu chuyện ngắn (≈ 9.3:1) */
+  --card-muted:  #5a5347;                 /* tên tiếng Anh + nhãn vị (≈ 6.4:1) */
+  --card-price:  #944e18;                 /* giá đồng cháy (≈ 5.5:1) */
+  --card-rule:   rgba(11, 61, 68, .14);   /* kẻ mảnh chân thẻ */
+
+  /* --- Nền ngoài màn hình xem --- */
+  --stage-bg:    #1c2325;
+
+  /* --- Bộ chữ (tiếng Việt đầy đủ dấu) --- */
+  --font-display: 'Fraunces', 'Source Serif 4', Georgia, serif;
+  --font-serif:   'Source Serif 4', Georgia, serif;
+  --font-sans:    'Be Vietnam Pro', system-ui, sans-serif;
+  --font-num:     'Bitter', Georgia, serif;
+
+  /* --- Thang chữ A4 in (10px = 1mm; 1pt ≈ 3.53px) --- */
+  --fs-kicker:     24px;   /* nhãn in hoa (6.8pt) */
+  --fs-masthead:   64px;   /* tiêu đề lớn ĐẶC BIỆT CỦA NÂNG (18.1pt) */
+  --fs-mast-sub:   28px;   /* phụ đề đầu trang (7.9pt) */
+  --fs-num:        28px;   /* số chương trong chấm cam */
+  --fs-chapter:    62px;   /* tên chương nguyên liệu (17.6pt) */
+  --fs-poetic:     34px;   /* câu dẫn nghiêng (9.6pt) */
+  --fs-intro:      28px;   /* đoạn giới thiệu nguyên liệu (7.9pt) */
+  --fs-dish:       40px;   /* tên món tiếng Việt (11.3pt) */
+  --fs-dish-en:    25px;   /* tên tiếng Anh nghiêng (7.1pt) */
+  --fs-story:      26px;   /* chuyện ngắn trên thẻ (7.4pt) */
+  --fs-tag:        21px;   /* nhãn hương vị trên thẻ (6.0pt) */
+  --fs-price:      42px;   /* giá món (11.9pt) */
+  --fs-footer:     23px;   /* chân trang (6.5pt) */
+
+  /* --- Nhịp khoảng cách & hình học (bội số của 4 / 8) --- */
+  --pad-top:       88px;
+  --pad-x:         88px;
+  --pad-bottom:    80px;
+  --frame-inset:   32px;
+  --logo-w:       236px;   /* tỉ lệ gốc 673:330 → cao 116px */
+  --num-size:      60px;
+  --hero-w:       810px;   /* tỉ lệ gốc 3:2 → cao 540px */
+  --hero-gap:      64px;
+  --chapter-gap:   52px;
+  --card-gap:      44px;
+  --card-pad:      26px;
+  --card-radius:   24px;
+  --shot-w:       444px;   /* tỉ lệ gốc 2320:2160 → cao 413px */
+  --shot-radius:   14px;
+  --art-opacity:   .14;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--stage-bg);
+  font-family: var(--font-sans);
+  color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---------- Khung xem trên màn hình (tự co vừa mọi bề ngang, kể cả 375px) ---------- */
+.stage {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 24px 64px;
+  overflow-x: hidden;
+}
+
+.board-scaler {
+  width:  calc(2100px * var(--fit, 1));
+  height: calc(2970px * var(--fit, 1));
+  flex: none;
+}
+
+.board {
+  position: relative;
+  width: 2100px;
+  height: 2970px;
+  transform: scale(var(--fit, 1));
+  transform-origin: top left;
+  background: var(--teal-deep);
+  color: var(--paper);
+  padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  display: grid;
+  grid-template-rows: auto 1fr auto 1fr auto;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, .48);
+  overflow: clip;
+}
+
+/* Khung viền mảnh vàng đồng ôm trọn mặt giấy A4 — tạo cảm giác ấn phẩm đặc biệt */
+.board::before {
+  content: "";
+  position: absolute;
+  inset: var(--frame-inset);
+  border: 1.5px solid var(--gold-line);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ---------- 1. Đầu trang (Masthead) ---------- */
+.masthead {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 48px;
+  padding-bottom: 40px;
+  border-bottom: 1.5px solid var(--gold-line);
+}
+
+.brand-mark {
+  flex: none;
+  line-height: 0;
+}
+
+.brand-logo {
+  display: block;
+  width: var(--logo-w);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 673 / 330;
+  object-fit: contain;
+}
+
+.masthead-copy {
+  display: grid;
+  justify-items: end;
+  row-gap: 10px;
+  text-align: right;
+}
+
+.masthead-kicker {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-kicker);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.masthead-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--fs-masthead);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+}
+
+.masthead-sub {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-mast-sub);
+  line-height: 1.3;
+  color: var(--paper-soft);
+}
+
+/* ---------- 2. Hai chương nguyên liệu Cao Bằng ---------- */
+.chapter {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  row-gap: var(--chapter-gap);
+  padding-block: 36px;
+}
+
+.chapter-intro,
+.cards {
+  position: relative;
+  z-index: 2;
+}
+
+/* Nét vẽ thực vật in chìm ở góc ngoài chương, không chạm vào chữ hay thẻ */
+.chapter-art {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  max-width: none;
+  height: auto;
+  opacity: var(--art-opacity);
+  pointer-events: none;
+}
+
+.chapter-art--hat-de {
+  top: -12px;
+  right: -128px;
+  width: 310px;
+}
+
+.chapter-art--mac-kham {
+  top: -18px;
+  left: -136px;
+  width: 360px;
+}
+
+/* Dải mở đầu chương: ảnh nguyên liệu 3:2 đứng cạnh lời kể (đảo vế giữa 01 và 02) */
+.chapter-intro {
+  display: grid;
+  grid-template-columns: var(--hero-w) minmax(0, 1fr);
+  column-gap: var(--hero-gap);
+  align-items: center;
+}
+
+.chapter--reverse .chapter-intro {
+  grid-template-columns: minmax(0, 1fr) var(--hero-w);
+}
+
+.chapter--reverse .chapter-hero {
+  order: 2;
+}
+
+.chapter--reverse .chapter-story {
+  order: 1;
+}
+
+.chapter-hero {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold-soft);
+  background: var(--teal-frame);
+}
+
+.chapter-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.chapter-story {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.chapter-eyebrow {
+  display: flex;
+  align-items: center;
+  column-gap: 20px;
+}
+
+.chapter-num {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--num-size);
+  height: var(--num-size);
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--teal-deep);
+  font-family: var(--font-sans);
+  font-size: var(--fs-num);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-kicker {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-kicker);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.chapter-name {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: var(--fs-chapter);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.015em;
+  color: var(--paper);
+}
+
+.chapter-poetic {
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-poetic);
+  line-height: 1.32;
+  color: var(--gold);
+}
+
+.chapter-desc {
+  margin-top: 18px;
+  max-width: 960px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-intro);
+  font-weight: 400;
+  line-height: 1.56;
+  color: var(--paper-soft);
+}
+
+/* ---------- 3. Thẻ món nổi bật (giấy kem sáng trên nền teal đậm) ---------- */
+.cards {
+  --od-cols: 2;
+  --od-gap: var(--card-gap);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: var(--shot-w) minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: stretch;
+  background: var(--paper);
+  color: var(--card-ink);
+  border-radius: var(--card-radius);
+  padding: var(--card-pad);
+  box-shadow: 0 16px 36px rgba(4, 24, 28, .34);
+}
+
+.card-media {
+  align-self: center;
+  border-radius: var(--shot-radius);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.card-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2320 / 2160;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-block: 8px 4px;
+}
+
+.dish-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-dish);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: 0.005em;
+  color: var(--card-ink);
+}
+
+.dish-en {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs-dish-en);
+  line-height: 1.28;
+  color: var(--card-muted);
+}
+
+.dish-accent {
+  width: 52px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--orange);
+  margin: 20px 0 18px;
+}
+
+.dish-story {
+  font-family: var(--font-sans);
+  font-size: var(--fs-story);
+  font-weight: 400;
+  line-height: 1.54;
+  color: var(--card-body);
+}
+
+.dish-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--card-rule);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+
+.dish-tag {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-tag);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--card-muted);
+}
+
+.dish-price {
+  flex: none;
+  font-family: var(--font-num);
+  font-size: var(--fs-price);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--card-price);
+}
+
+/* ---------- 4. Đường phân chương mảnh ---------- */
+.chapter-divider {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  column-gap: 24px;
+  margin-block: 8px;
+}
+
+.chapter-divider::before,
+.chapter-divider::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1.5px;
+  background: var(--gold-line);
+}
+
+.divider-mark {
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--orange);
+  transform: rotate(45deg);
+}
+
+/* ---------- 5. Chân trang mảnh ---------- */
+.board-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 32px;
+  padding-top: 32px;
+  border-top: 1.5px solid var(--gold-line);
+}
+
+.footer-brand,
+.footer-hours {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-footer);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.footer-brand {
+  color: var(--gold);
+}
+
+.footer-hours {
+  color: var(--paper-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Xem trên màn hình nhỏ (điện thoại) ---------- */
+@media (max-width: 600px) {
+  .stage {
+    padding: 16px 12px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Chuẩn in A4 dọc 1 trang không lề ----------
+   2100px → 210mm, hệ số thu nhỏ khi in: 210 / 25.4 * 96 / 2100 = 0.377953 */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .stage {
+    display: block;
+    padding: 0;
+    overflow: visible;
+  }
+  .board-scaler {
+    width: 210mm;
+    height: 297mm;
+    overflow: hidden;
+  }
+  .board {
+    transform: scale(0.377953);
+    transform-origin: top left;
+    box-shadow: none;
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="stage">
+  <div class="board-scaler">
+    <div class="board">
+
+      <!-- ============ ĐẦU TRANG ============ -->
+      <header class="masthead">
+        <div class="brand-mark">
+          <img class="brand-logo" src="assets/logo-nang-cafe-reverse.png" width="673" height="330"
+               alt="Logo Nâng Cafe">
+        </div>
+        <div class="masthead-copy">
+          <span class="masthead-kicker">Signature · Menu riêng</span>
+          <h1 class="masthead-title">ĐẶC BIỆT CỦA NÂNG</h1>
+          <p class="masthead-sub">Tuyển chọn theo mùa từ Cao Bằng · Giá tính theo nghìn đồng</p>
+        </div>
+      </header>
+
+      <!-- ============ CHƯƠNG 01 — HẠT DẺ CAO BẰNG (2 MÓN) ============ -->
+      <section class="chapter" aria-labelledby="chapter-01-title">
+        <img class="chapter-art chapter-art--hat-de" src="assets/lineart-hat-de.png" width="724" height="639"
+             alt="" aria-hidden="true">
+
+        <div class="chapter-intro">
+          <div class="chapter-hero">
+            <img class="od-media" src="assets/hero-chestnut-feature.png" width="1350" height="900"
+                 alt="Hạt dẻ Cao Bằng vỏ nâu bóng đổ tràn từ chiếc giỏ tre đan">
+          </div>
+          <div class="chapter-story">
+            <div class="chapter-eyebrow">
+              <span class="chapter-num" aria-hidden="true">01</span>
+              <span class="chapter-kicker">Nguyên liệu bản địa · Mùa thu</span>
+            </div>
+            <h2 class="chapter-name" id="chapter-01-title">HẠT DẺ CAO BẰNG</h2>
+            <p class="chapter-poetic">Hương bùi ấm mộc mạc của núi rừng.</p>
+            <p class="chapter-desc">Hạt dẻ rang thơm, xay mịn thành lớp nền béo dịu — nâng trọn chiều sâu và độ êm cho từng ly cà phê và matcha của Nâng.</p>
+          </div>
+        </div>
+
+        <div class="cards od-grid">
+          <article class="card">
+            <div class="card-media">
+              <img class="od-media" src="assets/shot-chestnut-coffee.png" width="2320" height="2160"
+                   alt="Ly Cà phê hạt dẻ đá phân tầng giữa lớp kem sữa hạt dẻ và cà phê nâu">
+            </div>
+            <div class="card-body">
+              <h3 class="dish-name">Cà phê hạt dẻ</h3>
+              <p class="dish-en">Chestnut Coffee</p>
+              <div class="dish-accent" aria-hidden="true"></div>
+              <p class="dish-story">Cà phê ủ đậm hòa lớp kem hạt dẻ rang thơm bùi, hậu ngọt dịu kéo dài.</p>
+              <div class="dish-footer">
+                <span class="dish-tag">Đậm vị · Bùi thơm</span>
+                <span class="dish-price od-nowrap">55K</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media">
+              <img class="od-media" src="assets/shot-chestnut-matcha.png" width="2320" height="2160"
+                   alt="Ly Matcha hạt dẻ với lớp matcha xanh mịn trên nền sữa hạt dẻ">
+            </div>
+            <div class="card-body">
+              <h3 class="dish-name">Matcha hạt dẻ</h3>
+              <p class="dish-en">Chestnut Matcha</p>
+              <div class="dish-accent" aria-hidden="true"></div>
+              <p class="dish-story">Matcha Nhật đánh mịn phủ trên nền sữa hạt dẻ béo bùi, êm dịu vị trà xanh.</p>
+              <div class="dish-footer">
+                <span class="dish-tag">Êm dịu · Béo thơm</span>
+                <span class="dish-price od-nowrap">60K</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ ĐƯỜNG PHÂN CHƯƠNG ============ -->
+      <div class="chapter-divider" aria-hidden="true">
+        <span class="divider-mark"></span>
+      </div>
+
+      <!-- ============ CHƯƠNG 02 — MÁC KHAM RỪNG ĐÁ (2 MÓN) ============ -->
+      <section class="chapter chapter--reverse" aria-labelledby="chapter-02-title">
+        <img class="chapter-art chapter-art--mac-kham" src="assets/lineart-mac-kham.png" width="967" height="829"
+             alt="" aria-hidden="true">
+
+        <div class="chapter-intro">
+          <div class="chapter-hero">
+            <img class="od-media" src="assets/hero-mac-kham.png" width="1500" height="1000"
+                 alt="Quả mác kham vỏ xanh trong đựng trong bát thuỷ tinh bên cành lá tươi">
+          </div>
+          <div class="chapter-story">
+            <div class="chapter-eyebrow">
+              <span class="chapter-num" aria-hidden="true">02</span>
+              <span class="chapter-kicker">Quả rừng Cao Bằng · Thanh mát</span>
+            </div>
+            <h2 class="chapter-name" id="chapter-02-title">MÁC KHAM RỪNG ĐÁ</h2>
+            <p class="chapter-poetic">Chua thanh dịu nhẹ, hậu ngọt sâu.</p>
+            <p class="chapter-desc">Quả mác kham sườn núi đá mang sắc vàng trong và vị chua mát tự nhiên, đánh thức vị giác một cách trong trẻo và sảng khoái.</p>
+          </div>
+        </div>
+
+        <div class="cards od-grid">
+          <article class="card">
+            <div class="card-media">
+              <img class="od-media" src="assets/shot-mac-kham-tea.png" width="2320" height="2160"
+                   alt="Ly Trà mác kham đá màu hổ phách sáng">
+            </div>
+            <div class="card-body">
+              <h3 class="dish-name">Trà mác kham</h3>
+              <p class="dish-en">Mác Kham Tea</p>
+              <div class="dish-accent" aria-hidden="true"></div>
+              <p class="dish-story">Trà hổ phách thanh nhẹ quyện vị chua dịu từ quả mác kham tươi mát lành.</p>
+              <div class="dish-footer">
+                <span class="dish-tag">Thanh trà · Dịu mát</span>
+                <span class="dish-price od-nowrap">50K</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media">
+              <img class="od-media" src="assets/shot-mac-kham-juice.png" width="2320" height="2160"
+                   alt="Ly Nước ép mác kham màu vàng chanh mát lạnh">
+            </div>
+            <div class="card-body">
+              <h3 class="dish-name">Nước ép mác kham</h3>
+              <p class="dish-en">Mác Kham Juice</p>
+              <div class="dish-accent" aria-hidden="true"></div>
+              <p class="dish-story">Ép tươi giữ trọn hương quả núi đá chua thanh, hậu ngọt mát dần nơi cổ họng.</p>
+              <div class="dish-footer">
+                <span class="dish-tag">Ép tươi · Giải nhiệt</span>
+                <span class="dish-price od-nowrap">45K</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ CHÂN TRANG ============ -->
+      <footer class="board-footer">
+        <span class="footer-brand">Nâng Cafe · Hương vị bản địa Cao Bằng</span>
+        <span class="footer-hours od-nowrap">Mở cửa 7:00 — 22:00</span>
+      </footer>
+
+    </div>
+  </div>
+</main>
+
+<script>
+/* Tự thu nhỏ bảng A4 cho vừa bề ngang khung nhìn, không đổi tỉ lệ nội bộ
+   và không gây cuộn ngang trên mọi kích thước màn hình (từ 375px trở lên). */
+(function () {
+  var root = document.documentElement;
+  function fit() {
+    var pad = window.innerWidth <= 600 ? 24 : 48;
+    var avail = Math.max(240, window.innerWidth - pad);
+    root.style.setProperty('--fit', Math.min(1, avail / 2100));
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>

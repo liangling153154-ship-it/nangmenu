@@ -1,8 +1,9 @@
-# Repo chi xuat ban menu 15-09 lam index + anh no dung.
+# Repo xuat ban menu co ban (index.html) + menu Signature (menu-signature.html) + anh chung dung.
 # Cach lam: bo tat ca, roi mo lai dung nhung gi can deploy.
 /*
 !.gitignore
 !index.html
+!menu-signature.html
 !assets/
 
 # Trong assets/ chi giu anh ma index.html tham chieu (46 anh)
@@ -53,3 +54,14 @@ assets/*
 !assets/tra-sua-ca-phe.png
 !assets/tra-sua-hat-de.png
 !assets/tra-vai-man-tam-hoa-glass.png
+
+# Anh dung cho menu-signature.html (9 anh)
+!assets/hero-chestnut-feature.png
+!assets/hero-mac-kham.png
+!assets/lineart-hat-de.png
+!assets/lineart-mac-kham.png
+!assets/logo-nang-cafe-reverse.png
+!assets/shot-chestnut-coffee.png
+!assets/shot-chestnut-matcha.png
+!assets/shot-mac-kham-juice.png
+!assets/shot-mac-kham-tea.png
