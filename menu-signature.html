@@ -79,9 +79,9 @@
    Định hướng thị giác:
    Đảo sắc độ so với menu cơ bản (index.html — nền giấy kem sáng):
    dùng nền xanh teal đậm đặc trưng của Nâng (#0b3d44) làm mặt trang,
-   viền vàng đồng mảnh, điểm nhấn cam (#f2a05c) và 4 thẻ món giấy kem
+   viền vàng đồng mảnh, điểm nhấn cam (#f2a05c) và 5 thẻ món giấy kem
    sáng (#f6eddd) có độ tương phản cao, bố cục tạp chí 2 chương cân đối
-   (01 Hạt dẻ Cao Bằng · 02 Mác kham rừng đá — mỗi chương 2 món).
+   (01 Hạt dẻ Cao Bằng — 2 món · 02 Mác kham rừng đá — 3 món).
 
    Toàn bộ bảng màu, bộ chữ, thang cỡ chữ và nhịp khoảng cách tập trung
    trong :root để dễ chỉnh sửa sau này.
@@ -140,7 +140,7 @@
   --frame-inset:   32px;
   --logo-w:       236px;   /* tỉ lệ gốc 673:330 → cao 116px */
   --num-size:      64px;
-  --hero-w:       780px;   /* tỉ lệ gốc 3:2 → cao 520px */
+  --hero-w:       860px;   /* tỉ lệ gốc 3:2 → cao 573px */
   --hero-gap:      56px;
   --chapter-gap:   44px;
   --card-gap:      40px;
@@ -416,6 +416,19 @@ body {
 .cards {
   --od-cols: 2;
   --od-gap: var(--card-gap);
+}
+
+/* Chương ba món: giữ nguyên cấu tạo thẻ, chỉ thu ô ảnh và cỡ tên món
+   cho vừa cột hẹp hơn; tên món luôn chừa sẵn 2 dòng để cả hàng thẳng nhịp. */
+.cards--trio {
+  --od-cols: 3;
+  --shot-w: 260px;
+  --fs-dish: 40px;
+  --fs-dish-en: 28px;
+}
+
+.cards--trio .dish-name {
+  min-height: calc(2 * 1.14em);
 }
 
 .card {
@@ -708,7 +721,7 @@ body {
             </div>
             <h2 class="chapter-name" id="chapter-01-title">HẠT DẺ CAO BẰNG</h2>
             <p class="chapter-poetic">Hương bùi ấm mộc mạc của núi rừng.</p>
-            <p class="chapter-desc">Hạt dẻ rang thơm, xay mịn thành lớp nền béo dịu — nâng trọn chiều sâu và độ êm cho từng ly cà phê và matcha của Nâng.</p>
+            <p class="chapter-desc">Hạt dẻ rang xay mịn, nền béo bùi cho cà phê và matcha.</p>
           </div>
         </div>
 
@@ -722,7 +735,7 @@ body {
               <h3 class="dish-name">Cà phê hạt dẻ</h3>
               <p class="dish-en">Chestnut Coffee</p>
               <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Cà phê robusta cao cấp hòa lớp kem hạt dẻ rang thơm bùi, hậu ngọt dịu kéo dài.</p>
+              <p class="dish-story">Robusta đậm vị quyện kem hạt dẻ rang, hậu ngọt dịu.</p>
               <div class="dish-footer">
                 <div class="dish-price-row">
                   <span class="dish-tag">Đậm vị · Bùi thơm</span>
@@ -752,7 +765,7 @@ body {
               <h3 class="dish-name">Matcha hạt dẻ</h3>
               <p class="dish-en">Chestnut Matcha</p>
               <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Matcha cao cấp đánh mịn phủ trên nền sữa hạt dẻ béo bùi, êm dịu vị trà xanh.</p>
+              <p class="dish-story">Matcha đánh mịn trên nền sữa hạt dẻ béo bùi.</p>
               <div class="dish-footer">
                 <div class="dish-price-row">
                   <span class="dish-tag">Êm dịu · Béo thơm</span>
@@ -780,7 +793,7 @@ body {
         <span class="divider-mark"></span>
       </div>
 
-      <!-- ============ CHƯƠNG 02 — MÁC KHAM RỪNG ĐÁ (2 MÓN) ============ -->
+      <!-- ============ CHƯƠNG 02 — MÁC KHAM RỪNG ĐÁ (3 MÓN) ============ -->
       <section class="chapter chapter--reverse" aria-labelledby="chapter-02-title">
         <img class="chapter-art chapter-art--mac-kham" src="assets/lineart-mac-kham.png" width="967" height="829"
              alt="" aria-hidden="true">
@@ -797,11 +810,30 @@ body {
             </div>
             <h2 class="chapter-name" id="chapter-02-title">MÁC KHAM RỪNG ĐÁ</h2>
             <p class="chapter-poetic">Chua thanh dịu nhẹ, hậu ngọt sâu.</p>
-            <p class="chapter-desc">Quả mác kham sườn núi đá mang sắc vàng trong và vị chua mát tự nhiên, đánh thức vị giác một cách trong trẻo và sảng khoái.</p>
+            <p class="chapter-desc">Quả rừng chua thanh — vào cold brew, trà và nước ép.</p>
           </div>
         </div>
 
-        <div class="cards od-grid">
+        <div class="cards cards--trio od-grid">
+          <article class="card">
+            <div class="card-media">
+              <img class="od-media" src="assets/shot-mac-kham-coldbrew.png" width="2320" height="2160"
+                   alt="Ly Cold brew mác kham xếp lớp: cà phê ủ lạnh nâu sẫm trên nền nước mác kham vàng">
+            </div>
+            <div class="card-body">
+              <h3 class="dish-name">Cold brew mác kham</h3>
+              <p class="dish-en">Mác Kham Cold Brew</p>
+              <div class="dish-accent" aria-hidden="true"></div>
+              <p class="dish-story">Cà phê ủ lạnh xếp lớp trên nền mác kham chua thanh.</p>
+              <div class="dish-footer">
+                <div class="dish-price-row">
+                  <span class="dish-tag">Ủ lạnh</span>
+                  <span class="dish-price od-nowrap">50K</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
           <article class="card">
             <div class="card-media">
               <img class="od-media" src="assets/shot-mac-kham-tea.png" width="2320" height="2160"
@@ -811,10 +843,10 @@ body {
               <h3 class="dish-name">Trà mác kham</h3>
               <p class="dish-en">Mác Kham Tea</p>
               <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Trà mác kham dùng trà nhài thơm thanh nhẹ, quyện vị chua dịu từ quả mác kham tươi mát lành.</p>
+              <p class="dish-story">Trà nhài thơm nhẹ quyện vị chua dịu của mác kham.</p>
               <div class="dish-footer">
                 <div class="dish-price-row">
-                  <span class="dish-tag">Thanh trà · Dịu mát</span>
+                  <span class="dish-tag">Thanh mát</span>
                   <span class="dish-price od-nowrap">50K</span>
                 </div>
               </div>
@@ -830,10 +862,10 @@ body {
               <h3 class="dish-name">Nước ép mác kham</h3>
               <p class="dish-en">Mác Kham Juice</p>
               <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Ép tươi giữ trọn hương quả núi đá chua thanh, hậu ngọt mát dần nơi cổ họng.</p>
+              <p class="dish-story">Ép tươi, chua thanh, hậu ngọt mát dần.</p>
               <div class="dish-footer">
                 <div class="dish-price-row">
-                  <span class="dish-tag">Ép tươi · Giải nhiệt</span>
+                  <span class="dish-tag">Ép tươi</span>
                   <span class="dish-price od-nowrap">45K</span>
                 </div>
               </div>
