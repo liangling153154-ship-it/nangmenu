@@ -6,13 +6,15 @@
 !menu-signature.html
 !assets/
 
-# Trong assets/ chi giu anh ma index.html tham chieu (46 anh)
+# Trong assets/ chi giu anh ma index.html tham chieu (48 anh)
 assets/*
 !assets/ame-cam.png
 !assets/americano.png
 !assets/bac-siu.png
 !assets/banh-chuoi.png
+!assets/ca-phe-cot-dua.png
 !assets/ca-phe-den.png
+!assets/ca-phe-hanh-nhan.png
 !assets/ca-phe-muoi.png
 !assets/ca-phe-nau.png
 !assets/cacao-nong.png
