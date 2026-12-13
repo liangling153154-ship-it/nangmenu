@@ -117,36 +117,36 @@
   --font-num:     'Bitter', Georgia, serif;
 
   /* --- Thang chữ A4 in (10px = 1mm; 1pt ≈ 3.53px) --- */
-  --fs-kicker:     24px;   /* nhãn in hoa (6.8pt) */
-  --fs-masthead:   64px;   /* tiêu đề lớn ĐẶC BIỆT CỦA NÂNG (18.1pt) */
-  --fs-mast-sub:   28px;   /* phụ đề đầu trang (7.9pt) */
-  --fs-num:        28px;   /* số chương trong chấm cam */
-  --fs-chapter:    62px;   /* tên chương nguyên liệu (17.6pt) */
-  --fs-poetic:     34px;   /* câu dẫn nghiêng (9.6pt) */
-  --fs-intro:      28px;   /* đoạn giới thiệu nguyên liệu (7.9pt) */
-  --fs-dish:       40px;   /* tên món tiếng Việt (11.3pt) */
-  --fs-dish-en:    25px;   /* tên tiếng Anh nghiêng (7.1pt) */
-  --fs-story:      26px;   /* chuyện ngắn trên thẻ (7.4pt) */
-  --fs-tag:        21px;   /* nhãn hương vị trên thẻ (6.0pt) */
-  --fs-price:      42px;   /* giá món (11.9pt) */
-  --fs-option:     22px;   /* tùy chọn làm nóng (6.2pt) */
-  --fs-opt-price:  25px;   /* phụ phí tùy chọn (7.1pt) */
-  --fs-footer:     23px;   /* chân trang (6.5pt) */
+  --fs-kicker:     28px;   /* nhãn in hoa (7.9pt) */
+  --fs-masthead:   74px;   /* tiêu đề lớn ĐẶC BIỆT CỦA NÂNG (21.0pt) */
+  --fs-mast-sub:   33px;   /* phụ đề đầu trang (9.4pt) */
+  --fs-num:        32px;   /* số chương trong chấm cam */
+  --fs-chapter:    72px;   /* tên chương nguyên liệu (20.4pt) */
+  --fs-poetic:     40px;   /* câu dẫn nghiêng (11.3pt) */
+  --fs-intro:      34px;   /* đoạn giới thiệu nguyên liệu (9.6pt) */
+  --fs-dish:       48px;   /* tên món tiếng Việt (13.6pt) */
+  --fs-dish-en:    31px;   /* tên tiếng Anh nghiêng (8.8pt) */
+  --fs-story:      32px;   /* chuyện ngắn trên thẻ (9.1pt) */
+  --fs-tag:        25px;   /* nhãn hương vị trên thẻ (7.1pt) */
+  --fs-price:      52px;   /* giá món (14.7pt) */
+  --fs-option:     27px;   /* tùy chọn làm nóng (7.7pt) */
+  --fs-opt-price:  31px;   /* phụ phí tùy chọn (8.8pt) */
+  --fs-footer:     28px;   /* chân trang (7.9pt) */
 
   /* --- Nhịp khoảng cách & hình học (bội số của 4 / 8) --- */
-  --pad-top:       88px;
+  --pad-top:       80px;
   --pad-x:         88px;
-  --pad-bottom:    80px;
+  --pad-bottom:    72px;
   --frame-inset:   32px;
   --logo-w:       236px;   /* tỉ lệ gốc 673:330 → cao 116px */
-  --num-size:      60px;
-  --hero-w:       810px;   /* tỉ lệ gốc 3:2 → cao 540px */
-  --hero-gap:      64px;
-  --chapter-gap:   52px;
-  --card-gap:      44px;
+  --num-size:      64px;
+  --hero-w:       780px;   /* tỉ lệ gốc 3:2 → cao 520px */
+  --hero-gap:      56px;
+  --chapter-gap:   44px;
+  --card-gap:      40px;
   --card-pad:      26px;
   --card-radius:   24px;
-  --shot-w:       444px;   /* tỉ lệ gốc 2320:2160 → cao 413px */
+  --shot-w:       404px;   /* tỉ lệ gốc 2320:2160 → cao 376px */
   --shot-radius:   14px;
   --art-opacity:   .14;
 }
@@ -277,7 +277,7 @@ body {
   flex-direction: column;
   justify-content: center;
   row-gap: var(--chapter-gap);
-  padding-block: 36px;
+  padding-block: 28px;
 }
 
 .chapter-intro,
@@ -377,13 +377,13 @@ body {
   font-size: var(--fs-kicker);
   font-weight: 600;
   line-height: 1.25;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold);
 }
 
 .chapter-name {
-  margin-top: 24px;
+  margin-top: 20px;
   font-family: var(--font-display);
   font-size: var(--fs-chapter);
   font-weight: 600;
@@ -393,22 +393,22 @@ body {
 }
 
 .chapter-poetic {
-  margin-top: 16px;
+  margin-top: 14px;
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
   font-size: var(--fs-poetic);
-  line-height: 1.32;
+  line-height: 1.3;
   color: var(--gold);
 }
 
 .chapter-desc {
-  margin-top: 18px;
-  max-width: 960px;
+  margin-top: 16px;
+  max-width: 1088px;
   font-family: var(--font-sans);
   font-size: var(--fs-intro);
   font-weight: 400;
-  line-height: 1.56;
+  line-height: 1.52;
   color: var(--paper-soft);
 }
 
@@ -421,7 +421,7 @@ body {
 .card {
   display: grid;
   grid-template-columns: var(--shot-w) minmax(0, 1fr);
-  column-gap: 32px;
+  column-gap: 28px;
   align-items: stretch;
   background: var(--paper);
   color: var(--card-ink);
@@ -472,24 +472,25 @@ body {
 }
 
 .dish-accent {
-  width: 52px;
-  height: 3px;
+  width: 56px;
+  height: 3.5px;
   border-radius: 2px;
   background: var(--orange);
-  margin: 20px 0 18px;
+  margin: 16px 0 14px;
 }
 
 .dish-story {
   font-family: var(--font-sans);
   font-size: var(--fs-story);
   font-weight: 400;
-  line-height: 1.54;
+  line-height: 1.48;
   color: var(--card-body);
+  margin-bottom: 16px;
 }
 
 .dish-footer {
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--card-rule);
   display: flex;
   flex-direction: column;
@@ -500,7 +501,7 @@ body {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  column-gap: 16px;
+  column-gap: 14px;
 }
 
 .dish-tag {
@@ -509,7 +510,7 @@ body {
   font-size: var(--fs-tag);
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--card-muted);
 }
@@ -530,7 +531,7 @@ body {
   align-items: center;
   justify-content: space-between;
   column-gap: 12px;
-  padding: 8px 14px;
+  padding: 10px 14px;
   border-radius: 10px;
   background: var(--card-opt-bg);
   border: 1px solid var(--card-opt-line);
@@ -548,7 +549,7 @@ body {
 }
 
 .od-icon--warm {
-  --od-icon-size: 22px;
+  --od-icon-size: 26px;
   color: var(--card-price);
 }
 
@@ -615,7 +616,7 @@ body {
   font-size: var(--fs-footer);
   font-weight: 500;
   line-height: 1.25;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
@@ -721,7 +722,7 @@ body {
               <h3 class="dish-name">Cà phê hạt dẻ</h3>
               <p class="dish-en">Chestnut Coffee</p>
               <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Cà phê ủ đậm hòa lớp kem hạt dẻ rang thơm bùi, hậu ngọt dịu kéo dài.</p>
+              <p class="dish-story">Cà phê robusta cao cấp hòa lớp kem hạt dẻ rang thơm bùi, hậu ngọt dịu kéo dài.</p>
               <div class="dish-footer">
                 <div class="dish-price-row">
                   <span class="dish-tag">Đậm vị · Bùi thơm</span>
@@ -751,7 +752,7 @@ body {
               <h3 class="dish-name">Matcha hạt dẻ</h3>
               <p class="dish-en">Chestnut Matcha</p>
               <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Matcha Nhật đánh mịn phủ trên nền sữa hạt dẻ béo bùi, êm dịu vị trà xanh.</p>
+              <p class="dish-story">Matcha cao cấp đánh mịn phủ trên nền sữa hạt dẻ béo bùi, êm dịu vị trà xanh.</p>
               <div class="dish-footer">
                 <div class="dish-price-row">
                   <span class="dish-tag">Êm dịu · Béo thơm</span>
@@ -810,7 +811,7 @@ body {
               <h3 class="dish-name">Trà mác kham</h3>
               <p class="dish-en">Mác Kham Tea</p>
               <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Trà hổ phách thanh nhẹ quyện vị chua dịu từ quả mác kham tươi mát lành.</p>
+              <p class="dish-story">Trà mác kham dùng trà nhài thơm thanh nhẹ, quyện vị chua dịu từ quả mác kham tươi mát lành.</p>
               <div class="dish-footer">
                 <div class="dish-price-row">
                   <span class="dish-tag">Thanh trà · Dịu mát</span>
