@@ -1,0 +1,2975 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cẩm Nang Thương Hiệu · Nâng Cafe Cao Bằng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bitter:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="branding/tokens.css">
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    background: var(--nang-canvas);
+    color: var(--nang-ink);
+    font-family: var(--nang-font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--nang-canvas);
+    color: var(--nang-ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--nang-orange);
+    color: var(--nang-teal-deep);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+
+  button, input {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: 1.5;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--nang-teal-logo);
+    outline-offset: 3px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(11, 74, 83, 0.28) transparent;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(11, 74, 83, 0.24);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(11, 74, 83, 0.44);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  .icon {
+    width: 17px;
+    height: 17px;
+    flex: none;
+    display: inline-block;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* =========================================================
+     STICKY NAVIGATION HEADER
+     ========================================================= */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(251, 248, 242, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--nang-border);
+  }
+
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 28px;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .header-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+  }
+
+  .header-brand img {
+    height: 34px;
+    width: auto;
+    border-radius: 6px;
+    display: block;
+    border: 1px solid var(--nang-border);
+  }
+
+  .header-brand-name {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--nang-teal-dark);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .header-nav::-webkit-scrollbar { display: none; }
+
+  .nav-link {
+    padding: 7px 10px;
+    border-radius: var(--nang-radius-sm);
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--nang-ink-muted);
+    white-space: nowrap;
+    transition: background-color 150ms var(--nang-ease), color 150ms var(--nang-ease);
+  }
+
+  .nav-link:hover {
+    color: var(--nang-teal-dark);
+    background: var(--nang-teal-soft);
+  }
+
+  .nav-link[aria-current="true"] {
+    color: var(--nang-teal-dark);
+    background: var(--nang-surface-sub);
+    font-weight: 600;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: var(--nang-radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 160ms var(--nang-ease), border-color 160ms var(--nang-ease), color 160ms var(--nang-ease), transform 160ms var(--nang-ease);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--nang-teal-dark);
+    border-color: var(--nang-border-strong);
+  }
+  .btn-ghost:hover {
+    background: var(--nang-teal-soft);
+    border-color: var(--nang-teal-logo);
+  }
+
+  .btn-primary {
+    background: var(--nang-teal-logo);
+    color: var(--nang-surface);
+  }
+  .btn-primary:hover {
+    background: var(--nang-teal-deep);
+  }
+
+  .btn-warm {
+    background: var(--nang-orange);
+    color: var(--nang-teal-deep);
+  }
+  .btn-warm:hover {
+    background: var(--nang-terracotta-logo);
+  }
+
+  .btn-outline-light {
+    background: rgba(245, 234, 224, 0.08);
+    color: var(--nang-cream);
+    border-color: rgba(229, 185, 120, 0.42);
+  }
+  .btn-outline-light:hover {
+    background: rgba(245, 234, 224, 0.16);
+    border-color: var(--nang-gold-light);
+  }
+
+  /* =========================================================
+     HERO COVER SPREAD (DEEP TEAL + HỒI VĂN MẶT ĐỊU)
+     ========================================================= */
+  .cover {
+    position: relative;
+    background: var(--nang-teal-deep);
+    color: var(--nang-cream);
+    overflow: hidden;
+    border-bottom: 1px solid rgba(229, 185, 120, 0.25);
+  }
+
+  .cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("assets/patterns/tay-nung-03-hoi-van-mat-diu-gold.svg");
+    background-size: 320px 320px;
+    opacity: 0.09;
+    pointer-events: none;
+  }
+
+  .cover-inner > *,
+  .chapter-head > *,
+  .strategy-split > *,
+  .logo-studio > *,
+  .brief-workspace > *,
+  .risk-roadmap-grid > *,
+  .pillar-item > *,
+  .pillar-grid-2 > *,
+  .menu-showcase-row > * {
+    min-width: 0;
+  }
+
+  code {
+    overflow-wrap: anywhere;
+  }
+
+  .cover-inner {
+    position: relative;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 72px 28px 68px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .cover-logo {
+    display: block;
+    height: 68px;
+    width: auto;
+    margin-bottom: 28px;
+  }
+
+  .cover-title {
+    font-family: var(--nang-font-display);
+    font-size: clamp(2.4rem, 4.4vw, 3.85rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--nang-cream);
+    text-wrap: balance;
+    max-width: 16ch;
+  }
+
+  .cover-bilingual {
+    margin-top: 14px;
+    font-family: var(--nang-font-serif);
+    font-style: italic;
+    font-size: 1.18rem;
+    color: var(--nang-gold-light);
+  }
+
+  .cover-lead {
+    margin-top: 22px;
+    font-family: var(--nang-font-serif);
+    font-size: 1.1rem;
+    line-height: 1.72;
+    color: var(--nang-paper-soft);
+    max-width: 58ch;
+  }
+
+  .cover-actions {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .cover-meta {
+    margin-top: 38px;
+    padding-top: 20px;
+    border-top: 1px solid var(--nang-border-dark);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .cover-meta dt {
+    font-size: 0.76rem;
+    color: var(--nang-gold-light);
+    margin-bottom: 3px;
+  }
+
+  .cover-meta dd {
+    font-size: 0.9rem;
+    color: var(--nang-cream);
+    font-weight: 500;
+  }
+
+  /* Architectural Print Plate on right of cover */
+  .cover-plate {
+    background: var(--nang-cream);
+    color: var(--nang-ink);
+    border-radius: var(--nang-radius-md);
+    padding: 20px 20px 18px;
+    box-shadow: 0 22px 54px -20px rgba(0, 0, 0, 0.52);
+    border: 1px solid rgba(229, 185, 120, 0.36);
+  }
+
+  .cover-plate-frame {
+    background: #fcfaf6;
+    border: 1px solid var(--nang-border);
+    border-radius: 6px;
+    padding: 12px;
+  }
+
+  .cover-plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+
+  .cover-plate-caption {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--nang-border);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--nang-ink-warm);
+  }
+
+  .cover-plate-caption strong {
+    color: var(--nang-teal-dark);
+    font-weight: 600;
+  }
+
+  /* =========================================================
+     EDITORIAL CHAPTER LAYOUT
+     ========================================================= */
+  .chapter {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 84px 28px;
+    border-bottom: 1px solid var(--nang-border);
+    scroll-margin-top: 72px;
+  }
+
+  .chapter:last-of-type {
+    border-bottom: 0;
+  }
+
+  .chapter-head {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 44px;
+  }
+
+  .chapter-title {
+    font-family: var(--nang-font-display);
+    font-size: clamp(1.85rem, 3vw, 2.55rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--nang-teal-dark);
+    text-wrap: balance;
+  }
+
+  .chapter-intro {
+    font-family: var(--nang-font-serif);
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--nang-ink-warm);
+    max-width: 62ch;
+  }
+
+  .subhead {
+    font-family: var(--nang-font-display);
+    font-size: 1.42rem;
+    font-weight: 600;
+    line-height: 1.32;
+    color: var(--nang-teal-dark);
+    margin-top: 48px;
+    margin-bottom: 18px;
+  }
+
+  .subhead--tight {
+    margin-top: 0;
+  }
+
+  /* =========================================================
+     CHAPTER 1: 4 LAYERS OF CULTURAL BRANDING
+     ========================================================= */
+  .strategy-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: 56px;
+    align-items: start;
+  }
+
+  .sticky-anchor {
+    position: sticky;
+    top: 92px;
+  }
+
+  .poetic-block {
+    padding: 26px 0;
+    border-top: 1px solid var(--nang-border-strong);
+    border-bottom: 1px solid var(--nang-border-strong);
+  }
+
+  .poetic-quote {
+    font-family: var(--nang-font-display);
+    font-style: italic;
+    font-size: 1.45rem;
+    line-height: 1.38;
+    color: var(--nang-teal-logo);
+  }
+
+  .poetic-source {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    color: var(--nang-ink-warm);
+  }
+
+  .distinction-box {
+    margin-top: 28px;
+    background: var(--nang-surface);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-md);
+    padding: 22px 24px;
+  }
+
+  .distinction-box h3 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--nang-teal-dark);
+    margin-bottom: 12px;
+  }
+
+  .distinction-list {
+    list-style: none;
+    display: grid;
+    gap: 0;
+  }
+
+  .distinction-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--nang-border);
+    font-size: 0.92rem;
+    color: var(--nang-ink);
+  }
+
+  .distinction-list li:first-child { padding-top: 0; }
+  .distinction-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+  .distinction-list strong {
+    display: block;
+    color: var(--nang-terracotta-ink);
+    margin-bottom: 4px;
+  }
+
+  .layer-ledger {
+    border-top: 1px solid var(--nang-border-strong);
+    padding-top: 4px;
+  }
+
+  .layer-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--nang-border);
+  }
+
+  .layer-index {
+    font-family: var(--nang-font-num);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--nang-gold-ink);
+    line-height: 1.32;
+  }
+
+  .layer-content h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--nang-teal-dark);
+    margin-bottom: 10px;
+  }
+
+  .layer-content p {
+    color: var(--nang-ink);
+    max-width: 66ch;
+    margin-bottom: 10px;
+    font-size: 0.96rem;
+  }
+
+  .layer-content p:last-child { margin-bottom: 0; }
+
+  .layer-bullets {
+    margin-top: 10px;
+    padding-left: 18px;
+    display: grid;
+    gap: 8px;
+    font-size: 0.94rem;
+    max-width: 66ch;
+  }
+
+  .layer-bullets li::marker {
+    color: var(--nang-gold);
+  }
+
+  .compare-inline {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .compare-cell {
+    padding: 14px 16px;
+    border-radius: var(--nang-radius-sm);
+    background: var(--nang-surface);
+    border: 1px solid var(--nang-border);
+    font-size: 0.9rem;
+  }
+
+  .compare-cell--strong {
+    background: var(--nang-teal-soft);
+    border-color: rgba(11, 74, 83, 0.28);
+  }
+
+  .compare-cell strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--nang-teal-dark);
+  }
+
+  /* =========================================================
+     CHAPTER 2: STORYTELLING, MANIFESTO & BILINGUAL VOICE
+     ========================================================= */
+  .three-layers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--nang-border-strong);
+    border-bottom: 1px solid var(--nang-border-strong);
+    margin-bottom: 48px;
+  }
+
+  .story-col {
+    padding: 28px 28px 30px;
+    border-right: 1px solid var(--nang-border);
+  }
+
+  .story-col:first-child { padding-left: 0; }
+  .story-col:last-child { padding-right: 0; border-right: 0; }
+
+  .story-col h3 {
+    font-family: var(--nang-font-display);
+    font-size: 1.24rem;
+    font-weight: 600;
+    color: var(--nang-teal-dark);
+    margin-bottom: 10px;
+  }
+
+  .story-col p {
+    font-size: 0.95rem;
+    color: var(--nang-ink);
+  }
+
+  .manifesto-band {
+    position: relative;
+    background: var(--nang-teal-deep);
+    color: var(--nang-cream);
+    border-radius: var(--nang-radius-lg);
+    padding: 52px 56px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .manifesto-band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("assets/patterns/tay-nung-03-hoi-van-mat-diu-gold.svg");
+    background-size: 300px 300px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .manifesto-content {
+    position: relative;
+    max-width: 66ch;
+    margin: 0 auto;
+  }
+
+  .manifesto-band h3 {
+    font-family: var(--nang-font-display);
+    font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+    font-weight: 600;
+    color: var(--nang-gold-light);
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .manifesto-band p {
+    font-family: var(--nang-font-serif);
+    font-size: 1.15rem;
+    line-height: 1.82;
+    color: var(--nang-cream);
+    margin-bottom: 18px;
+  }
+
+  .manifesto-band p:last-child {
+    margin-bottom: 0;
+    color: var(--nang-terracotta-logo);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* Clean ruled editorial tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    padding: 12px 14px;
+    border: 1px solid var(--nang-border);
+    background: var(--nang-surface);
+    border-radius: var(--nang-radius-md);
+  }
+
+  .brand-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+    text-align: left;
+  }
+
+  .brand-table th {
+    padding: 14px 18px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--nang-teal-dark);
+    background: var(--nang-surface-sub);
+    border-bottom: 1px solid var(--nang-border-strong);
+  }
+
+  .brand-table td {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--nang-border);
+    vertical-align: top;
+    color: var(--nang-ink);
+  }
+
+  .brand-table tr:last-child td { border-bottom: 0; }
+
+  .phrase-cell {
+    font-family: var(--nang-font-serif);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--nang-teal-logo);
+  }
+
+  /* =========================================================
+     CHAPTER 3: 5 STRATEGIC PILLARS
+     ========================================================= */
+  .pillar-list {
+    display: grid;
+    gap: 24px;
+  }
+
+  .pillar-item {
+    background: var(--nang-surface);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-md);
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .pillar-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pillar-num {
+    font-family: var(--nang-font-num);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--nang-terracotta-ink);
+  }
+
+  .pillar-head h3 {
+    font-family: var(--nang-font-display);
+    font-size: 1.32rem;
+    font-weight: 600;
+    line-height: 1.32;
+    color: var(--nang-teal-dark);
+  }
+
+  .pillar-analogy {
+    font-size: 0.84rem;
+    color: var(--nang-ink-warm);
+    padding-top: 12px;
+    border-top: 1px solid var(--nang-border);
+  }
+
+  .pillar-body {
+    display: grid;
+    gap: 14px;
+    font-size: 0.95rem;
+  }
+
+  .pillar-body p {
+    max-width: 68ch;
+  }
+
+  .pillar-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 4px;
+  }
+
+  .sub-panel {
+    background: var(--nang-canvas);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-sm);
+    padding: 15px 17px;
+    font-size: 0.9rem;
+  }
+
+  .sub-panel strong {
+    display: block;
+    color: var(--nang-teal-dark);
+    margin-bottom: 5px;
+  }
+
+  .menu-showcase-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 6px;
+  }
+
+  .ingredient-plate {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    background: var(--nang-canvas);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-sm);
+    padding: 10px 14px 10px 10px;
+  }
+
+  .ingredient-plate img {
+    width: 112px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+  }
+
+  .ingredient-plate strong {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--nang-teal-dark);
+    margin-bottom: 2px;
+  }
+
+  .ingredient-plate span {
+    font-size: 0.83rem;
+    color: var(--nang-ink-warm);
+    line-height: 1.45;
+    display: block;
+  }
+
+  .status-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--nang-teal-soft);
+    color: var(--nang-teal-dark);
+    margin-bottom: 6px;
+  }
+
+  .status-tag--season {
+    background: var(--nang-gold-soft);
+    color: var(--nang-gold-ink);
+  }
+
+  /* =========================================================
+     CHAPTER 4: VISUAL IDENTITY SYSTEM (INTERACTIVE)
+     ========================================================= */
+  .segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    padding: 3px;
+    gap: 3px;
+    background: var(--nang-surface-sub);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-md);
+  }
+
+  .seg-btn {
+    border: 0;
+    background: transparent;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--nang-ink-muted);
+    cursor: pointer;
+    transition: background-color 140ms var(--nang-ease), color 140ms var(--nang-ease);
+  }
+
+  .seg-btn:hover:not([aria-pressed="true"]) {
+    color: var(--nang-teal-dark);
+    background: rgba(251, 248, 242, 0.65);
+  }
+
+  .seg-btn[aria-pressed="true"] {
+    background: var(--nang-teal-logo);
+    color: var(--nang-surface);
+  }
+
+  /* Interactive Logo Stage */
+  .logo-studio {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .logo-stage-card {
+    background: var(--nang-surface);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-stage-bar {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--nang-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .logo-stage-canvas {
+    position: relative;
+    min-height: 290px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px;
+    background: var(--nang-teal-logo);
+    transition: background-color 220ms var(--nang-ease);
+  }
+
+  .logo-safe-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 34px;
+    border: 1px dashed transparent;
+    transition: border-color 180ms var(--nang-ease);
+  }
+
+  .logo-stage-canvas[data-safe="true"] .logo-safe-box {
+    border-color: rgba(250, 170, 109, 0.85);
+    background: rgba(250, 170, 109, 0.08);
+  }
+
+  .logo-safe-tag {
+    position: absolute;
+    top: -11px;
+    left: 12px;
+    font-size: 0.72rem;
+    font-family: var(--nang-font-mono);
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--nang-teal-deep);
+    color: var(--nang-gold-light);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms var(--nang-ease);
+  }
+
+  .logo-stage-canvas[data-safe="true"] .logo-safe-tag {
+    opacity: 1;
+  }
+
+  .logo-stage-canvas img {
+    display: block;
+    max-width: 280px;
+    width: 100%;
+    height: auto;
+  }
+
+  .logo-stage-foot {
+    padding: 13px 18px;
+    border-top: 1px solid var(--nang-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.83rem;
+    color: var(--nang-ink-warm);
+  }
+
+  .logo-stage-foot code {
+    font-family: var(--nang-font-mono);
+    font-size: 0.8rem;
+    color: var(--nang-teal-dark);
+    background: var(--nang-canvas);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .logo-rules {
+    background: var(--nang-surface);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-md);
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .logo-rules h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--nang-teal-dark);
+    margin-bottom: 10px;
+  }
+
+  .anatomy-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+    font-size: 0.92rem;
+  }
+
+  .anatomy-list li {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--nang-border);
+  }
+  .anatomy-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+  .anatomy-list strong { color: var(--nang-teal-dark); }
+
+  /* Color Swatches (Click to copy) */
+  .palette-group-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--nang-teal-dark);
+    margin-top: 28px;
+    margin-bottom: 12px;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .swatch-btn {
+    text-align: left;
+    background: var(--nang-surface);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 160ms var(--nang-ease), border-color 160ms var(--nang-ease), box-shadow 160ms var(--nang-ease);
+  }
+
+  .swatch-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--nang-teal-logo);
+    box-shadow: var(--nang-shadow-sm);
+  }
+
+  .swatch-chip {
+    height: 92px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 10px 12px;
+  }
+
+  .swatch-hex-badge {
+    font-family: var(--nang-font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(8, 30, 34, 0.56);
+    color: #fbf8f2;
+  }
+
+  .swatch-chip--light .swatch-hex-badge {
+    background: rgba(251, 248, 242, 0.88);
+    color: var(--nang-teal-dark);
+  }
+
+  .swatch-copy-hint {
+    font-size: 0.72rem;
+    font-weight: 600;
+    opacity: 0;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(8, 30, 34, 0.56);
+    transition: opacity 140ms var(--nang-ease);
+    color: #fbf8f2;
+  }
+  .swatch-chip--light .swatch-copy-hint {
+    background: rgba(251, 248, 242, 0.88);
+    color: var(--nang-teal-dark);
+  }
+  .swatch-btn:hover .swatch-copy-hint,
+  .swatch-btn:focus-visible .swatch-copy-hint { opacity: 1; }
+
+  .swatch-meta {
+    padding: 13px 14px 14px;
+    display: grid;
+    gap: 4px;
+  }
+
+  .swatch-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--nang-teal-dark);
+  }
+
+  .swatch-specs {
+    font-family: var(--nang-font-mono);
+    font-size: 0.75rem;
+    color: var(--nang-ink-muted);
+  }
+
+  .swatch-role {
+    margin-top: 3px;
+    font-size: 0.82rem;
+    color: var(--nang-ink-warm);
+    line-height: 1.45;
+  }
+
+  /* Contrast Pairing Strip */
+  .contrast-strip {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .contrast-pill {
+    border-radius: var(--nang-radius-sm);
+    padding: 14px 16px;
+    border: 1px solid var(--nang-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .contrast-ratio {
+    font-family: var(--nang-font-mono);
+    font-size: 0.76rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid currentColor;
+    opacity: 0.9;
+  }
+
+  /* Typography Specimen */
+  .type-ledger {
+    border-top: 1px solid var(--nang-border-strong);
+    background: var(--nang-surface);
+    border-radius: var(--nang-radius-md);
+    border: 1px solid var(--nang-border);
+    overflow: hidden;
+  }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--nang-border);
+    align-items: baseline;
+  }
+
+  .type-row:last-child { border-bottom: 0; }
+
+  .type-meta strong {
+    display: block;
+    font-size: 0.96rem;
+    color: var(--nang-teal-dark);
+  }
+
+  .type-meta span {
+    font-size: 0.82rem;
+    color: var(--nang-ink-warm);
+  }
+
+  .specimen-display {
+    font-family: var(--nang-font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.32;
+    color: var(--nang-teal-dark);
+  }
+
+  .specimen-serif {
+    font-family: var(--nang-font-serif);
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: var(--nang-ink);
+  }
+
+  .specimen-sans {
+    font-family: var(--nang-font-sans);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--nang-ink);
+  }
+
+  .specimen-num {
+    font-family: var(--nang-font-num);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--nang-terracotta-ink);
+  }
+
+  /* Pattern Atelier */
+  .pattern-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .pattern-tile-card {
+    background: var(--nang-surface);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-md);
+    overflow: hidden;
+  }
+
+  .pattern-preview-box {
+    height: 170px;
+    background-color: var(--nang-ivory);
+    background-repeat: repeat;
+    background-position: center;
+    border-bottom: 1px solid var(--nang-border);
+    transition: background-color 200ms var(--nang-ease);
+  }
+
+  .pattern-preview-box--band {
+    background-repeat: repeat-x;
+    background-size: auto 96px;
+  }
+
+  .pattern-preview-box--tile {
+    background-size: 180px 180px;
+  }
+
+  .pattern-card-body {
+    padding: 16px 20px 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .pattern-card-body h4 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--nang-teal-dark);
+    margin-bottom: 4px;
+  }
+
+  .pattern-card-body p {
+    font-size: 0.86rem;
+    color: var(--nang-ink-warm);
+  }
+
+  /* =========================================================
+     CHAPTER 5: CUP & PACKAGING DESIGN BRIEF (INTERACTIVE)
+     ========================================================= */
+  .brief-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .blueprint-stage {
+    background: var(--nang-surface);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-lg);
+    overflow: hidden;
+    position: sticky;
+    top: 84px;
+  }
+
+  .blueprint-tabs {
+    padding: 14px 16px;
+    background: var(--nang-surface-sub);
+    border-bottom: 1px solid var(--nang-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .bp-tab {
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--nang-ink-muted);
+    cursor: pointer;
+    transition: all 140ms var(--nang-ease);
+  }
+
+  .bp-tab:hover:not([aria-selected="true"]) {
+    color: var(--nang-teal-dark);
+    background: rgba(251, 248, 242, 0.65);
+  }
+
+  .bp-tab[aria-selected="true"] {
+    background: var(--nang-teal-logo);
+    color: var(--nang-surface);
+  }
+
+  .blueprint-canvas {
+    padding: 34px 28px 28px;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(242, 160, 92, 0.12), transparent 55%),
+      linear-gradient(180deg, #f3ebdd 0%, #e9decb 100%);
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .blueprint-svg {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 18px 28px rgba(8, 48, 54, 0.16));
+  }
+
+  .blueprint-controls {
+    width: 100%;
+    padding: 16px 20px;
+    border-top: 1px solid var(--nang-border);
+    background: var(--nang-surface);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .wish-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .wish-input-wrap label {
+    font-weight: 600;
+    color: var(--nang-teal-dark);
+    white-space: nowrap;
+  }
+
+  .wish-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--nang-border-strong);
+    border-radius: 6px;
+    background: var(--nang-canvas);
+    color: var(--nang-ink);
+    font-size: 0.85rem;
+  }
+
+  .brief-specs {
+    display: grid;
+    gap: 20px;
+  }
+
+  .spec-section {
+    background: var(--nang-surface);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-md);
+    padding: 22px 24px;
+  }
+
+  .spec-section h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--nang-teal-dark);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .spec-size-tag {
+    font-family: var(--nang-font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--nang-terracotta-ink);
+  }
+
+  .spec-dl {
+    display: grid;
+    gap: 0;
+    font-size: 0.91rem;
+  }
+
+  .spec-dl > div {
+    display: grid;
+    grid-template-columns: 124px minmax(0, 1fr);
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--nang-border);
+  }
+
+  .spec-dl > div:first-child { padding-top: 0; }
+  .spec-dl > div:last-child { padding-bottom: 0; border-bottom: 0; }
+
+  .spec-dl dt {
+    font-weight: 600;
+    color: var(--nang-ink-warm);
+  }
+
+  .spec-dl dd {
+    color: var(--nang-ink);
+  }
+
+  .tip-band {
+    background: var(--nang-teal-deep);
+    color: var(--nang-cream);
+    border-radius: var(--nang-radius-md);
+    padding: 24px 26px;
+  }
+
+  .tip-band h3 {
+    color: var(--nang-gold-light);
+    font-size: 1.04rem;
+    margin-bottom: 8px;
+  }
+
+  .tip-band p {
+    font-size: 0.92rem;
+    color: var(--nang-paper-soft);
+    line-height: 1.68;
+  }
+
+  /* =========================================================
+     CHAPTER 6: RISK MANAGEMENT & NEXT ROADMAP
+     ========================================================= */
+  .risk-roadmap-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .ledger-panel {
+    background: var(--nang-surface);
+    border: 1px solid var(--nang-border);
+    border-radius: var(--nang-radius-md);
+    padding: 28px 30px;
+  }
+
+  .ledger-panel h3 {
+    font-family: var(--nang-font-display);
+    font-size: 1.32rem;
+    color: var(--nang-teal-dark);
+    margin-bottom: 16px;
+  }
+
+  .check-list {
+    list-style: none;
+    display: grid;
+    gap: 0;
+  }
+
+  .check-list li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--nang-border);
+    font-size: 0.93rem;
+  }
+
+  .check-list li:first-child { padding-top: 0; }
+  .check-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+
+  .check-marker {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--nang-teal-soft);
+    color: var(--nang-teal-logo);
+    margin-top: 1px;
+  }
+
+  .check-marker--warn {
+    background: var(--nang-terracotta-soft);
+    color: var(--nang-terracotta-ink);
+  }
+
+  .check-list strong {
+    display: block;
+    color: var(--nang-teal-dark);
+    margin-bottom: 3px;
+  }
+
+  /* Toast notification */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 60;
+    background: var(--nang-teal-deep);
+    color: var(--nang-cream);
+    border: 1px solid var(--nang-gold-light);
+    padding: 11px 16px;
+    border-radius: var(--nang-radius-sm);
+    font-size: 0.86rem;
+    font-weight: 500;
+    box-shadow: var(--nang-shadow-md);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 180ms var(--nang-ease), transform 180ms var(--nang-ease);
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  .site-footer {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 28px 28px 44px;
+    border-top: 1px solid var(--nang-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 0.84rem;
+    color: var(--nang-ink-warm);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .footer-links a {
+    color: var(--nang-teal-dark);
+    font-weight: 600;
+  }
+  .footer-links a:hover { text-decoration: underline; }
+
+  /* =========================================================
+     RESPONSIVE
+     ========================================================= */
+  @media (max-width: 1100px) {
+    .cover-inner,
+    .chapter-head,
+    .strategy-split,
+    .logo-studio,
+    .brief-workspace,
+    .risk-roadmap-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .sticky-anchor,
+    .blueprint-stage {
+      position: static;
+    }
+
+    .swatch-grid,
+    .contrast-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pillar-item {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .header-inner { padding: 10px 16px; flex-wrap: wrap; }
+    .header-nav { order: 3; width: 100%; padding-bottom: 4px; }
+    .cover-inner { padding: 44px 16px 40px; }
+    .cover-meta { grid-template-columns: 1fr; gap: 12px; }
+    .chapter { padding: 52px 16px; }
+    .three-layers { grid-template-columns: 1fr; }
+    .story-col {
+      padding: 22px 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--nang-border);
+    }
+    .story-col:last-child { border-bottom: 0; }
+    .manifesto-band { padding: 32px 22px; }
+    .layer-row { grid-template-columns: 1fr; gap: 8px; }
+    .compare-inline,
+    .pillar-grid-2,
+    .menu-showcase-row,
+    .pattern-grid,
+    .swatch-grid,
+    .contrast-strip {
+      grid-template-columns: 1fr;
+    }
+    .type-row { grid-template-columns: 1fr; gap: 8px; }
+    .spec-dl > div { grid-template-columns: 1fr; gap: 4px; }
+    .ingredient-plate { grid-template-columns: 1fr; padding: 12px; }
+    .ingredient-plate img { width: 100%; height: 150px; }
+    .cover-plate { padding: 14px; }
+    .cover-plate-caption { flex-direction: column; gap: 4px; }
+    .cover-logo { height: 52px; }
+    .header-actions { width: 100%; }
+    .header-actions .btn { flex: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; }
+  }
+
+  @media print {
+    .site-header, .header-actions, .cover-actions, .segmented, .blueprint-tabs, .blueprint-controls, .toast {
+      display: none !important;
+    }
+    body, .cover, .manifesto-band, .tip-band {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .chapter { padding: 28px 0; break-inside: avoid-page; }
+    .sticky-anchor, .blueprint-stage { position: static; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="header-brand" href="#cover">
+        <img src="assets/logo-nang-cafe.jpg" alt="Logo Nâng Cafe">
+        <span class="header-brand-name">Cẩm Nang Thương Hiệu</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Mục lục thương hiệu">
+        <a class="nav-link" href="#dinh-vi">Định vị</a>
+        <a class="nav-link" href="#cau-chuyen">Câu chuyện</a>
+        <a class="nav-link" href="#tru-cot">5 Trụ cột</a>
+        <a class="nav-link" href="#nhan-dien">Nhận diện</a>
+        <a class="nav-link" href="#ly-coc">Brief Ly Cốc</a>
+        <a class="nav-link" href="#lo-trinh">Lộ trình</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-ghost" href="dashboard.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="9" rx="1.5"/>
+            <rect x="3" y="15" width="7" height="6" rx="1.5"/>
+            <rect x="14" y="15" width="7" height="6" rx="1.5"/>
+          </svg>
+          <span>Trung tâm Menu</span>
+        </a>
+        <button type="button" class="btn btn-primary" id="printBrandBtn">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9V3h12v6"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="7" rx="1"/>
+          </svg>
+          <span>In / Xuất PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= COVER SPREAD ================= -->
+    <section class="cover" id="cover" aria-labelledby="coverHeading">
+      <div class="cover-inner">
+        <div>
+          <img class="cover-logo" src="assets/logo-nang-cafe-reverse.png" alt="Logo Nâng Cafe âm bản">
+          <h1 class="cover-title" id="coverHeading">Cà phê của người đồng mình</h1>
+          <p class="cover-bilingual">Coffee by the Highland Kin · Crafted by our Cao Bang kin</p>
+          <p class="cover-lead">
+            Hệ thống định vị văn hóa, câu chuyện thương hiệu, bảng màu thực tế và bản yêu cầu thiết kế ly cốc đồng bộ cho <strong>Nâng Cafe</strong> — giữ trọn nếp nhà trình tường mộc mạc trong một trải nghiệm cà phê mới mẻ, chỉn chu và tử tế.
+          </p>
+
+          <div class="cover-actions">
+            <a class="btn btn-warm" href="#ly-coc">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 7h14l-1.4 13a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 7Z"/>
+                <path d="M4 7h16"/>
+                <path d="M7 7 8.2 3.5h7.6L17 7"/>
+              </svg>
+              <span>Xem Design Brief Ly Cốc</span>
+            </a>
+            <a class="btn btn-outline-light" href="#nhan-dien">
+              <span>Bảng màu &amp; Quy chuẩn Logo</span>
+            </a>
+          </div>
+
+          <dl class="cover-meta num">
+            <div>
+              <dt>Không gian gốc</dt>
+              <dd>075 tổ 10, P. Sông Hiến, TP. Cao Bằng</dd>
+            </div>
+            <div>
+              <dt>Kênh &amp; Giờ mở cửa</dt>
+              <dd>IG @naang.cafe · 7:00 — 22:00</dd>
+            </div>
+            <div>
+              <dt>Trục thương hiệu</dt>
+              <dd>Vỏ mộc mạc · Lõi hiện đại · Hồn Cao Bằng</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="cover-plate">
+          <div class="cover-plate-frame">
+            <img src="assets/sketch-nang-new.png" alt="Ký họa nét nhà trình tường mái ngói âm dương, bậc đá và hiên gỗ của Nâng Cafe">
+          </div>
+          <figcaption class="cover-plate-caption">
+            <strong>Ký họa nhà trình tường Nâng Cafe</strong>
+            <span>Ngói âm dương · Hiên gỗ</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 1: 4 LAYERS OF TAGLINE ================= -->
+    <section class="chapter" id="dinh-vi" aria-labelledby="headingDinhVi">
+      <div class="chapter-head">
+        <h2 class="chapter-title" id="headingDinhVi">Bốn tầng giá trị của tuyên ngôn “Cà phê của người đồng mình”</h2>
+        <p class="chapter-intro">
+          Chỉ gói gọn trong 6 từ, câu tagline giải quyết bài toán khó nhất của thương hiệu F&amp;B địa phương: làm sao để vừa sang trọng, hiện đại nhưng không bị lai căng hay mất gốc.
+        </p>
+      </div>
+
+      <div class="strategy-split">
+        <aside class="sticky-anchor">
+          <div class="poetic-block">
+            <p class="poetic-quote">“Người đồng mình tự đục đá kê cao quê hương”</p>
+            <p class="poetic-source">Tứ thơ cố nhà thơ <strong>Y Phương</strong> — cội nguồn cảm hứng kết nối chữ <em>Nâng</em> (số 1, vươn lên) với bản sắc Tày – Nùng Cao Bằng.</p>
+          </div>
+
+          <div class="distinction-box">
+            <h3>Phân vai chuẩn giữa “của” và “cho”</h3>
+            <ul class="distinction-list">
+              <li>
+                <strong>“Cà phê của người đồng mình” — Tagline định vị</strong>
+                Khẳng định cội nguồn, chủ quyền văn hóa và niềm tự hào. Dùng trên bao bì bán lẻ, túi hạt rang xay, tiêu đề thương hiệu và hồ sơ đối tác.
+              </li>
+              <li>
+                <strong>“Nâng một tách cà phê cho người đồng mình!” — Lời mời hiếu khách</strong>
+                Mang sắc thái hào sảng, đón chào khách bước lên hiên nhà. Dùng cho Manifesto, postcard, biển chào quán và lời chúc trên ly.
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="layer-ledger">
+          <article class="layer-row">
+            <div class="layer-index num">01</div>
+            <div class="layer-content">
+              <h3>Ngôn ngữ &amp; Chiều sâu Văn hóa (Linguistic &amp; Cultural Depth)</h3>
+              <p>
+                <strong>“Người đồng mình”</strong> không phải cụm từ quảng cáo thông thường, mà là di sản văn học gắn với nhà thơ Y Phương và bản sắc Tày – Nùng Cao Bằng: những người cùng làng, cùng bản, cùng chia sẻ một bầu trời và vách đá. Thương hiệu lập tức sở hữu một <em>mỏ neo văn hóa (cultural anchor)</em> có sẵn trong tiềm thức người Việt.
+              </p>
+              <div class="compare-inline">
+                <div class="compare-cell">
+                  <strong>“Cà phê Cao Bằng”</strong>
+                  Nghe giống nhãn hiệu nông sản hành chính, khô khan và thiếu hơi ấm con người.
+                </div>
+                <div class="compare-cell compare-cell--strong">
+                  <strong>“Cà phê của người đồng mình”</strong>
+                  Tạo tính nhân cách hóa: ly cà phê kết tinh từ đôi bàn tay, sự cần mẫn và lòng tự trọng của người vùng cao.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="layer-row">
+            <div class="layer-index num">02</div>
+            <div class="layer-content">
+              <h3>Tâm lý Khách hàng Kép (Dual-Target Psychology)</h3>
+              <p>Câu tagline vận hành như chiếc cầu nối chạm đúng hai mạch cảm xúc khác nhau tại Nâng Cafe:</p>
+              <ul class="layer-bullets">
+                <li><strong>Người dân bản địa (TP. Cao Bằng) — Local Pride:</strong> Khi cầm trên tay ly cà phê hay túi hạt mang dòng chữ này, khách cảm thấy thương hiệu là “của nhà mình”, tạo lòng trung thành tự nhiên và trở thành người giới thiệu nhiệt thành khi có bạn phương xa tới chơi.</li>
+                <li><strong>Khách du lịch (Trong nước &amp; Quốc tế) — Authenticity:</strong> Du khách không tìm quán giống hệt Hà Nội hay Sài Gòn. Họ hiểu ngay mình đang trải nghiệm văn hóa bản địa thực thụ với sự hào sảng, chân thành chứ không phải dịch vụ thương mại thuần túy.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="layer-row">
+            <div class="layer-index num">03</div>
+            <div class="layer-content">
+              <h3>Tính Nhất quán với Tên thương hiệu “Nâng” (Brand Synergy)</h3>
+              <p>
+                <strong>Nâng</strong> (tiếng Tày – Nùng nghĩa là số một, khởi đầu) đại diện cho khát vọng vươn lên và tiêu chuẩn chất lượng; <strong>Cà phê của người đồng mình</strong> đại diện cho cội nguồn và bản sắc. Hai vế bổ trợ trọn vẹn cho nhau: dùng sự sáng tạo trong nghề cà phê để “nâng” tầm nông sản và hình ảnh quê hương.
+              </p>
+            </div>
+          </article>
+
+          <article class="layer-row">
+            <div class="layer-index num">04</div>
+            <div class="layer-content">
+              <h3>Khả năng Mở rộng Hệ sinh thái (Scalability)</h3>
+              <ul class="layer-bullets">
+                <li><strong>Dòng bán lẻ mang về:</strong> Túi cà phê rang xay “Cà phê của người đồng mình”, trà Shan tuyết, hạt dẻ Trùng Khánh đóng gói.</li>
+                <li><strong>Hoạt động cộng đồng:</strong> Hợp tác cùng nông dân trồng cà phê/nông sản Cao Bằng, workshop trải nghiệm văn hóa Tày – Nùng.</li>
+                <li><strong>Phiên bản quốc tế:</strong> Diễn giải ngắn gọn <em>“Coffee by the Highland Kin”</em> hoặc giữ nguyên gốc kèm giải thích <em>“Cà phê của người đồng mình – Crafted by our Cao Bang kin”</em>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 2: STORYTELLING, MANIFESTO & VOICE ================= -->
+    <section class="chapter" id="cau-chuyen" aria-labelledby="headingCauChuyen">
+      <div class="chapter-head">
+        <h2 class="chapter-title" id="headingCauChuyen">Câu chuyện 3 lớp nghĩa, Tuyên ngôn &amp; Hệ thống câu chữ</h2>
+        <p class="chapter-intro">
+          Khách hàng không nhớ thông số kỹ thuật của hạt cà phê — họ nhớ cảm xúc và tầng nghĩa đằng sau cái tên Nâng cùng lời mời mộc mạc ngay từ hiên nhà đất.
+        </p>
+      </div>
+
+      <div class="three-layers">
+        <article class="story-col">
+          <h3>Lớp 1 · Cội nguồn Tày – Nùng</h3>
+          <p>
+            Trong tiếng Tày – Nùng, “Nâng” nghĩa là số một, là sự khởi đầu — thể hiện sự trân trọng những giá trị nguyên bản của đất và người Cao Bằng, gói ghém trong nếp nhà trình tường vàng ấm.
+          </p>
+        </article>
+        <article class="story-col">
+          <h3>Lớp 2 · Hành động trải nghiệm</h3>
+          <p>
+            “Nâng” là nâng ly cà phê, nâng niu cảm xúc và nâng tầm trải nghiệm. Bắt đầu từ một ly cà phê tử tế, Nâng mở ra những góc nhìn mới mẻ hơn về thưởng thức đồ uống tại địa phương.
+          </p>
+        </article>
+        <article class="story-col">
+          <h3>Lớp 3 · Lời hứa thương hiệu</h3>
+          <p>
+            Giữ trọn sự chân thành, hào sảng của người vùng cao trong tiêu chuẩn pha chế chỉn chu, hiện đại — không sao chép đô thị và không làm hời hợt nguyên liệu quê hương.
+          </p>
+        </article>
+      </div>
+
+      <article class="manifesto-band" aria-labelledby="manifestoTitle">
+        <div class="manifesto-content">
+          <h3 id="manifestoTitle">NÂNG CAFE — CÀ PHÊ CHO NGƯỜI ĐỒNG MÌNH</h3>
+          <p>
+            Trong tiếng Tày, Nùng ở Cao Bằng, “Nâng” có nghĩa là số một, là sự khởi đầu. Còn trong thơ của nhà thơ Y Phương, “người đồng mình” là tiếng gọi thân thương dành cho những con người mộc mạc, hào sảng, lớn lên từ đá núi và vách nhà trình tường.
+          </p>
+          <p>
+            Nâng Cafe ra đời từ mong muốn ấy: tạo ra một không gian giữ trọn nếp nhà đất ấm áp của quê hương, nhưng mang đến những trải nghiệm cà phê mới mẻ, chỉn chu và tử tế nhất.
+          </p>
+          <p>
+            Dù bạn là người con Cao Bằng ghé quán mỗi sáng, hay người lữ khách phương xa vừa vượt qua những cung đèo để tới đây — mời bạn ngồi xuống hiên nhà, Nâng một tách cà phê cho người đồng mình!
+          </p>
+        </div>
+      </article>
+
+      <h3 class="subhead subhead--tight">Hệ thống Tagline &amp; Phiên bản song ngữ Việt – Anh</h3>
+      <div class="table-wrap">
+        <table class="brand-table">
+          <thead>
+            <tr>
+              <th style="width: 24%;">Vai trò</th>
+              <th style="width: 42%;">Câu chữ chuẩn</th>
+              <th style="width: 34%;">Điểm chạm sử dụng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Tagline định vị chính</strong></td>
+              <td class="phrase-cell">Cà phê của người đồng mình</td>
+              <td>Bao bì bán lẻ, túi hạt rang xay, tiêu đề thương hiệu, bìa cẩm nang</td>
+            </tr>
+            <tr>
+              <td><strong>Tiếng Anh ngắn gọn</strong></td>
+              <td class="phrase-cell">Coffee by the Highland Kin</td>
+              <td>Bao bì quà tặng cho khách quốc tế, tiêu đề mục menu tiếng Anh</td>
+            </tr>
+            <tr>
+              <td><strong>Song ngữ giữ gốc</strong></td>
+              <td class="phrase-cell">Cà phê của người đồng mình – Crafted by our Cao Bang kin</td>
+              <td>Postcard văn hóa, trang mở đầu menu song ngữ, kệ đặc sản</td>
+            </tr>
+            <tr>
+              <td><strong>Tagline phụ · Phương án 1</strong></td>
+              <td class="phrase-cell">Nâng Cafe – Khởi đầu từ một trải nghiệm mới.</td>
+              <td>Workshop cupping, ra mắt món mới, hoạt động trải nghiệm cuối tuần</td>
+            </tr>
+            <tr>
+              <td><strong>Tagline phụ · Phương án 2</strong></td>
+              <td class="phrase-cell">Nâng vị nguyên bản, chạm nét vùng cao.</td>
+              <td>Dòng đồ uống Signature nông sản Cao Bằng (Hạt dẻ, Mác kham, Quýt)</td>
+            </tr>
+            <tr>
+              <td><strong>Tagline phụ · Phương án 3</strong></td>
+              <td class="phrase-cell">Nâng Cafe – Elevate your first sip.</td>
+              <td>Ấn phẩm du lịch, Instagram bio <code>@naang.cafe</code>, đai ly mùa du lịch</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 3: 5 STRATEGIC PILLARS ================= -->
+    <section class="chapter" id="tru-cot" aria-labelledby="headingTruCot">
+      <div class="chapter-head">
+        <h2 class="chapter-title" id="headingTruCot">Năm trụ cột chuyển hóa chiến lược cho Cao Bằng</h2>
+        <p class="chapter-intro">
+          Chắt lọc “khung xương chiến lược” từ mô hình Indigo Coffee (nhất quán nhận diện, sản phẩm phễu, bán lẻ quà tặng, hoạt động cộng đồng) và đắp lên “da thịt văn hóa bản địa” Cao Bằng.
+        </p>
+      </div>
+
+      <div class="pillar-list">
+        <article class="pillar-item">
+          <div class="pillar-head">
+            <span class="pillar-num num">Trụ cột 01</span>
+            <h3>Trạm Nâng Năng Lượng &amp; Trải Nghiệm Bản Địa</h3>
+            <p class="pillar-analogy">Chuyển hóa từ “Recharge” đô thị sang “Nâng” ấm áp vùng cao.</p>
+          </div>
+          <div class="pillar-body">
+            <p>Biến quán thành điểm chạm đầu tiên và đáng nhớ nhất để cảm nhận tinh thần Cao Bằng — nâng tinh thần khách bằng sự mộc mạc và những trải nghiệm mới mẻ bắt đầu từ ly cà phê.</p>
+            <div class="pillar-grid-2">
+              <div class="sub-panel">
+                <strong>Tệp khách du lịch</strong>
+                Phượt thủ, khách đi thác Bản Giốc, hang Pác Bó, Công viên địa chất Non nước Cao Bằng cần nơi nghỉ chân giàu bản sắc, cà phê chuẩn vị và khám phá văn hóa địa phương.
+              </div>
+              <div class="sub-panel">
+                <strong>Tệp khách bản địa (TP. Cao Bằng)</strong>
+                Người dân, giới trẻ, dân văn phòng cần một không gian “thở” tinh tế, đồ uống chất lượng và mới mẻ hơn các quán truyền thống trong vùng.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pillar-item">
+          <div class="pillar-head">
+            <span class="pillar-num num">Trụ cột 02</span>
+            <h3>Mộc mạc nhà trình tường + Điểm nhấn nhận diện</h3>
+            <p class="pillar-analogy">Tương phản giữa nền đất ấm truyền thống và đồ họa hiện đại.</p>
+          </div>
+          <div class="pillar-body">
+            <p>Giữ nền chủ đạo là vàng nâu đất trình tường, gỗ mộc, trụ đá, liếp tre và ngói âm dương Nguyên Bình; tạo tương phản sắc nét bằng xanh cổ vịt trầm (<code>#0B4A53</code>), cam đất (<code>#FAAA6D</code>) và điểm nhấn chàm nhuộm Tày – Nùng trên logo, ly mang đi và tạp dề.</p>
+            <div class="sub-panel">
+              <strong>Lưu ý thủ công bền vững &amp; vận hành</strong>
+              Tận dụng đá hộc, tre nứa, vải thổ cẩm dệt tay cho lót ly, đệm ngồi, đèn trang trí. <em>Bắt buộc xử lý chống ẩm, dễ lau chùi</em> trên toàn bộ bề mặt bàn ghế tiếp xúc trực tiếp để giữ sự chỉn chu lâu dài.
+            </div>
+          </div>
+        </article>
+
+        <article class="pillar-item">
+          <div class="pillar-head">
+            <span class="pillar-num num">Trụ cột 03</span>
+            <h3>Menu Phễu: Cà phê nền tảng + Hương vị Non nước Cao Bằng</h3>
+            <p class="pillar-analogy">Gọn gàng nhưng sâu trải nghiệm — đồng bộ thực đơn đang chạy và mùa vụ.</p>
+          </div>
+          <div class="pillar-body">
+            <p><strong>Cốt lõi chất lượng (Core Coffee):</strong> Hạt Việt Nam chất lượng cao (Fine Robusta Gia Lai đậm gu địa phương &amp; Arabica Blend / Cold Brew chuẩn specialty cho khách quốc tế).</p>
+            <div class="menu-showcase-row">
+              <div class="ingredient-plate">
+                <img src="assets/hero-chestnut-feature.png" alt="Hạt dẻ Cao Bằng trong giỏ tre">
+                <div>
+                  <span class="status-tag">Đang chạy · Menu Special</span>
+                  <strong>Chương 01 · Hạt dẻ Cao Bằng</strong>
+                  <span>Cà phê hạt dẻ, Matcha hạt dẻ (tùy chọn Làm nóng +5) · có thể mở rộng Latte hạt dẻ nướng, kem hạt dẻ.</span>
+                </div>
+              </div>
+              <div class="ingredient-plate">
+                <img src="assets/hero-mac-kham.png" alt="Quả mác kham rừng đá Cao Bằng">
+                <div>
+                  <span class="status-tag">Đang chạy · Menu Special</span>
+                  <strong>Chương 02 · Mác kham rừng đá</strong>
+                  <span>Cold brew mác kham, Trà mác kham, Nước ép mác kham — chua thanh, hậu ngọt sâu.</span>
+                </div>
+              </div>
+            </div>
+            <div class="sub-panel">
+              <span class="status-tag status-tag--season">Hướng mở rộng theo mùa vụ</span>
+              <strong>Nông sản bản địa tiếp theo:</strong> Cà phê / Trà kết hợp <em>Quýt Trà Lĩnh</em> (tiếp nối Cold Brew Quýt hiện có); dòng <em>Trà Shan tuyết cổ thụ</em>, trà ô long bản địa kết hợp <em>mật ong rừng</em>, <em>mận Bảo Lạc</em>, <em>lê Đông Khê</em> theo mùa.
+            </div>
+          </div>
+        </article>
+
+        <article class="pillar-item">
+          <div class="pillar-head">
+            <span class="pillar-num num">Trụ cột 04</span>
+            <h3>Cà phê + Góc Quà Tặng Đặc Sản (Retail-tainment)</h3>
+            <p class="pillar-analogy">Biến một góc nhà trình tường thành kệ đặc sản &amp; lưu niệm tinh tuyển.</p>
+          </div>
+          <div class="pillar-body">
+            <p>Giải quyết tâm lý du khách ngại vào chợ truyền thống vì sợ mua nhầm hoặc bao bì kém thẩm mỹ; đồng thời tăng biên lợi nhuận và đưa thương hiệu Nâng đi xa theo hành lý khách.</p>
+            <div class="pillar-grid-2">
+              <div class="sub-panel">
+                <strong>Nông sản &amp; đồ uống đóng gói</strong>
+                Cà phê rang xay thương hiệu Nâng, trà Shan tuyết, mật ong rừng, bánh khảo, hạt dẻ Trùng Khánh chế biến sẵn.
+              </div>
+              <div class="sub-panel">
+                <strong>Thủ công bản địa tối giản</strong>
+                Túi vải nhuộm chàm Tày – Nùng, móc khóa thổ cẩm nhỏ gọn đóng gói đồng bộ nhận diện Nâng.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="pillar-item">
+          <div class="pillar-head">
+            <span class="pillar-num num">Trụ cột 05</span>
+            <h3>Trải nghiệm “Mới mẻ bắt đầu từ cà phê”</h3>
+            <p class="pillar-analogy">Khắc phục tính mùa vụ du lịch bằng lịch sinh hoạt văn hóa cuối tuần.</p>
+          </div>
+          <div class="pillar-body">
+            <p>Cao Bằng có mùa cao điểm (lúa chín, hoa tam giác mạch, mùa nước lớn thác Bản Giốc) và mùa thấp điểm. Để quán sống khỏe quanh năm nhờ khách bản địa, định kỳ tổ chức các hoạt động nhỏ gọn cuối tuần: <strong>buổi thử nếm cà phê (cupping)</strong>, <strong>workshop pha chế thủ công (pour-over / cold brew)</strong> và <strong>giao lưu văn hóa, âm nhạc acoustic</strong> ấm cúng.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 4: VISUAL IDENTITY SYSTEM ================= -->
+    <section class="chapter" id="nhan-dien" aria-labelledby="headingNhanDien">
+      <div class="chapter-head">
+        <h2 class="chapter-title" id="headingNhanDien">Hệ thống nhận diện thị giác chuẩn hóa</h2>
+        <p class="chapter-intro">
+          Trích xuất trực tiếp từ logo gốc đang sử dụng và bộ menu phát hành thực tế. Bấm chọn từng bề mặt để kiểm tra phiên bản logo, bấm vào ô màu để sao chép mã HEX.
+        </p>
+      </div>
+
+      <!-- 4.1 Logo Tester -->
+      <div class="logo-studio">
+        <div class="logo-stage-card">
+          <div class="logo-stage-bar">
+            <div class="segmented" role="group" aria-label="Chọn bề mặt đặt logo">
+              <button type="button" class="seg-btn" data-surface="teal" aria-pressed="true">Xanh cổ vịt</button>
+              <button type="button" class="seg-btn" data-surface="cream" aria-pressed="false">Kem ngà</button>
+              <button type="button" class="seg-btn" data-surface="earth" aria-pressed="false">Đất trình tường</button>
+              <button type="button" class="seg-btn" data-surface="kraft" aria-pressed="false">Giấy Kraft</button>
+            </div>
+            <button type="button" class="btn btn-ghost" id="toggleSafeZoneBtn" aria-pressed="false">
+              <span>Hiện vùng an toàn</span>
+            </button>
+          </div>
+
+          <div class="logo-stage-canvas" id="logoStageCanvas" data-safe="false">
+            <div class="logo-safe-box">
+              <span class="logo-safe-tag">min = cao chữ CAFE'</span>
+              <img id="logoStageImg" src="assets/logo-nang-cafe-reverse.png" alt="Xem trước logo Nâng Cafe trên bề mặt đã chọn">
+            </div>
+          </div>
+
+          <div class="logo-stage-foot">
+            <span id="logoSurfaceNote">Dùng bản âm bản trên nền xanh cổ vịt đậm (#0B4A53 / #083036)</span>
+            <code id="logoFileCode">assets/logo-nang-cafe-reverse.png</code>
+          </div>
+        </div>
+
+        <aside class="logo-rules">
+          <div>
+            <h3>Giải phẫu &amp; Quy tắc ứng dụng Logo</h3>
+            <ul class="anatomy-list">
+              <li><strong>Chữ “Nâng” bo tròn hiện đại:</strong> Dáng hình học vững chãi, dễ đọc từ xa trên biển hiệu lẫn khi thu nhỏ trên ly 8oz.</li>
+              <li><strong>Dấu mũ chữ “â” vòm cam đất (<code>#FAAA6D</code>):</strong> Kết tinh 3 hình ảnh — mái ngói âm dương, mặt trời mọc (khởi đầu) và đồi núi Cao Bằng.</li>
+              <li><strong>Tỉ lệ mặt trước ly giấy:</strong> Chiều ngang logo chiếm <strong>35% – 40%</strong> chiều ngang mặt ly để giữ độ thoáng, hiện đại.</li>
+              <li><strong>In 1 màu / Khắc laser:</strong> Dùng đơn sắc <code>#0B4A53</code> trên ly nhựa trong, hoặc khắc chìm / nung trên gốm và lót ly gỗ tre.</li>
+            </ul>
+          </div>
+          <div class="sub-panel">
+            <strong>Kho tệp sẵn có trong dự án</strong>
+            <code>logo-nang-cafe.jpg</code> (hộp nền teal) · <code>logo-nang-cafe.png</code> (dương bản nền trong) · <code>logo-nang-cafe-reverse.png</code> (âm bản nền trong).
+          </div>
+        </aside>
+      </div>
+
+      <!-- 4.2 Color Palette -->
+      <h3 class="subhead">Bảng màu chuẩn (Bấm vào ô để sao chép mã HEX)</h3>
+
+      <p class="palette-group-title">Màu Logo &amp; Điểm nhấn thương hiệu</p>
+      <div class="swatch-grid">
+        <button type="button" class="swatch-btn" data-hex="#0B4A53" data-label="Xanh Cổ Vịt Logo">
+          <div class="swatch-chip" style="background:#0B4A53;">
+            <span class="swatch-hex-badge">#0B4A53</span>
+            <span class="swatch-copy-hint">Sao chép</span>
+          </div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Xanh Cổ Vịt Logo</span>
+            <span class="swatch-specs num">RGB 11,74,83 · CMYK 87,11,0,67</span>
+            <span class="swatch-role">Màu nền logo gốc, chữ dương bản, in 1 màu ly nhựa trong.</span>
+          </div>
+        </button>
+
+        <button type="button" class="swatch-btn" data-hex="#083036" data-label="Xanh Cổ Vịt Sâu">
+          <div class="swatch-chip" style="background:#083036;">
+            <span class="swatch-hex-badge">#083036</span>
+            <span class="swatch-copy-hint">Sao chép</span>
+          </div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Xanh Cổ Vịt Sâu</span>
+            <span class="swatch-specs num">RGB 8,48,54 · CMYK 85,11,0,79</span>
+            <span class="swatch-role">Nền đảo sắc Tờ Special, trang bìa, vùng tối sang trọng.</span>
+          </div>
+        </button>
+
+        <button type="button" class="swatch-btn" data-hex="#FAAA6D" data-label="Cam Đất Logo">
+          <div class="swatch-chip swatch-chip--light" style="background:#FAAA6D;">
+            <span class="swatch-hex-badge">#FAAA6D</span>
+            <span class="swatch-copy-hint">Sao chép</span>
+          </div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Cam Đất Logo</span>
+            <span class="swatch-specs num">RGB 250,170,109 · CMYK 0,32,56,2</span>
+            <span class="swatch-role">Dấu vòm chữ “â” và chữ CAFE' trên logo; sắc ấm ngói âm dương.</span>
+          </div>
+        </button>
+
+        <button type="button" class="swatch-btn" data-hex="#8A4512" data-label="Cam Đất Đậm">
+          <div class="swatch-chip" style="background:#8A4512;">
+            <span class="swatch-hex-badge">#8A4512</span>
+            <span class="swatch-copy-hint">Sao chép</span>
+          </div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Cam Đất Đậm (In / Chữ)</span>
+            <span class="swatch-specs num">RGB 138,69,18 · CMYK 0,50,87,46</span>
+            <span class="swatch-role">Điểm nhấn chữ/icon ấm đạt tương phản cao trên nền giấy kem.</span>
+          </div>
+        </button>
+      </div>
+
+      <p class="palette-group-title">Nền giấy, Vàng đồng &amp; Vật liệu không gian</p>
+      <div class="swatch-grid">
+        <button type="button" class="swatch-btn" data-hex="#F5EAE0" data-label="Kem Ngà Giấy">
+          <div class="swatch-chip swatch-chip--light" style="background:#F5EAE0;">
+            <span class="swatch-hex-badge">#F5EAE0</span>
+            <span class="swatch-copy-hint">Sao chép</span>
+          </div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Kem Ngà Giấy</span>
+            <span class="swatch-specs num">RGB 245,234,224 · CMYK 0,4,9,4</span>
+            <span class="swatch-role">Thay trắng tinh công nghiệp; dùng cho ly giấy, thẻ món, chữ trên teal.</span>
+          </div>
+        </button>
+
+        <button type="button" class="swatch-btn" data-hex="#E5B978" data-label="Vàng Đồng Sáng">
+          <div class="swatch-chip swatch-chip--light" style="background:#E5B978;">
+            <span class="swatch-hex-badge">#E5B978</span>
+            <span class="swatch-copy-hint">Sao chép</span>
+          </div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Vàng Đồng Sáng</span>
+            <span class="swatch-specs num">RGB 229,185,120 · CMYK 0,19,48,10</span>
+            <span class="swatch-role">Họa tiết Hồi Văn Mặt Địu, đường kẻ mảnh và chữ phụ trên nền teal.</span>
+          </div>
+        </button>
+
+        <button type="button" class="swatch-btn" data-hex="#C7A377" data-label="Đất Trình Tường">
+          <div class="swatch-chip swatch-chip--light" style="background:#C7A377;">
+            <span class="swatch-hex-badge">#C7A377</span>
+            <span class="swatch-copy-hint">Sao chép</span>
+          </div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Đất Trình Tường / Kraft</span>
+            <span class="swatch-specs num">RGB 199,163,119 · Vật liệu thực</span>
+            <span class="swatch-role">Sắc vách tường đất, đai giữ nhiệt giấy Kraft nâu và hộp quà mộc.</span>
+          </div>
+        </button>
+
+        <button type="button" class="swatch-btn" data-hex="#1B3B4B" data-label="Chàm Tày - Nùng">
+          <div class="swatch-chip" style="background:#1B3B4B;">
+            <span class="swatch-hex-badge">#1B3B4B</span>
+            <span class="swatch-copy-hint">Sao chép</span>
+          </div>
+          <div class="swatch-meta">
+            <span class="swatch-name">Chàm Vải Tày – Nùng</span>
+            <span class="swatch-specs num">RGB 27,59,75 · Vật liệu dệt</span>
+            <span class="swatch-role">Vải nhuộm chàm làm lót ly, tạp dề nhân viên và túi lưu niệm.</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="contrast-strip" aria-label="Kiểm tra tỷ lệ tương phản màu chữ">
+        <div class="contrast-pill" style="background:#083036; color:#F5EAE0;">
+          <span>Kem trên Teal sâu</span>
+          <span class="contrast-ratio num">10.4:1</span>
+        </div>
+        <div class="contrast-pill" style="background:#083036; color:#E5B978;">
+          <span>Vàng đồng trên Teal</span>
+          <span class="contrast-ratio num">6.9:1</span>
+        </div>
+        <div class="contrast-pill" style="background:#F5EAE0; color:#0B3D44;">
+          <span>Teal đậm trên Kem</span>
+          <span class="contrast-ratio num">10.4:1</span>
+        </div>
+        <div class="contrast-pill" style="background:#F5EAE0; color:#8A4512;">
+          <span>Cam đất trên Kem</span>
+          <span class="contrast-ratio num">6.2:1</span>
+        </div>
+      </div>
+
+      <!-- 4.3 Typography -->
+      <h3 class="subhead">Bộ chữ tiếng Việt đồng bộ</h3>
+      <div class="type-ledger">
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>Fraunces</strong>
+            <span>Tiêu đề cảm xúc · 500–700</span>
+          </div>
+          <div class="specimen-display">Nâng vị nguyên bản, chạm nét vùng cao</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>Source Serif 4</strong>
+            <span>Câu chuyện · Manifesto · Mô tả món</span>
+          </div>
+          <div class="specimen-serif">Dù bạn là người con Cao Bằng ghé quán mỗi sáng, hay người lữ khách phương xa vừa vượt qua những cung đèo để tới đây…</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>Be Vietnam Pro</strong>
+            <span>UI · Thân văn · Thông số in ấn</span>
+          </div>
+          <div class="specimen-sans">075 tổ 10, P. Sông Hiến, TP. Cao Bằng · Mở cửa 7:00 — 22:00 · IG: @naang.cafe</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">
+            <strong>Bitter / Tabular Numerals</strong>
+            <span>Chỉ mục chương · Giá · Dung tích</span>
+          </div>
+          <div class="specimen-num num">01 · 02 · 8oz / 12oz / 16oz / 22oz · 45 · 50 · 55 · 60</div>
+        </div>
+      </div>
+
+      <!-- 4.4 Patterns -->
+      <h3 class="subhead">Hệ họa tiết đồ họa &amp; Hoa văn Tày – Nùng</h3>
+      <div class="pattern-toolbar">
+        <div class="segmented" role="group" aria-label="Đổi màu nền xem họa tiết">
+          <button type="button" class="seg-btn" data-pat-bg="#EDE0C8" aria-pressed="true">Nền ngà ấm</button>
+          <button type="button" class="seg-btn" data-pat-bg="#083036" aria-pressed="false">Nền teal sâu</button>
+          <button type="button" class="seg-btn" data-pat-bg="#C9AD88" aria-pressed="false">Nền giấy Kraft</button>
+        </div>
+        <a class="btn btn-ghost" href="hoa-van-tay-nung-preview.html" target="_blank" rel="noopener">
+          <span>Mở bảng thử hoa văn đầy đủ</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 3h6v6"/>
+            <path d="M10 14 21 3"/>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="pattern-grid" id="patternGrid">
+        <article class="pattern-tile-card">
+          <div class="pattern-preview-box pattern-preview-box--band" data-pat-surface style="background-image:url('assets/patterns/nang-vom-ngoi-am-duong.svg');"></div>
+          <div class="pattern-card-body">
+            <div>
+              <h4>Dải Vòm Chữ Â &amp; Mái Ngói Âm Dương</h4>
+              <p>Phát triển từ dấu mũ chữ “â” kết hợp sóng mái ngói âm dương &amp; dòng sông Hiến. Dùng cho chân ly giấy, đai giữ nhiệt Cup Sleeve và khắc laser lót ly.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="pattern-tile-card">
+          <div class="pattern-preview-box pattern-preview-box--tile" data-pat-surface style="background-image:url('assets/patterns/tay-nung-03-hoi-van-mat-diu-gold.svg'); background-color:#083036;"></div>
+          <div class="pattern-card-body">
+            <div>
+              <h4>Hồi Văn Mặt Địu Cổ Điển (Vàng sáng)</h4>
+              <p>Đang ứng dụng trên Tờ Special nền teal sâu <code>#083036</code> và trang bìa ấn phẩm cao cấp.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="pattern-tile-card">
+          <div class="pattern-preview-box pattern-preview-box--tile" data-pat-surface style="background-image:url('assets/patterns/tay-nung-02-song-thoi-det.svg');"></div>
+          <div class="pattern-card-body">
+            <div>
+              <h4>Sóng Thoi Dệt Chìm</h4>
+              <p>Đang ứng dụng làm nền dập chìm trên 3 tờ Menu A4 nền ngà ấm <code>#EDE0C8</code> (Cà phê, Matcha &amp; Trà, Trái cây).</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="pattern-tile-card">
+          <div class="pattern-preview-box pattern-preview-box--tile" data-pat-surface style="background-image:url('assets/patterns/tay-nung-01-hoa-thi-duong-dai.svg');"></div>
+          <div class="pattern-card-body">
+            <div>
+              <h4>Hoa Thị Đương Đại</h4>
+              <p>Hoa 8 cánh thổ cẩm Tày – Nùng tối giản nét mảnh; ưu tiên cho túi cà phê rang xay và hộp quà đặc sản.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 5: CUP & PACKAGING DESIGN BRIEF ================= -->
+    <section class="chapter" id="ly-coc" aria-labelledby="headingLyCoc">
+      <div class="chapter-head">
+        <h2 class="chapter-title" id="headingLyCoc">Design Brief: Hệ thống Ly Cốc &amp; Ấn phẩm Điểm chạm</h2>
+        <p class="chapter-intro">
+          Bản đặc tả hoàn chỉnh gửi trực tiếp designer và xưởng in/gốm. Chọn từng hạng mục bên trái để xem bố cục kỹ thuật, tỉ lệ logo, câu chuyện 3 dòng mặt sau và đai giữ nhiệt viết tay.
+        </p>
+      </div>
+
+      <div class="brief-workspace">
+        <!-- Left: Interactive Technical Blueprint Viewer -->
+        <div class="blueprint-stage">
+          <div class="blueprint-tabs" role="tablist" aria-label="Bản vẽ kỹ thuật các hạng mục ly cốc">
+            <button type="button" class="bp-tab" role="tab" data-bp="paper-front" aria-selected="true">Ly giấy · Trước</button>
+            <button type="button" class="bp-tab" role="tab" data-bp="paper-back" aria-selected="false">Ly giấy · Sau</button>
+            <button type="button" class="bp-tab" role="tab" data-bp="clear-cup" aria-selected="false">Ly nhựa trong</button>
+            <button type="button" class="bp-tab" role="tab" data-bp="sleeve" aria-selected="false">Đai giữ nhiệt</button>
+            <button type="button" class="bp-tab" role="tab" data-bp="dine-in" aria-selected="false">Tại quán &amp; Lót ly</button>
+          </div>
+
+          <div class="blueprint-canvas" id="blueprintCanvas"></div>
+
+          <div class="blueprint-controls" id="blueprintControls">
+            <span id="blueprintSpecSummary">Khổ 8oz / 12oz / 16oz · Giấy kem ngà nhám nhẹ 2 lớp · Logo chiếm 38% bề ngang.</span>
+          </div>
+        </div>
+
+        <!-- Right: Detailed Production Brief -->
+        <div class="brief-specs">
+          <article class="spec-section">
+            <h3>
+              <span>Hạng mục A · Ly giấy nóng &amp; lạnh</span>
+              <span class="spec-size-tag num">8oz · 12oz · 16oz</span>
+            </h3>
+            <dl class="spec-dl">
+              <div>
+                <dt>Chất liệu</dt>
+                <dd>Giấy kraft trắng ngà (<code>#F5EAE0</code>) hoặc giấy dày 2 lớp (ripple / double wall) bề mặt nhám nhẹ, cầm chắc tay và giữ nhiệt tốt trong tiết trời se lạnh Cao Bằng.</dd>
+              </div>
+              <div>
+                <dt>Mặt trước</dt>
+                <dd>Đặt logo <code>Nâng CAFE'</code> bản 2 màu (chữ xanh cổ vịt <code>#0B4A53</code> + dấu vòm cam đất <code>#FAAA6D</code>) ở chính giữa, bề ngang chiếm <strong>35% – 40%</strong> mặt ly.</dd>
+              </div>
+              <div>
+                <dt>Mặt sau</dt>
+                <dd>
+                  Đoạn storytelling 3 dòng font thanh mảnh:<br>
+                  <em>“Nâng – tiếng Tày, Nùng nghĩa là số 1. Khởi đầu một ngày mới, một trải nghiệm mới từ những điều mộc mạc nhất của Cao Bằng.”</em><br>
+                  Kèm ô tick: <code>Coffee · Tea · Signature · Ice · Sugar</code> và chân ly: <code>075 Sông Hiến, Cao Bằng | IG: @naang.cafe</code>.
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="spec-section">
+            <h3>
+              <span>Hạng mục B · Ly nhựa lạnh &amp; Đai giữ nhiệt</span>
+              <span class="spec-size-tag num">16oz · 22oz</span>
+            </h3>
+            <dl class="spec-dl">
+              <div>
+                <dt>Ly PET/PP trong</dt>
+                <dd>Dành cho món phân tầng (Cà phê hạt dẻ, Cold Brew Mác kham, Cold Brew Chanh vàng, Sen cốm cốt dừa). Chỉ in <strong>1 màu Xanh cổ vịt <code>#0B4A53</code></strong> hoặc logo 2 màu mặt trước để khoe màu tự nhiên của đồ uống.</dd>
+              </div>
+              <div>
+                <dt>Cup Sleeve</dt>
+                <dd>Giấy Kraft nâu hoặc giấy mỹ thuật kem ngà, chạy viền họa tiết dải mái ngói âm dương &amp; vòm <code>â</code> màu xanh cổ vịt. Chừa khung trống kèm dòng gợi mở: <strong>“Chúc bạn một ngày...”</strong> để barista viết tay.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="spec-section">
+            <h3>
+              <span>Hạng mục C · Cốc phục vụ tại quán</span>
+              <span class="spec-size-tag">Dine-in · Không ly giấy</span>
+            </h3>
+            <dl class="spec-dl">
+              <div>
+                <dt>Cốc gốm / sứ</dt>
+                <dd>Cho Cà phê nóng, Latte, Cà phê hạt dẻ nóng, Trà nóng: gốm men hỏa biến xanh cổ vịt trầm hoặc men kem chấm khoáng thô mộc. Khắc chìm hoặc in nung logo nhỏ gọn ở mép dưới thành cốc.</dd>
+              </div>
+              <div>
+                <dt>Ly thủy tinh</dt>
+                <dd>Cho Cà phê đá, Cold Brew: thủy tinh dày dáng trụ tối giản hoặc vân sọc dọc cổ điển, in logo trắng kem hoặc xanh cổ vịt mờ.</dd>
+              </div>
+              <div>
+                <dt>Lót ly (Coaster)</dt>
+                <dd>Vải nhuộm chàm Tày – Nùng hoặc gỗ/tre ép khắc laser logo Nâng và họa tiết mái ngói âm dương.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="spec-section">
+            <h3>
+              <span>Yêu cầu kỹ thuật &amp; Bàn giao</span>
+              <span class="spec-size-tag">.AI · .PDF · Mockup</span>
+            </h3>
+            <dl class="spec-dl">
+              <div>
+                <dt>File bàn giao</dt>
+                <dd>Vector gốc (<code>.AI</code>, <code>.PDF</code> outline font) theo khuôn trải phẳng từng cỡ ly + mockup 3D đặt trên nền bàn gỗ / tường đất trình tường.</dd>
+              </div>
+              <div>
+                <dt>Chuẩn màu in</dt>
+                <dd>Đối chiếu mã Pantone / CMYK thực tế giữa <strong>giấy nhám</strong> và <strong>nhựa trong</strong> trước khi in hàng loạt để tránh lệch tông xanh cổ vịt và cam đất.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <aside class="tip-band">
+            <h3>Mẹo tối ưu chi phí in ấn giai đoạn đầu</h3>
+            <p>
+              Chỉ đặt <strong>1 mẫu ly giấy trơn màu kem ngà</strong> cho mọi cỡ, sau đó đầu tư thiết kế thật đẹp <strong>2 mẫu Đai giữ nhiệt (Cup Sleeve)</strong> kèm <strong>tem dán (Sticker) cắt bế hình vòm dấu mũ chữ “â”</strong>. Cách này giảm tồn kho theo cỡ ly và giúp đổi thông điệp linh hoạt theo từng mùa du lịch Cao Bằng (mùa hoa tam giác mạch, mùa hạt dẻ Trùng Khánh, mùa mác kham).
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHAPTER 6: RISK MANAGEMENT & NEXT ROADMAP ================= -->
+    <section class="chapter" id="lo-trinh" aria-labelledby="headingLoTrinh">
+      <div class="chapter-head">
+        <h2 class="chapter-title" id="headingLoTrinh">Ranh giới vận hành &amp; Lộ trình mở rộng nhánh Branding</h2>
+        <p class="chapter-intro">
+          Một tuyên ngôn văn hóa lớn đi kèm lời hứa cao về sự tử tế. Đây là 3 nguyên tắc vận hành không thỏa hiệp cùng 3 hạng mục tiếp theo sẵn sàng triển khai trên nhánh <code>branding</code>.
+        </p>
+      </div>
+
+      <div class="risk-roadmap-grid">
+        <article class="ledger-panel">
+          <h3>Quản trị rủi ro vận hành (Risk Management)</h3>
+          <ul class="check-list">
+            <li>
+              <span class="check-marker check-marker--warn" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+              </span>
+              <div>
+                <strong>Không làm hời hợt chất lượng cà phê nền</strong>
+                Hạt cà phê rang xay chỉn chu (Fine Robusta / Arabica Blend), chiết xuất ổn định tương xứng niềm tự hào “cà phê của người đồng mình”.
+              </div>
+            </li>
+            <li>
+              <span class="check-marker check-marker--warn" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+              </span>
+              <div>
+                <strong>Nguyên liệu bản địa thật — nói không với syrup rẻ tiền</strong>
+                Hạt dẻ, mác kham, quýt, trà Shan tuyết phải dùng nông sản thật; tránh syrup hương liệu công nghiệp làm phản bội cam kết chân thật của thương hiệu.
+              </div>
+            </li>
+            <li>
+              <span class="check-marker check-marker--warn" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+              </span>
+              <div>
+                <strong>Giữ chuẩn cốc thật tại quán &amp; nội thất sạch khô</strong>
+                Duy trì cốc gốm/thủy tinh tại chỗ (điểm cộng lớn từ khách quốc tế trên Google Maps) và xử lý bề mặt gỗ/đất chống ẩm dễ vệ sinh.
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="ledger-panel">
+          <h3>Ba hướng triển khai tiếp theo</h3>
+          <ul class="check-list">
+            <li>
+              <span class="check-marker" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+              <div>
+                <strong>1. Bộ quy tắc ứng xử &amp; phục vụ (Service Standard)</strong>
+                Chuyển hóa tinh thần “người đồng mình” thành cách nhân viên chào hỏi, mời nước, giới thiệu món bản địa và chăm sóc khách tại hiên nhà.
+              </div>
+            </li>
+            <li>
+              <span class="check-marker" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+              <div>
+                <strong>2. Thiết kế ấn phẩm song ngữ Việt – Anh</strong>
+                Diễn giải tinh tế cụm từ “người đồng mình” trên menu song ngữ và bộ postcard tặng khách du lịch quốc tế kèm tranh ký họa quán.
+              </div>
+            </li>
+            <li>
+              <span class="check-marker" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+              <div>
+                <strong>3. Kế hoạch truyền thông dài hạn</strong>
+                Xây dựng các tuyến nội dung kể chuyện nông sản theo mùa, nghệ nhân và con người Cao Bằng xoay quanh trục “Cà phê của người đồng mình”.
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer num">
+    <span>Nâng Cafe · Cà phê của người đồng mình · 075 tổ 10, P. Sông Hiến, TP. Cao Bằng</span>
+    <div class="footer-links">
+      <a href="dashboard.html">Trung tâm Menu</a>
+      <a href="menu-signature.html">Menu Special</a>
+      <a href="hoa-van-tay-nung-preview.html">Kho Họa tiết Tày – Nùng</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= TOAST ================= */
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 2200);
+  }
+
+  /* ================= PRINT ================= */
+  document.getElementById('printBrandBtn').addEventListener('click', () => window.print());
+
+  /* ================= SCROLL SPY ================= */
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const sections = navLinks
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          const id = '#' + entry.target.id;
+          navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === id ? 'true' : 'false'));
+        }
+      }
+    }, { rootMargin: '-28% 0px -60% 0px', threshold: 0 });
+    sections.forEach(sec => io.observe(sec));
+  }
+
+  /* ================= LOGO SURFACE SWITCHER ================= */
+  const LOGO_SURFACES = {
+    teal: {
+      bg: '#0B4A53',
+      src: 'assets/logo-nang-cafe-reverse.png',
+      note: 'Dùng bản âm bản trên nền xanh cổ vịt đậm (#0B4A53 / #083036) hoặc vải chàm tối.'
+    },
+    cream: {
+      bg: '#F5EAE0',
+      src: 'assets/logo-nang-cafe.png',
+      note: 'Dùng bản dương bản 2 màu trên ly giấy kem ngà (#F5EAE0), giấy mỹ thuật và nền sáng.'
+    },
+    earth: {
+      bg: '#C7A377',
+      src: 'assets/logo-nang-cafe.png',
+      note: 'Dùng bản dương bản (hoặc đơn sắc #0B4A53) trên nền tường đất trình tường và hộp mộc.'
+    },
+    kraft: {
+      bg: '#B8966E',
+      src: 'assets/logo-nang-cafe.png',
+      note: 'Trên giấy Kraft nâu nên test độ tương phản cam đất #FAAA6D hoặc ưu tiên in đơn sắc #0B4A53.'
+    }
+  };
+
+  const logoCanvas = document.getElementById('logoStageCanvas');
+  const logoImg = document.getElementById('logoStageImg');
+  const logoNote = document.getElementById('logoSurfaceNote');
+  const logoCode = document.getElementById('logoFileCode');
+
+  document.querySelectorAll('[data-surface]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.surface;
+      const cfg = LOGO_SURFACES[key];
+      if (!cfg) return;
+      document.querySelectorAll('[data-surface]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      logoCanvas.style.backgroundColor = cfg.bg;
+      logoImg.src = cfg.src;
+      logoNote.textContent = cfg.note;
+      logoCode.textContent = cfg.src;
+    });
+  });
+
+  const safeBtn = document.getElementById('toggleSafeZoneBtn');
+  safeBtn.addEventListener('click', () => {
+    const next = logoCanvas.dataset.safe !== 'true';
+    logoCanvas.dataset.safe = String(next);
+    safeBtn.setAttribute('aria-pressed', String(next));
+    safeBtn.querySelector('span').textContent = next ? 'Ẩn vùng an toàn' : 'Hiện vùng an toàn';
+  });
+
+  /* ================= CLICK-TO-COPY COLOR SWATCHES ================= */
+  document.querySelectorAll('.swatch-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const hex = btn.dataset.hex;
+      const label = btn.dataset.label;
+      try {
+        await navigator.clipboard.writeText(hex);
+        showToast(`Đã sao chép ${hex} (${label})`);
+      } catch {
+        const tmp = document.createElement('input');
+        tmp.value = hex;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+        showToast(`Đã sao chép ${hex} (${label})`);
+      }
+    });
+  });
+
+  /* ================= PATTERN SURFACE SWITCHER ================= */
+  document.querySelectorAll('[data-pat-bg]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const bg = btn.dataset.patBg;
+      document.querySelectorAll('[data-pat-bg]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      document.querySelectorAll('[data-pat-surface]').forEach(box => {
+        box.style.backgroundColor = bg;
+      });
+    });
+  });
+
+  /* ================= INTERACTIVE CUP BLUEPRINT VIEWER ================= */
+  const bpCanvas = document.getElementById('blueprintCanvas');
+  const bpControls = document.getElementById('blueprintControls');
+  let sleeveMaterial = 'kraft'; // 'kraft' | 'cream'
+  let sleeveWish = 'bình yên giữa Cao Bằng!';
+
+  function escapeXml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function archBandPaths(yBase, strokeColor, accentColor, xStart, xEnd) {
+    let out = '';
+    const step = 36;
+    for (let x = xStart; x < xEnd; x += step) {
+      out += `<path d="M ${x + 3} ${yBase} A 15 15 0 0 1 ${x + 33} ${yBase}" stroke="${strokeColor}" stroke-width="1.35" fill="none"/>`;
+      out += `<path d="M ${x + 9} ${yBase} A 9 9 0 0 1 ${x + 27} ${yBase}" stroke="${strokeColor}" stroke-width="0.95" opacity="0.65" fill="none"/>`;
+      out += `<path d="M ${x + 14.5} ${yBase} A 3.5 3.5 0 0 1 ${x + 21.5} ${yBase}" stroke="${accentColor}" stroke-width="2" fill="none"/>`;
+    }
+    return out;
+  }
+
+  function renderBlueprint(mode) {
+    if (mode === 'paper-front') {
+      bpCanvas.innerHTML = `
+        <svg class="blueprint-svg" viewBox="0 0 420 390" role="img" aria-label="Bản vẽ mặt trước ly giấy Nâng Cafe">
+          <defs>
+            <linearGradient id="cupPaper" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E7D8C5"/>
+              <stop offset="22%" stop-color="#F7EFE5"/>
+              <stop offset="68%" stop-color="#F4E9DC"/>
+              <stop offset="100%" stop-color="#DFCCB5"/>
+            </linearGradient>
+            <clipPath id="cupClip">
+              <path d="M 108 72 L 312 72 L 280 342 Q 210 356 140 342 Z"/>
+            </clipPath>
+          </defs>
+          <!-- Lid -->
+          <path d="M 98 70 Q 100 50 116 46 L 304 46 Q 320 50 322 70 Z" fill="#0B3D44"/>
+          <rect x="92" y="64" width="236" height="12" rx="6" fill="#083036"/>
+          <rect x="128" y="38" width="164" height="10" rx="4" fill="#0E4A52"/>
+
+          <!-- Cup Body -->
+          <path d="M 108 76 L 312 76 L 280 342 Q 210 356 140 342 Z" fill="url(#cupPaper)" stroke="#C6B298" stroke-width="1.2"/>
+          <!-- Rim highlight -->
+          <path d="M 108 76 L 312 76" stroke="#FFFFFF" stroke-width="2" opacity="0.6"/>
+
+          <!-- Real logo centered at ~38% width -->
+          <g clip-path="url(#cupClip)">
+            <image href="assets/logo-nang-cafe.png" x="166" y="158" width="88" height="44" preserveAspectRatio="xMidYMid meet"/>
+            <!-- Subtle arch motif band near cup base -->
+            <line x1="130" y1="304" x2="290" y2="304" stroke="#B07B3E" stroke-width="0.8" opacity="0.55"/>
+            ${archBandPaths(328, '#0B4A53', '#F2A05C', 132, 288)}
+            <line x1="130" y1="333" x2="290" y2="333" stroke="#B07B3E" stroke-width="0.8" opacity="0.55"/>
+          </g>
+
+          <!-- Dimension callouts overlaid cleanly above logo -->
+          <g stroke="#0B4A53" stroke-width="1" opacity="0.55">
+            <line x1="166" y1="132" x2="166" y2="152" stroke-dasharray="2.5 2.5"/>
+            <line x1="254" y1="132" x2="254" y2="152" stroke-dasharray="2.5 2.5"/>
+            <line x1="166" y1="138" x2="254" y2="138"/>
+          </g>
+          <text x="210" y="128" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="600" fill="#0B4A53">Logo 35%–40% bề ngang ly</text>
+
+          <!-- Bottom callout -->
+          <text x="210" y="374" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#5E554A">Dải vòm chữ “â” &amp; mái ngói âm dương chạy viền đáy ly · Giấy 2 lớp nhám nhẹ</text>
+        </svg>
+      `;
+      bpControls.innerHTML = '<span><strong>Hạng mục A (Mặt trước):</strong> Khổ 8oz / 12oz / 16oz · Nền giấy kem ngà <code>#F5EAE0</code> · Logo bản 2 màu chiếm 35–40% bề ngang.</span>';
+    } else if (mode === 'paper-back') {
+      bpCanvas.innerHTML = `
+        <svg class="blueprint-svg" viewBox="0 0 420 390" role="img" aria-label="Bản vẽ mặt sau ly giấy Nâng Cafe với câu chuyện 3 dòng và ô tick món">
+          <defs>
+            <linearGradient id="cupPaperBack" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E7D8C5"/>
+              <stop offset="22%" stop-color="#F7EFE5"/>
+              <stop offset="68%" stop-color="#F4E9DC"/>
+              <stop offset="100%" stop-color="#DFCCB5"/>
+            </linearGradient>
+          </defs>
+          <!-- Lid -->
+          <path d="M 98 70 Q 100 50 116 46 L 304 46 Q 320 50 322 70 Z" fill="#0B3D44"/>
+          <rect x="92" y="64" width="236" height="12" rx="6" fill="#083036"/>
+          <rect x="128" y="38" width="164" height="10" rx="4" fill="#0E4A52"/>
+
+          <!-- Cup Body -->
+          <path d="M 108 76 L 312 76 L 280 342 Q 210 356 140 342 Z" fill="url(#cupPaperBack)" stroke="#C6B298" stroke-width="1.2"/>
+
+          <!-- Mini arch mark at top -->
+          <path d="M 196 116 A 14 14 0 0 1 224 116" stroke="#F2A05C" stroke-width="4.5" fill="none"/>
+
+          <!-- 3-line story -->
+          <g text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="11.2" fill="#0B3D44">
+            <text x="210" y="142" font-weight="600">Nâng – tiếng Tày, Nùng nghĩa là số 1.</text>
+            <text x="210" y="159">Khởi đầu một ngày mới, một trải nghiệm mới</text>
+            <text x="210" y="176">từ những điều mộc mạc nhất của Cao Bằng.</text>
+          </g>
+
+          <!-- Divider -->
+          <line x1="158" y1="196" x2="262" y2="196" stroke="#B07B3E" stroke-width="0.9" opacity="0.55"/>
+
+          <!-- Tick boxes -->
+          <g font-family="Be Vietnam Pro, sans-serif" font-size="10.2" font-weight="500" fill="#112D32">
+            <rect x="148" y="212" width="11" height="11" rx="2" fill="none" stroke="#0B4A53" stroke-width="1.2"/>
+            <text x="164" y="221">Coffee</text>
+
+            <rect x="216" y="212" width="11" height="11" rx="2" fill="none" stroke="#0B4A53" stroke-width="1.2"/>
+            <text x="232" y="221">Tea</text>
+
+            <rect x="148" y="234" width="11" height="11" rx="2" fill="none" stroke="#0B4A53" stroke-width="1.2"/>
+            <path d="M150.5 239.5 L153 242 L157.5 236.5" stroke="#944E18" stroke-width="1.5" fill="none"/>
+            <text x="164" y="243" font-weight="700" fill="#0B4A53">Signature</text>
+
+            <rect x="148" y="256" width="11" height="11" rx="2" fill="none" stroke="#0B4A53" stroke-width="1.2"/>
+            <text x="164" y="265">Ice</text>
+
+            <rect x="216" y="256" width="11" height="11" rx="2" fill="none" stroke="#0B4A53" stroke-width="1.2"/>
+            <text x="232" y="265">Sugar</text>
+          </g>
+
+          <!-- Address & IG -->
+          <line x1="158" y1="286" x2="262" y2="286" stroke="#B07B3E" stroke-width="0.9" opacity="0.55"/>
+          <text x="210" y="306" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" font-weight="600" fill="#0B4A53">075 Sông Hiến, Cao Bằng</text>
+          <text x="210" y="321" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.2" fill="#5E554A">IG: @naang.cafe · Cà phê của người đồng mình</text>
+
+          <text x="210" y="374" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#5E554A">Bố cục mặt sau: Storytelling 3 dòng + 5 ô tick + địa chỉ &amp; Instagram</text>
+        </svg>
+      `;
+      bpControls.innerHTML = '<span><strong>Hạng mục A (Mặt sau):</strong> 3 dòng kể chuyện font <code>Source Serif 4</code> + 5 ô tick chọn món + địa chỉ <code>075 Sông Hiến</code>.</span>';
+    } else if (mode === 'clear-cup') {
+      bpCanvas.innerHTML = `
+        <svg class="blueprint-svg" viewBox="0 0 420 390" role="img" aria-label="Bản vẽ ly nhựa trong suốt in 1 màu xanh cổ vịt cho món Signature phân tầng">
+          <defs>
+            <linearGradient id="drinkLayer" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3E2314" stop-opacity="0.92"/>
+              <stop offset="32%" stop-color="#6B3D20" stop-opacity="0.88"/>
+              <stop offset="46%" stop-color="#E5C89F" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#F2E2C9" stop-opacity="0.96"/>
+            </linearGradient>
+            <linearGradient id="plasticSheen" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.38"/>
+              <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+              <stop offset="82%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.30"/>
+            </linearGradient>
+            <clipPath id="petClip">
+              <path d="M 118 88 L 302 88 L 278 334 Q 210 348 142 334 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Flat clear lid & straw -->
+          <rect x="234" y="18" width="9" height="80" rx="4" fill="#0B4A53" transform="rotate(8 238 58)"/>
+          <path d="M 110 86 Q 112 74 128 74 L 292 74 Q 308 74 310 86 Z" fill="rgba(255,255,255,0.65)" stroke="#9AB0B3" stroke-width="1.2"/>
+          <rect x="106" y="84" width="208" height="8" rx="4" fill="rgba(255,255,255,0.85)" stroke="#9AB0B3" stroke-width="1"/>
+
+          <!-- Layered Signature drink inside -->
+          <g clip-path="url(#petClip)">
+            <rect x="112" y="114" width="196" height="236" fill="url(#drinkLayer)"/>
+            <!-- Ice cubes hint -->
+            <rect x="150" y="126" width="32" height="26" rx="5" fill="#FFFFFF" opacity="0.22" transform="rotate(-12 166 139)"/>
+            <rect x="200" y="122" width="34" height="26" rx="5" fill="#FFFFFF" opacity="0.24" transform="rotate(10 217 135)"/>
+            <rect x="242" y="132" width="28" height="24" rx="5" fill="#FFFFFF" opacity="0.18" transform="rotate(-6 256 144)"/>
+            <!-- Plastic gloss -->
+            <rect x="112" y="88" width="196" height="262" fill="url(#plasticSheen)"/>
+          </g>
+
+          <!-- Clear cup silhouette -->
+          <path d="M 118 92 L 302 92 L 278 334 Q 210 348 142 334 Z" fill="none" stroke="#8FA5A8" stroke-width="1.5"/>
+
+          <!-- Clean 1-color teal print on front (white backing halo only for readability over dark espresso, or placed on cream layer!) -->
+          <g transform="translate(166, 206)">
+            <rect x="-10" y="-8" width="108" height="58" rx="6" fill="#F5EAE0" opacity="0.16"/>
+            <image href="assets/logo-nang-cafe.png" x="0" y="0" width="88" height="44" preserveAspectRatio="xMidYMid meet"/>
+          </g>
+
+          <text x="210" y="374" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#5E554A">PET / PP trong suốt 16oz &amp; 22oz · In tối giản 1–2 màu để giữ trọn tầng màu đồ uống</text>
+        </svg>
+      `;
+      bpControls.innerHTML = '<span><strong>Hạng mục B (Ly nhựa lạnh):</strong> Khổ 16oz &amp; 22oz · Đặt logo ở vùng thân dưới/giữa để nổi bật lớp phân tầng của Cà phê Hạt dẻ &amp; Cold Brew Mác kham.</span>';
+    } else if (mode === 'sleeve') {
+      const isKraft = sleeveMaterial === 'kraft';
+      const fillBg = isKraft ? '#C19E74' : '#F5EAE0';
+      const fillShade = isKraft ? '#AE8A60' : '#E8DAC8';
+      const noteBg = isKraft ? '#F6EEE2' : '#FFFFFF';
+      bpCanvas.innerHTML = `
+        <svg class="blueprint-svg" viewBox="0 0 440 340" role="img" aria-label="Bản vẽ đai giữ nhiệt Cup Sleeve Nâng Cafe có viền mái ngói âm dương và ô viết tay">
+          <defs>
+            <linearGradient id="sleeveGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="${fillShade}"/>
+              <stop offset="20%" stop-color="${fillBg}"/>
+              <stop offset="80%" stop-color="${fillBg}"/>
+              <stop offset="100%" stop-color="${fillShade}"/>
+            </linearGradient>
+            <clipPath id="sleeveClip">
+              <path d="M 38 66 Q 220 44 402 66 L 378 248 Q 220 228 62 248 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Flat die-cut curved sleeve -->
+          <path d="M 38 66 Q 220 44 402 66 L 378 248 Q 220 228 62 248 Z" fill="url(#sleeveGrad)" stroke="#8A6E4E" stroke-width="1.2"/>
+
+          <g clip-path="url(#sleeveClip)">
+            <!-- Top yin-yang roof arch motif band -->
+            <g opacity="0.88">
+              ${archBandPaths(88, '#0B4A53', '#F2A05C', 42, 398)}
+            </g>
+            <!-- Bottom motif band -->
+            <g opacity="0.88">
+              ${archBandPaths(232, '#0B4A53', '#F2A05C', 58, 386)}
+            </g>
+
+            <!-- Left logo lockup -->
+            <image href="assets/logo-nang-cafe.png" x="78" y="128" width="96" height="48" preserveAspectRatio="xMidYMid meet"/>
+            <text x="126" y="190" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="8.5" font-weight="600" fill="#0B3D44">Cà phê của người đồng mình</text>
+
+            <!-- Right handwritten message card -->
+            <rect x="196" y="112" width="166" height="84" rx="8" fill="${noteBg}" stroke="#0B4A53" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="210" y="135" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="600" fill="#0B4A53">Chúc bạn một ngày...</text>
+            <line x1="210" y1="158" x2="348" y2="158" stroke="#B07B3E" stroke-width="0.9" opacity="0.5"/>
+            <line x1="210" y1="180" x2="348" y2="180" stroke="#B07B3E" stroke-width="0.9" opacity="0.5"/>
+            <text x="212" y="154" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="12.5" fill="#944E18">${escapeXml(sleeveWish.slice(0, 28))}</text>
+            <text x="212" y="176" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="11" fill="#0B4A53">— từ Nâng Cafe Cao Bằng</text>
+          </g>
+
+          <text x="220" y="294" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#5E554A">Dùng chung cho ly nóng 8–12oz &amp; ly lạnh 16oz · Viền mái ngói âm dương + ô viết tay barista</text>
+        </svg>
+      `;
+
+      bpControls.innerHTML = `
+        <div class="segmented" role="group" aria-label="Chất liệu đai giữ nhiệt">
+          <button type="button" class="seg-btn" id="sleeveKraftBtn" aria-pressed="${isKraft}">Giấy Kraft nâu</button>
+          <button type="button" class="seg-btn" id="sleeveCreamBtn" aria-pressed="${!isKraft}">Giấy kem ngà</button>
+        </div>
+        <div class="wish-input-wrap">
+          <label for="sleeveWishInput">Thử lời chúc:</label>
+          <input class="wish-input" id="sleeveWishInput" type="text" maxlength="28" value="${escapeXml(sleeveWish)}" placeholder="Nhập lời chúc viết tay...">
+        </div>
+      `;
+
+      document.getElementById('sleeveKraftBtn').addEventListener('click', () => {
+        sleeveMaterial = 'kraft';
+        renderBlueprint('sleeve');
+      });
+      document.getElementById('sleeveCreamBtn').addEventListener('click', () => {
+        sleeveMaterial = 'cream';
+        renderBlueprint('sleeve');
+      });
+      const wishInput = document.getElementById('sleeveWishInput');
+      wishInput.addEventListener('input', e => {
+        sleeveWish = e.target.value || 'thật ấm áp!';
+        const svgText = bpCanvas.querySelector('text[fill="#944E18"]');
+        if (svgText) svgText.textContent = sleeveWish.slice(0, 28);
+      });
+    } else if (mode === 'dine-in') {
+      bpCanvas.innerHTML = `
+        <svg class="blueprint-svg" viewBox="0 0 440 360" role="img" aria-label="Hệ thống cốc gốm, ly thủy tinh sọc và lót ly vải chàm hoặc gỗ tre khắc laser tại quán">
+          <defs>
+            <linearGradient id="ceramicGlaze" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#135A64"/>
+              <stop offset="48%" stop-color="#0B424A"/>
+              <stop offset="100%" stop-color="#07282D"/>
+            </linearGradient>
+            <linearGradient id="ribbedGlass" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#D7E3E4" stop-opacity="0.72"/>
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#C6D6D8" stop-opacity="0.75"/>
+            </linearGradient>
+          </defs>
+
+          <!-- 1. Deep Teal Ceramic Mug (Left) -->
+          <g transform="translate(36, 72)">
+            <!-- Handle -->
+            <path d="M 106 34 C 134 34, 134 94, 104 94" fill="none" stroke="#0B424A" stroke-width="11" stroke-linecap="round"/>
+            <!-- Cup body -->
+            <path d="M 14 20 L 110 20 L 104 114 Q 102 132 62 132 Q 22 132 20 114 Z" fill="url(#ceramicGlaze)"/>
+            <!-- Rim stoneware -->
+            <ellipse cx="62" cy="20" rx="48" ry="8" fill="#C9A882" stroke="#07282D" stroke-width="1"/>
+            <ellipse cx="62" cy="20" rx="42" ry="5.5" fill="#472818"/>
+            <!-- Small engraved logo at lower edge -->
+            <image href="assets/logo-nang-cafe-reverse.png" x="40" y="96" width="44" height="22" opacity="0.88" preserveAspectRatio="xMidYMid meet"/>
+            <!-- Saucer -->
+            <ellipse cx="62" cy="142" rx="64" ry="12" fill="#E9DEC8" stroke="#C5B297" stroke-width="1.2"/>
+            <text x="62" y="176" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="600" fill="#0B3D44">Cốc gốm men hỏa biến</text>
+            <text x="62" y="191" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#5E554A">Khắc logo mép dưới</text>
+          </g>
+
+          <!-- 2. Ribbed Glass (Middle) -->
+          <g transform="translate(182, 48)">
+            <rect x="18" y="16" width="76" height="154" rx="8" fill="url(#ribbedGlass)" stroke="#8CA3A6" stroke-width="1.3"/>
+            <!-- Iced drink inside -->
+            <rect x="22" y="42" width="68" height="122" rx="5" fill="#6D3F22" opacity="0.72"/>
+            <rect x="22" y="100" width="68" height="64" rx="4" fill="#E6CAA4" opacity="0.78"/>
+            <!-- Vertical ribs -->
+            <g stroke="#FFFFFF" stroke-width="1" opacity="0.38">
+              <line x1="34" y1="22" x2="34" y2="164"/>
+              <line x1="48" y1="22" x2="48" y2="164"/>
+              <line x1="64" y1="22" x2="64" y2="164"/>
+              <line x1="78" y1="22" x2="78" y2="164"/>
+            </g>
+            <image href="assets/logo-nang-cafe-reverse.png" x="34" y="114" width="44" height="22" opacity="0.92" preserveAspectRatio="xMidYMid meet"/>
+            <text x="56" y="200" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="600" fill="#0B3D44">Thủy tinh sọc dọc</text>
+            <text x="56" y="215" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#5E554A">In nung trắng kem / teal mờ</text>
+          </g>
+
+          <!-- 3. Coasters (Right: Wood Laser + Indigo Cloth) -->
+          <g transform="translate(302, 74)">
+            <!-- Indigo cloth coaster behind -->
+            <rect x="22" y="8" width="84" height="84" rx="10" fill="#1B3B4B" stroke="#0F2631" stroke-width="1.2"/>
+            <rect x="29" y="15" width="70" height="70" rx="6" fill="none" stroke="#E5B978" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
+            <!-- Bamboo/Wood laser coaster front -->
+            <circle cx="54" cy="108" r="46" fill="#CFAF82" stroke="#9B774B" stroke-width="1.4"/>
+            <circle cx="54" cy="108" r="39" fill="none" stroke="#5A3D22" stroke-width="1" opacity="0.7"/>
+            <path d="M 30 124 A 12 12 0 0 1 54 124 M 54 124 A 12 12 0 0 1 78 124" stroke="#5A3D22" stroke-width="1.3" fill="none"/>
+            <text x="54" y="106" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="13" font-weight="700" fill="#4A3018">Nâng</text>
+            <text x="54" y="176" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="10.5" font-weight="600" fill="#0B3D44">Lót ly vải chàm / gỗ tre</text>
+            <text x="54" y="191" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="9.5" fill="#5E554A">Khắc laser vòm ngói âm dương</text>
+          </g>
+
+          <text x="220" y="330" text-anchor="middle" font-family="Be Vietnam Pro, sans-serif" font-size="11" fill="#5E554A">Điểm chạm được khách quốc tế đánh giá cao: 100% cốc gốm &amp; thủy tinh thật khi uống tại quán</text>
+        </svg>
+      `;
+      bpControls.innerHTML = '<span><strong>Hạng mục C (Tại quán):</strong> Cốc gốm men xanh cổ vịt / men kem chấm khoáng · Ly thủy tinh sọc dọc · Lót ly vải nhuộm chàm hoặc gỗ/tre khắc laser.</span>';
+    }
+  }
+
+  document.querySelectorAll('[data-bp]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-bp]').forEach(t => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+      renderBlueprint(tab.dataset.bp);
+    });
+  });
+
+  renderBlueprint('paper-front');
+})();
+</script>
+</body>
+</html>

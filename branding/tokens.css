@@ -1,0 +1,65 @@
+/* ==========================================================================
+   NÂNG CAFE — BRAND DESIGN TOKENS
+   Single source of truth for digital brand pages, menus, and print sheets.
+   Derived from assets/logo-nang-cafe.{jpg,png}, menu-signature.html, dashboard.html.
+   ========================================================================== */
+
+:root {
+  /* Core Brand — Deep Teal & Terracotta */
+  --nang-teal-logo:       #0b4a53;
+  --nang-teal-deep:       #083036;
+  --nang-teal-dark:       #0b3d44;
+  --nang-teal-mid:        #0e4a52;
+  --nang-teal-frame:      #052227;
+  --nang-teal-soft:       rgba(11, 74, 83, 0.08);
+  --nang-teal-soft-2:     rgba(11, 74, 83, 0.15);
+
+  --nang-terracotta-logo: #faaa6d;
+  --nang-orange:          #f2a05c;
+  --nang-terracotta-ink:  #8a4512;
+  --nang-terracotta-soft: rgba(242, 160, 92, 0.18);
+
+  /* Paper & Warm Neutrals */
+  --nang-canvas:          #f4eee3;
+  --nang-surface:         #fbf8f2;
+  --nang-surface-sub:     #ece4d6;
+  --nang-cream:           #f5eae0;
+  --nang-paper:           #f6eddd;
+  --nang-ivory:           #ede0c8;
+  --nang-paper-soft:      #e0d5c3;
+
+  /* Warm Metals & Patterns */
+  --nang-gold-light:      #e5b978;
+  --nang-gold:            #b07b3e;
+  --nang-gold-ink:        #744813;
+  --nang-gold-soft:       rgba(176, 123, 62, 0.14);
+  --nang-gold-line:       rgba(176, 123, 62, 0.30);
+
+  /* Physical Material References (Architecture & Packaging) */
+  --nang-earth-wall:      #c7a377;
+  --nang-kraft:           #b8966e;
+  --nang-indigo-cloth:    #1b3b4b;
+
+  /* Typography Ink & Borders */
+  --nang-ink:             #112d32;
+  --nang-ink-muted:       #4f5b58;
+  --nang-ink-warm:        #5e554a;
+  --nang-border:          rgba(11, 61, 68, 0.13);
+  --nang-border-strong:   rgba(11, 61, 68, 0.24);
+  --nang-border-dark:     rgba(229, 185, 120, 0.28);
+
+  /* Font Stacks (Full Vietnamese Diacritics) */
+  --nang-font-display:    'Fraunces', 'Source Serif 4', Georgia, serif;
+  --nang-font-serif:      'Source Serif 4', Georgia, serif;
+  --nang-font-sans:       'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nang-font-num:        'Bitter', Georgia, serif;
+  --nang-font-mono:       ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, monospace;
+
+  /* Elevation & Radii */
+  --nang-shadow-sm:       0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 18px -10px rgba(0, 0, 0, 0.14);
+  --nang-shadow-md:       0 4px 12px rgba(0, 0, 0, 0.12), 0 18px 36px -16px rgba(0, 0, 0, 0.22);
+  --nang-radius-sm:       6px;
+  --nang-radius-md:       10px;
+  --nang-radius-lg:       16px;
+  --nang-ease:            cubic-bezier(0.16, 1, 0.3, 1);
+}

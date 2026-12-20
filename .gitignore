@@ -9,6 +9,11 @@
 !menu-a4-trang3-tra.html
 !menu-a4-trang4-traicay.html
 !hoa-van-tay-nung-preview.html
+!branding.html
+!PRODUCT.md
+!DESIGN.md
+!branding/
+!branding/**
 !assets/
 
 # Trong assets/ chi giu anh ma index.html tham chieu (48 anh)
@@ -38,6 +43,7 @@ assets/*
 !assets/huong-duong.png
 !assets/latte-cappu.png
 !assets/logo-nang-cafe.jpg
+!assets/logo-nang-cafe.png
 !assets/mang-cau-glass.png
 !assets/matcha-coco.png
 !assets/matcha-coldwisk.png

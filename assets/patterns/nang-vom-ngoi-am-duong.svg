@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="96" viewBox="0 0 320 96" fill="none">
+  <title>Họa tiết Nâng Cafe — Dải Vòm Chữ Â &amp; Mái Ngói Âm Dương / Dòng Sông Hiến</title>
+  <desc>Seamless horizontal border band (320x96). Kết hợp đường vòm bán nguyệt trích từ dấu mũ chữ â của logo Nâng Cafe với nhịp sóng mái ngói âm dương Nguyên Bình và dòng chảy sông Hiến. Dùng cho chân ly giấy, đai giữ nhiệt Cup Sleeve và khắc laser lót ly.</desc>
+  <defs>
+    <clipPath id="nang-arch-clip"><rect width="320" height="96"/></clipPath>
+  </defs>
+  <g clip-path="url(#nang-arch-clip)">
+    <!-- Đường kẻ giới hạn trên và dưới -->
+    <line x1="0" y1="8" x2="320" y2="8" stroke="#0b4a53" stroke-width="1.25" opacity="0.55"/>
+    <line x1="0" y1="88" x2="320" y2="88" stroke="#0b4a53" stroke-width="1.25" opacity="0.55"/>
+
+    <!-- Hàng vòm âm (ngói úp / dòng sông Hiến uốn lượn phía trên) -->
+    <g id="layer-wave-secondary" stroke="#b07b3e" stroke-width="1.35" stroke-linecap="round" opacity="0.65">
+      <path d="M-20 34 Q 0 18 20 34 T 60 34 T 100 34 T 140 34 T 180 34 T 220 34 T 260 34 T 300 34 T 340 34"/>
+      <path d="M0 78 Q 20 66 40 78 T 80 78 T 120 78 T 160 78 T 200 78 T 240 78 T 280 78 T 320 78"/>
+    </g>
+
+    <!-- Hàng vòm chính trích từ dấu mũ chữ â & mái ngói âm dương xếp lớp -->
+    <g id="layer-arch-primary" stroke="#0b4a53" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Nhịp 1: x=0..80 -->
+      <path d="M 8 62 A 32 32 0 0 1 72 62"/>
+      <path d="M 19 62 A 21 21 0 0 1 61 62" stroke-width="1.45" opacity="0.72"/>
+      <!-- Nhịp 2: x=80..160 -->
+      <path d="M 88 62 A 32 32 0 0 1 152 62"/>
+      <path d="M 99 62 A 21 21 0 0 1 141 62" stroke-width="1.45" opacity="0.72"/>
+      <!-- Nhịp 3: x=160..240 -->
+      <path d="M 168 62 A 32 32 0 0 1 232 62"/>
+      <path d="M 179 62 A 21 21 0 0 1 221 62" stroke-width="1.45" opacity="0.72"/>
+      <!-- Nhịp 4: x=240..320 -->
+      <path d="M 248 62 A 32 32 0 0 1 312 62"/>
+      <path d="M 259 62 A 21 21 0 0 1 301 62" stroke-width="1.45" opacity="0.72"/>
+    </g>
+
+    <!-- Nhấn dấu vòm mặt trời cam đất (accent) & hạt thoi nối nhịp -->
+    <g id="layer-accent">
+      <path d="M 31 62 A 9 9 0 0 1 49 62" stroke="#f2a05c" stroke-width="3.2" stroke-linecap="butt"/>
+      <path d="M 111 62 A 9 9 0 0 1 129 62" stroke="#f2a05c" stroke-width="3.2" stroke-linecap="butt"/>
+      <path d="M 191 62 A 9 9 0 0 1 209 62" stroke="#f2a05c" stroke-width="3.2" stroke-linecap="butt"/>
+      <path d="M 271 62 A 9 9 0 0 1 289 62" stroke="#f2a05c" stroke-width="3.2" stroke-linecap="butt"/>
+
+      <!-- Hạt thoi thổ cẩm nhỏ tại điểm giao mái ngói -->
+      <path d="M 0 56 L 4 60 L 0 64 L -4 60 Z" fill="#b07b3e"/>
+      <path d="M 80 56 L 84 60 L 80 64 L 76 60 Z" fill="#b07b3e"/>
+      <path d="M 160 56 L 164 60 L 160 64 L 156 60 Z" fill="#b07b3e"/>
+      <path d="M 240 56 L 244 60 L 240 64 L 236 60 Z" fill="#b07b3e"/>
+      <path d="M 320 56 L 324 60 L 320 64 L 316 60 Z" fill="#b07b3e"/>
+    </g>
+  </g>
+</svg>
