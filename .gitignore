@@ -4,6 +4,11 @@
 !.gitignore
 !index.html
 !menu-signature.html
+!dashboard.html
+!menu-a4-trang2-caphe.html
+!menu-a4-trang3-tra.html
+!menu-a4-trang4-traicay.html
+!hoa-van-tay-nung-preview.html
 !assets/
 
 # Trong assets/ chi giu anh ma index.html tham chieu (48 anh)
@@ -66,7 +71,10 @@ assets/*
 !assets/lineart-mac-kham.png
 !assets/logo-nang-cafe-reverse.png
 !assets/shot-chestnut-coffee.png
+!assets/shot-chestnut-coffee-v2.jpg
 !assets/shot-chestnut-matcha.png
 !assets/shot-mac-kham-coldbrew.png
 !assets/shot-mac-kham-juice.png
 !assets/shot-mac-kham-tea.png
+!assets/patterns/
+!assets/patterns/*.svg

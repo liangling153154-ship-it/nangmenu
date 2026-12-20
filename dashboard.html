@@ -1,0 +1,2596 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trung tâm Menu · Nâng Cafe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Nâng Cafe studio palette */
+    --canvas:        #f4eee3;
+    --surface:       #fbf8f2;
+    --surface-sub:   #ece4d6;
+    --surface-hover: #f7f2e8;
+    --teal:          #0b3d44;
+    --teal-mid:      #0e4a52;
+    --teal-soft:     rgba(11, 61, 68, 0.08);
+    --teal-soft-2:   rgba(11, 61, 68, 0.14);
+    --ink:           #112d32;
+    --ink-muted:     #545d5a;
+    --ink-warm:      #61584d;
+    --gold:          #b07b3e;
+    --gold-ink:      #7d521e;
+    --gold-soft:     rgba(176, 123, 62, 0.14);
+    --gold-line:     rgba(176, 123, 62, 0.28);
+    --orange:        #f2a05c;
+    --orange-soft:   rgba(242, 160, 92, 0.22);
+    --border:        rgba(11, 61, 68, 0.12);
+    --border-strong: rgba(11, 61, 68, 0.22);
+
+    /* Typography */
+    --font-sans:  'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
+    --font-mono:  ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, monospace;
+
+    /* Elevation */
+    --shadow-card:  0 1px 2px rgba(11, 61, 68, 0.05), 0 8px 24px -12px rgba(11, 61, 68, 0.14);
+    --shadow-hover: 0 2px 6px rgba(11, 61, 68, 0.08), 0 18px 36px -14px rgba(11, 61, 68, 0.22);
+    --shadow-sheet: 0 2px 6px rgba(11, 61, 68, 0.14), 0 12px 26px -8px rgba(11, 61, 68, 0.24);
+    --shadow-modal: 0 24px 72px -12px rgba(9, 25, 28, 0.45);
+
+    /* Radii & timing */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --ease:      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    color-scheme: light;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--canvas);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+
+  ::selection {
+    background: var(--orange);
+    color: var(--teal);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    text-underline-offset: 3px;
+  }
+
+  button, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--teal-mid);
+    outline-offset: 2px;
+  }
+
+  /* Subtle themed scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(11, 61, 68, 0.26) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(11, 61, 68, 0.24);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(11, 61, 68, 0.4);
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .icon {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    display: inline-block;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  /* =========================================================
+     TOP HEADER BAR
+     ========================================================= */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 28px;
+    min-height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    display: block;
+    height: 38px;
+    width: auto;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    flex: none;
+  }
+
+  .brand-sep {
+    width: 1px;
+    height: 24px;
+    background: var(--border-strong);
+    flex: none;
+  }
+
+  .brand-text {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-size: 1.06rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--teal);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink-warm);
+    white-space: nowrap;
+  }
+
+  /* Primary view switcher (Thư viện / Ghép 2 tờ đặt quầy) */
+  .mode-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    gap: 3px;
+    flex: none;
+  }
+
+  .mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 0.87rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease);
+    white-space: nowrap;
+  }
+
+  .mode-btn:hover:not([aria-pressed="true"]) {
+    color: var(--teal);
+    background: rgba(251, 248, 242, 0.55);
+  }
+
+  .mode-btn[aria-pressed="true"] {
+    background: var(--teal);
+    color: var(--surface);
+    box-shadow: 0 1px 3px rgba(11, 61, 68, 0.24);
+  }
+
+  .mode-btn .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+    flex: none;
+  }
+
+  /* =========================================================
+     MAIN CONTAINER & FILTER BAR
+     ========================================================= */
+  .main {
+    flex: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 28px 52px;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+  }
+
+  .tab-btn:hover:not([aria-selected="true"]) {
+    color: var(--teal);
+    background: rgba(251, 248, 242, 0.72);
+    border-color: var(--border);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--teal);
+    border-color: var(--border-strong);
+    box-shadow: 0 1px 2px rgba(11, 61, 68, 0.06);
+  }
+
+  .tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 21px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: var(--surface-sub);
+    color: var(--ink-warm);
+  }
+
+  .tab-btn[aria-selected="true"] .tab-count {
+    background: var(--orange);
+    color: var(--teal);
+  }
+
+  .toolbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.84rem;
+    color: var(--ink-warm);
+  }
+
+  .toolbar-sep {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  /* =========================================================
+     CATALOG GROUPS & GRIDS
+     ========================================================= */
+  .catalog-group {
+    margin-bottom: 36px;
+  }
+  .catalog-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .group-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .group-head-left {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .group-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--teal);
+    line-height: 1.25;
+  }
+
+  .group-desc {
+    font-size: 0.86rem;
+    color: var(--ink-warm);
+  }
+
+  .group-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .group-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gold-line);
+    background: var(--surface);
+    color: var(--teal);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    white-space: nowrap;
+  }
+
+  .group-action:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--surface);
+  }
+
+  .group-action--pdf {
+    border-color: var(--border-strong);
+    background: rgba(251, 248, 242, 0.85);
+    color: var(--teal);
+  }
+
+  .group-action--pdf:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--surface);
+  }
+
+  .grid-a4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .grid-wide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  /* =========================================================
+     MENU ITEM CARD
+     ========================================================= */
+  .menu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color 180ms var(--ease), box-shadow 200ms var(--ease), transform 200ms var(--ease);
+  }
+
+  .menu-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .card-stage {
+    position: relative;
+    padding: 14px;
+    background: var(--surface-sub);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    text-align: left;
+  }
+
+  .card-stage--dark-mat {
+    background: #e4dbcc;
+  }
+
+  .preview-frame {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: var(--shadow-sheet);
+    background: #ede0c8;
+    transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+  }
+
+  .preview-frame--a4 {
+    aspect-ratio: 210 / 297;
+  }
+
+  .preview-frame--wide {
+    aspect-ratio: 5000 / 3530;
+    background: #f6eddd;
+  }
+
+  .preview-frame--teal {
+    background: #083036;
+  }
+
+  .preview-frame--dark {
+    background: #15191b;
+  }
+
+  .preview-frame--dark::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 44px;
+    background: linear-gradient(180deg, rgba(21, 25, 27, 0) 0%, rgba(21, 25, 27, 0.92) 82%, #15191b 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .menu-card:hover .preview-frame {
+    transform: scale(1.012);
+    box-shadow: 0 6px 14px rgba(11, 61, 68, 0.16), 0 18px 32px -10px rgba(11, 61, 68, 0.28);
+  }
+
+  .preview-iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    display: block;
+    transform-origin: 0 0;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  .stage-pill {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(11, 61, 68, 0.9);
+    color: var(--surface);
+    font-size: 0.76rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    pointer-events: none;
+  }
+
+  .menu-card:hover .stage-pill,
+  .card-stage:focus-visible .stage-pill {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .card-body {
+    padding: 14px 16px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .card-title {
+    font-size: 0.97rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--teal);
+    line-height: 1.3;
+  }
+
+  .count-pill {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: var(--teal-soft);
+    color: var(--teal);
+    white-space: nowrap;
+  }
+
+  .count-pill--special {
+    background: var(--orange);
+    color: var(--teal);
+  }
+
+  .card-summary {
+    font-size: 0.83rem;
+    color: var(--ink-muted);
+    line-height: 1.48;
+  }
+
+  .card-pattern {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.78rem;
+    color: var(--ink-warm);
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .swatch-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    border: 1px solid rgba(11, 61, 68, 0.22);
+    flex: none;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px 12px;
+    border-top: 1px solid var(--border);
+    background: rgba(244, 238, 227, 0.36);
+  }
+
+  .card-spec {
+    font-size: 0.76rem;
+    color: var(--ink-warm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: none;
+  }
+
+  .btn-detail {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--teal);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    white-space: nowrap;
+  }
+
+  .btn-detail:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--surface);
+  }
+
+  .btn-pdf-mini {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gold-line);
+    background: rgba(176, 123, 62, 0.08);
+    color: var(--gold-ink);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    white-space: nowrap;
+  }
+
+  .btn-pdf-mini:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--surface);
+  }
+
+  .btn-icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+  }
+
+  .btn-icon-link:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-soft);
+  }
+
+  /* =========================================================
+     COUNTER PAIRING SIMULATOR ("Ghép 2 tờ đặt quầy")
+     ========================================================= */
+  .pairing-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .pairing-controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-card);
+  }
+
+  .pairing-presets {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-label {
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--ink-warm);
+    margin-right: 2px;
+  }
+
+  .preset-chip {
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+    white-space: nowrap;
+  }
+
+  .preset-chip:hover:not([aria-pressed="true"]) {
+    border-color: var(--border-strong);
+    background: var(--surface-hover);
+  }
+
+  .preset-chip[aria-pressed="true"] {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--surface);
+  }
+
+  .pairing-pickers {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .picker-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink-warm);
+  }
+
+  .picker-select {
+    padding: 6px 28px 6px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230b3d44' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 9px center;
+    appearance: none;
+    color: var(--teal);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-swap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--teal);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  }
+
+  .btn-swap:hover {
+    background: var(--teal-soft);
+  }
+
+  /* Warm wood order-counter surface */
+  .counter-stage {
+    position: relative;
+    border-radius: var(--radius-lg);
+    padding: 26px 32px 22px;
+    border: 1px solid rgba(58, 39, 25, 0.34);
+    background:
+      radial-gradient(ellipse 85% 60% at 50% 8%, rgba(255, 232, 198, 0.22), transparent 68%),
+      repeating-linear-gradient(
+        180deg,
+        rgba(255, 224, 185, 0.03) 0px,
+        rgba(255, 224, 185, 0.03) 2px,
+        rgba(28, 16, 8, 0.04) 2px,
+        rgba(28, 16, 8, 0.04) 7px
+      ),
+      linear-gradient(175deg, #684e39 0%, #533c2a 48%, #432f20 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 235, 206, 0.2), 0 14px 36px -14px rgba(34, 21, 11, 0.36);
+    overflow: hidden;
+  }
+
+  .counter-stage::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 14px;
+    background: linear-gradient(180deg, rgba(22, 13, 6, 0.14), rgba(18, 10, 5, 0.36));
+    pointer-events: none;
+  }
+
+  .counter-pair-grid {
+    position: relative;
+    z-index: 1;
+    max-width: 920px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+
+  .counter-slot {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .counter-sheet-wrap {
+    position: relative;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  .counter-sheet-wrap .preview-frame {
+    border-radius: 3px;
+    box-shadow:
+      0 2px 4px rgba(14, 8, 3, 0.36),
+      0 20px 44px -8px rgba(14, 8, 3, 0.56);
+  }
+
+  .counter-sheet-wrap:hover .preview-frame {
+    transform: translateY(-3px);
+    box-shadow:
+      0 4px 10px rgba(14, 8, 3, 0.42),
+      0 26px 52px -8px rgba(14, 8, 3, 0.62);
+  }
+
+  .counter-slot-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(25, 16, 10, 0.46);
+    border: 1px solid rgba(255, 232, 200, 0.14);
+    color: #f4ece0;
+  }
+
+  .counter-slot-info {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .counter-slot-name {
+    font-size: 0.87rem;
+    font-weight: 600;
+    color: #fbf6ed;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .counter-slot-count {
+    font-size: 0.78rem;
+    color: var(--orange);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .counter-slot-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+
+  .counter-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 232, 200, 0.22);
+    background: rgba(251, 248, 242, 0.1);
+    color: #fbf6ed;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+    white-space: nowrap;
+  }
+
+  .counter-mini-btn:hover {
+    background: rgba(251, 248, 242, 0.22);
+    border-color: rgba(255, 232, 200, 0.44);
+  }
+
+  .counter-footnote {
+    position: relative;
+    z-index: 1;
+    max-width: 920px;
+    margin: 16px auto 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 232, 200, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: rgba(244, 236, 224, 0.82);
+  }
+
+  /* =========================================================
+     DETAIL INSPECTOR MODAL (<dialog>)
+     ========================================================= */
+  .inspector-dialog {
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    width: min(1360px, 94vw);
+    height: min(92vh, 940px);
+    max-width: none;
+    max-height: none;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-modal);
+    overflow: hidden;
+  }
+
+  .inspector-dialog::backdrop {
+    background: rgba(11, 29, 32, 0.62);
+    backdrop-filter: blur(4px);
+  }
+
+  .inspector-dialog[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 368px;
+  }
+
+  .inspector-stage-pane {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    background: #1f2729;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .inspector-stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 18px;
+    background: #171e20;
+    border-bottom: 1px solid rgba(244, 238, 227, 0.1);
+    color: #e9e2d5;
+  }
+
+  .stage-file-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .stage-filename {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #f4ece0;
+    background: rgba(244, 238, 227, 0.08);
+    border: 1px solid rgba(244, 238, 227, 0.14);
+    padding: 3px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stage-dims {
+    font-size: 0.79rem;
+    color: #c2b9ac;
+    white-space: nowrap;
+  }
+
+  .zoom-group {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px;
+    border-radius: 7px;
+    background: rgba(244, 238, 227, 0.07);
+    border: 1px solid rgba(244, 238, 227, 0.12);
+    gap: 2px;
+    flex: none;
+  }
+
+  .zoom-btn {
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #cec5b7;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    white-space: nowrap;
+  }
+
+  .zoom-btn:hover:not([aria-pressed="true"]) {
+    color: #fff;
+    background: rgba(244, 238, 227, 0.08);
+  }
+
+  .zoom-btn[aria-pressed="true"] {
+    background: var(--orange);
+    color: var(--teal);
+  }
+
+  .inspector-viewport {
+    position: relative;
+    overflow: auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 24px;
+    min-height: 0;
+  }
+
+  .inspector-viewport--fit {
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .inspector-viewport--live {
+    padding: 0;
+    overflow: hidden;
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  .inspector-canvas-box {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.48);
+    background: #ede0c8;
+  }
+
+  .inspector-canvas-box--teal {
+    background: #083036;
+  }
+
+  .inspector-canvas-box--cream {
+    background: #f6eddd;
+  }
+
+  .inspector-canvas-box--dark {
+    background: #15191b;
+  }
+
+  .inspector-iframe-live {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #15191b;
+  }
+
+  /* Right metadata sidebar */
+  .inspector-info-pane {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    min-height: 0;
+  }
+
+  .info-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .info-group-tag {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gold-ink);
+  }
+
+  .btn-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 9px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+  }
+
+  .btn-close:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--surface);
+  }
+
+  .info-scroll {
+    overflow-y: auto;
+    padding: 18px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 0;
+  }
+
+  .info-scroll > * {
+    flex: none;
+  }
+
+  .info-title {
+    font-size: 1.24rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--teal);
+    line-height: 1.28;
+  }
+
+  .info-subtitle {
+    margin-top: 6px;
+    font-size: 0.87rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .spec-list {
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: rgba(244, 238, 227, 0.42);
+    overflow: hidden;
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+    align-items: baseline;
+  }
+
+  .spec-row:last-child {
+    border-bottom: 0;
+  }
+
+  .spec-key {
+    color: var(--ink-warm);
+    font-weight: 500;
+  }
+
+  .spec-val {
+    color: var(--ink);
+    font-weight: 600;
+    word-break: break-word;
+  }
+
+  .spec-val--mono {
+    font-family: var(--font-mono);
+    font-size: 0.79rem;
+    font-weight: 500;
+  }
+
+  .breakdown-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 9px;
+  }
+
+  .breakdown-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .breakdown-total {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--gold-ink);
+  }
+
+  .breakdown-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .breakdown-item {
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .breakdown-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .breakdown-cat {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .breakdown-count {
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--teal-soft);
+    padding: 1px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .breakdown-dishes {
+    margin-top: 5px;
+    font-size: 0.79rem;
+    color: var(--ink-muted);
+    line-height: 1.48;
+  }
+
+  /* Bottom pinned action dock */
+  .info-dock {
+    padding: 14px 20px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-primary-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--teal);
+    color: var(--surface);
+    font-size: 0.87rem;
+    font-weight: 600;
+    border: 1px solid var(--teal);
+    cursor: pointer;
+    transition: background-color 150ms var(--ease);
+  }
+
+  .btn-primary-open:hover {
+    background: var(--teal-mid);
+  }
+
+  .btn-pdf-open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    background: rgba(176, 123, 62, 0.11);
+    color: var(--teal);
+    border: 1px solid var(--gold-line);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+  }
+
+  .btn-pdf-open:hover {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--surface);
+  }
+
+  .btn-secondary-pair {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--canvas);
+    color: var(--teal);
+    border: 1px solid var(--border-strong);
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+  }
+
+  .btn-secondary-pair:hover {
+    background: var(--surface-sub);
+    border-color: var(--teal);
+  }
+
+  .nav-pager {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  .btn-nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--teal);
+    font-size: 0.81rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms var(--ease), border-color 140ms var(--ease);
+  }
+
+  .btn-nav:hover {
+    background: var(--teal-soft);
+    border-color: var(--border-strong);
+  }
+
+  .nav-pos {
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: var(--ink-warm);
+    text-align: center;
+  }
+
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  .site-footer {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 28px 28px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--ink-warm);
+  }
+
+  /* =========================================================
+     RESPONSIVE BREAKPOINTS
+     ========================================================= */
+  @media (max-width: 1180px) {
+    .grid-a4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 960px) {
+    .inspector-dialog[open] {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(46vh, 1fr) minmax(36vh, auto);
+    }
+    .inspector-info-pane {
+      border-left: 0;
+      border-top: 1px solid var(--border);
+    }
+    .grid-wide {
+      grid-template-columns: 1fr;
+    }
+    .counter-pair-grid {
+      gap: 18px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .topbar-inner {
+      padding: 10px 16px;
+      flex-wrap: wrap;
+    }
+    .brand-sep, .brand-sub {
+      display: none;
+    }
+    .main {
+      padding: 16px 16px 40px;
+    }
+    .grid-a4 {
+      grid-template-columns: 1fr;
+    }
+    .counter-stage {
+      padding: 18px 16px 18px;
+    }
+    .counter-pair-grid {
+      grid-template-columns: 1fr;
+    }
+    .site-footer {
+      padding: 14px 16px 24px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ================= TOP HEADER BAR ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img class="brand-logo" src="assets/logo-nang-cafe.jpg" alt="Logo Nâng Cafe">
+        <span class="brand-sep" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1 class="brand-title">Trung tâm Menu</h1>
+          <span class="brand-sub">Nâng Cafe · Cao Bằng</span>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="group" aria-label="Chế độ xem">
+        <button type="button" class="mode-btn" id="modeLibraryBtn" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="9" rx="1.5"/>
+            <rect x="3" y="15" width="7" height="6" rx="1.5"/>
+            <rect x="14" y="15" width="7" height="6" rx="1.5"/>
+          </svg>
+          <span>Thư viện phiên bản</span>
+        </button>
+        <button type="button" class="mode-btn" id="modePairingBtn" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="4" width="8.5" height="16" rx="1.5"/>
+            <rect x="13" y="4" width="8.5" height="16" rx="1.5"/>
+          </svg>
+          <span>Ghép 2 tờ đặt quầy</span>
+          <span class="badge-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN WORKSPACE ================= -->
+  <main class="main">
+
+    <!-- ======== VIEW 1: LIBRARY GRID ======== -->
+    <div id="libraryView">
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="Lọc phiên bản menu">
+          <button type="button" class="tab-btn" role="tab" data-filter="all" aria-selected="true">
+            <span>Tất cả</span>
+            <span class="tab-count num">6</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" data-filter="a4" aria-selected="false">
+            <span>Menu Quầy A4</span>
+            <span class="tab-count num">4</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" data-filter="wide" aria-selected="false">
+            <span>Bảng B3 &amp; Họa tiết</span>
+            <span class="tab-count num">2</span>
+          </button>
+        </div>
+
+        <div class="toolbar-meta num">
+          <span>4 tờ A4 quầy · 53 món</span>
+          <span class="toolbar-sep" aria-hidden="true"></span>
+          <span>1 bảng B3 · 48 món</span>
+          <span class="toolbar-sep" aria-hidden="true"></span>
+          <span>3 họa tiết Tày – Nùng</span>
+        </div>
+      </div>
+
+      <!-- Group 1: 4 A4 Counter Sheets -->
+      <section class="catalog-group" id="groupA4" aria-labelledby="headingA4">
+        <div class="group-head">
+          <div class="group-head-left">
+            <h2 class="group-title" id="headingA4">Bộ Menu Quầy Order</h2>
+            <p class="group-desc num">Khổ A4 dọc · 210 × 297 mm · 4 tờ độc lập</p>
+          </div>
+          <div class="group-actions">
+            <a class="group-action group-action--pdf" href="pdf-in/menu-quay-A4-tron-bo-4to.pdf" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9V3h12v6"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="7" rx="1"/>
+              </svg>
+              <span>PDF trọn bộ 4 tờ A4</span>
+            </a>
+            <button type="button" class="group-action" id="jumpToPairingBtn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="4" width="8.5" height="16" rx="1.5"/>
+                <rect x="13" y="4" width="8.5" height="16" rx="1.5"/>
+              </svg>
+              <span>Xem thử 2 tờ đặt cạnh nhau</span>
+            </button>
+          </div>
+        </div>
+        <div class="grid-a4" id="gridA4"></div>
+      </section>
+
+      <!-- Group 2: B3 Master Board & Pattern Resource -->
+      <section class="catalog-group" id="groupWide" aria-labelledby="headingWide">
+        <div class="group-head">
+          <div class="group-head-left">
+            <h2 class="group-title" id="headingWide">Bản Tổng Hợp &amp; Tài Nguyên Họa Tiết</h2>
+            <p class="group-desc num">Khổ lớn B3 ngang (500 × 353 mm) &amp; bộ hoa văn vector seamless</p>
+          </div>
+        </div>
+        <div class="grid-wide" id="gridWide"></div>
+      </section>
+    </div>
+
+    <!-- ======== VIEW 2: COUNTER PAIRING SIMULATOR ======== -->
+    <section id="pairingView" class="pairing-panel" aria-labelledby="headingPairing" hidden>
+      <div class="group-head">
+        <div class="group-head-left">
+          <h2 class="group-title" id="headingPairing">Ghép 2 tờ đặt quầy</h2>
+          <p class="group-desc">Mô phỏng 2 tờ A4 đứng song song trên mặt quầy gỗ tại Nâng Cafe</p>
+        </div>
+        <button type="button" class="group-action" id="backToLibraryBtn">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+          <span>Về thư viện tất cả phiên bản</span>
+        </button>
+      </div>
+
+      <div class="pairing-controls">
+        <div class="pairing-presets" role="group" aria-label="Bộ ghép nhanh">
+          <span class="ctrl-label">Cặp gợi ý:</span>
+          <button type="button" class="preset-chip" data-pair="special,caphe" aria-pressed="true">Special · Cà phê</button>
+          <button type="button" class="preset-chip" data-pair="tra,traicay" aria-pressed="false">Matcha &amp; Trà · Trái cây &amp; Bánh</button>
+          <button type="button" class="preset-chip" data-pair="caphe,tra" aria-pressed="false">Cà phê · Matcha &amp; Trà</button>
+          <button type="button" class="preset-chip" data-pair="special,tra" aria-pressed="false">Special · Matcha &amp; Trà</button>
+        </div>
+
+        <div class="pairing-pickers">
+          <label class="picker-field">
+            <span>Trái</span>
+            <select class="picker-select" id="pairLeftSelect" aria-label="Chọn tờ bên trái"></select>
+          </label>
+          <button type="button" class="btn-swap" id="swapPairBtn" title="Đổi vị trí trái và phải">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m7 16-4-4 4-4"/>
+              <path d="M3 12h18"/>
+              <path d="m17 8 4 4-4 4"/>
+            </svg>
+            <span>Đổi chỗ</span>
+          </button>
+          <label class="picker-field">
+            <span>Phải</span>
+            <select class="picker-select" id="pairRightSelect" aria-label="Chọn tờ bên phải"></select>
+          </label>
+        </div>
+      </div>
+
+      <div class="counter-stage">
+        <div class="counter-pair-grid">
+          <div class="counter-slot" id="pairSlotLeft"></div>
+          <div class="counter-slot" id="pairSlotRight"></div>
+        </div>
+        <div class="counter-footnote num">
+          <span>Bề ngang đặt quầy: 2 tờ A4 = 420 × 297 mm (cộng khoảng hở ~20 mm giữa hai giá mica)</span>
+          <span>Nhấn trực tiếp vào từng tờ để mở chế độ soi chi tiết</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer num">
+    <span>Nâng Cafe · Trung tâm quản lý bản thiết kế thực đơn đang phát hành</span>
+    <span>Hoạt động độc lập qua file:// &amp; http:// · Mở cửa 7:00 — 22:00</span>
+  </footer>
+
+  <!-- ================= FULL DETAIL INSPECTOR MODAL ================= -->
+  <dialog class="inspector-dialog" id="inspectorDialog" aria-labelledby="inspectorTitle">
+    <div class="inspector-stage-pane">
+      <div class="inspector-stage-bar">
+        <div class="stage-file-info">
+          <span class="stage-filename" id="inspectorFilename">menu-signature.html</span>
+          <span class="stage-dims num" id="inspectorDimsBar">210 × 297 mm</span>
+        </div>
+        <div class="zoom-group" role="group" aria-label="Tỉ lệ xem trước">
+          <button type="button" class="zoom-btn" data-zoom="fit" aria-pressed="true">Vừa khung</button>
+          <button type="button" class="zoom-btn num" data-zoom="100" aria-pressed="false">100%</button>
+          <button type="button" class="zoom-btn num" data-zoom="140" aria-pressed="false">140%</button>
+        </div>
+      </div>
+
+      <div class="inspector-viewport inspector-viewport--fit" id="inspectorViewport"></div>
+    </div>
+
+    <aside class="inspector-info-pane">
+      <div class="info-top">
+        <span class="info-group-tag" id="inspectorGroupTag">Bộ Menu Quầy Order</span>
+        <button type="button" class="btn-close" id="closeInspectorBtn" aria-label="Đóng cửa sổ chi tiết">
+          <span>Đóng</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="info-scroll">
+        <div>
+          <h2 class="info-title" id="inspectorTitle"></h2>
+          <p class="info-subtitle" id="inspectorSubtitle"></p>
+        </div>
+
+        <dl class="spec-list" id="inspectorSpecs"></dl>
+
+        <div>
+          <div class="breakdown-head">
+            <h3 class="breakdown-title" id="breakdownHeading">Cơ cấu danh mục</h3>
+            <span class="breakdown-total num" id="breakdownTotal"></span>
+          </div>
+          <ul class="breakdown-list" id="inspectorBreakdown"></ul>
+        </div>
+      </div>
+
+      <div class="info-dock">
+        <a class="btn-primary-open" id="inspectorOpenLink" href="#" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 3h6v6"/>
+            <path d="M10 14 21 3"/>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+          </svg>
+          <span>Mở toàn màn hình (tab mới)</span>
+        </a>
+
+        <a class="btn-pdf-open" id="inspectorPdfLink" href="#" target="_blank" rel="noopener" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 9V3h12v6"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="7" rx="1"/>
+          </svg>
+          <span>Mở PDF bản in (A4 · 300 DPI)</span>
+        </a>
+
+        <button type="button" class="btn-secondary-pair" id="inspectorPairBtn" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2.5" y="4" width="8.5" height="16" rx="1.5"/>
+            <rect x="13" y="4" width="8.5" height="16" rx="1.5"/>
+          </svg>
+          <span>Đưa tờ này vào chế độ Ghép 2 tờ quầy</span>
+        </button>
+
+        <div class="nav-pager">
+          <button type="button" class="btn-nav" id="prevItemBtn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+            <span>Tờ trước</span>
+          </button>
+          <span class="nav-pos num" id="inspectorPos">1 / 6</span>
+          <button type="button" class="btn-nav" id="nextItemBtn">
+            <span>Tờ sau</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     CATALOG DATA (self-contained — zero fetch() for file://)
+     Exact stage/board crop geometry verified from each HTML.
+     ========================================================= */
+  const ITEMS = [
+    {
+      id: 'special',
+      group: 'a4',
+      groupLabel: 'Bộ Menu Quầy Order · A4 dọc',
+      shortName: 'Tờ Special',
+      title: 'Tờ Special · Đặc Biệt Của Nâng',
+      file: 'menu-signature.html',
+      pdfFile: 'pdf-in/01-special-A4.pdf',
+      dimensions: '210 × 297 mm',
+      formatDetail: 'A4 dọc (2100 × 2970 px · tỉ lệ in 10px/mm)',
+      countLabel: '5 món',
+      isSpecial: true,
+      summary: '5 món đặc sản Cao Bằng từ Hạt dẻ & Mác kham rừng đá. Thiết kế đảo nền teal sâu tạo điểm nhấn đầu quầy.',
+      patternName: 'Nền teal sâu #083036 · Hồi Văn Mặt Địu',
+      paletteNote: 'Nền teal sâu #083036 · Hồi Văn Mặt Địu vàng sáng #e5b978 (thẻ kem #f5eae0)',
+      swatchColor: '#083036',
+      usage: 'Đặt trang mở đầu tại quầy order, tách biệt nhóm đặc sản bản địa Cao Bằng.',
+      breakdownTitle: 'Cơ cấu 2 chương đặc sản',
+      categories: [
+        {
+          name: 'Hạt Dẻ Cao Bằng',
+          count: '2 món',
+          dishes: 'Cà phê hạt dẻ, Matcha hạt dẻ (có tùy chọn Làm nóng +5)'
+        },
+        {
+          name: 'Mác Kham Rừng Đá',
+          count: '3 món',
+          dishes: 'Cold brew mác kham, Trà mác kham, Nước ép mác kham'
+        }
+      ],
+      frameClass: 'preview-frame--a4 preview-frame--teal',
+      modalBoxClass: 'inspector-canvas-box--teal',
+      /* A4 fit script: width=1098 -> avail=1050 -> --fit=0.5 -> board 1050x1485 at (24, 40) */
+      thumb: { iframeW: 1098, iframeH: 1640, cropX: 24, cropY: 40, cropW: 1050, cropH: 1485 },
+      /* Modal high-res: width=2148 -> avail=2100 -> --fit=1.0 -> board 2100x2970 at (24, 40) */
+      modal: { iframeW: 2148, iframeH: 3120, cropX: 24, cropY: 40, cropW: 2100, cropH: 2970, baseW: 820 }
+    },
+    {
+      id: 'caphe',
+      group: 'a4',
+      groupLabel: 'Bộ Menu Quầy Order · A4 dọc',
+      shortName: 'Tờ Cà phê',
+      title: 'Tờ Cà phê · Chuyên Cà phê',
+      file: 'menu-a4-trang2-caphe.html',
+      pdfFile: 'pdf-in/02-caphe-A4.pdf',
+      dimensions: '210 × 297 mm',
+      formatDetail: 'A4 dọc (2100 × 2970 px · tỉ lệ in 10px/mm)',
+      countLabel: '15 món',
+      isSpecial: false,
+      summary: '7 món Robusta Gia Lai đậm vị & 8 món Arabica Blend, Cold Brew trái cây. Đánh dấu sao món nên thử.',
+      patternName: 'Nền ngà ấm #ede0c8 · Sóng Thoi Dệt Chìm',
+      paletteNote: 'Nền ngà ấm #ede0c8 · Sóng Thoi Dệt Chìm (vector thuần · chữ teal #0e4a52)',
+      swatchColor: '#ede0c8',
+      usage: 'Đặt cạnh Tờ Special tại quầy order cho khách chọn nhanh nhóm cà phê phin, máy & ủ lạnh.',
+      breakdownTitle: 'Cơ cấu 2 nhóm cà phê',
+      categories: [
+        {
+          name: 'Cà phê Robusta Gia Lai',
+          count: '7 món',
+          dishes: 'Cà phê đen, Cà phê nâu, Bạc sỉu, Cà phê muối, Cà phê hạnh nhân, Cà phê thạch đen, Cà phê cốt dừa'
+        },
+        {
+          name: 'Cà phê Arabica Blend & Cold Brew',
+          count: '8 món',
+          dishes: 'Espresso, Latte / Cappu, Mocha, Americano, Ame cam, Cold Brew Chanh vàng, Cold Brew Vải / Sấu, Cold Brew Quýt'
+        }
+      ],
+      frameClass: 'preview-frame--a4',
+      modalBoxClass: '',
+      thumb: { iframeW: 1098, iframeH: 1640, cropX: 24, cropY: 28, cropW: 1050, cropH: 1485 },
+      modal: { iframeW: 2148, iframeH: 3100, cropX: 24, cropY: 28, cropW: 2100, cropH: 2970, baseW: 820 }
+    },
+    {
+      id: 'tra',
+      group: 'a4',
+      groupLabel: 'Bộ Menu Quầy Order · A4 dọc',
+      shortName: 'Tờ Matcha & Trà',
+      title: 'Tờ Matcha & Trà',
+      file: 'menu-a4-trang3-tra.html',
+      pdfFile: 'pdf-in/03-matcha-tra-A4.pdf',
+      dimensions: '210 × 297 mm',
+      formatDetail: 'A4 dọc (2100 × 2970 px · tỉ lệ in 10px/mm)',
+      countLabel: '15 món',
+      isSpecial: false,
+      summary: 'Trọn bộ 4 nhóm: Matcha, Trà sữa, Trà trái cây giải khát và Trà nóng thảo mộc. Bố cục đồng bộ bộ 4 tờ.',
+      patternName: 'Nền ngà ấm #ede0c8 · Sóng Thoi Dệt Chìm',
+      paletteNote: 'Nền ngà ấm #ede0c8 · Sóng Thoi Dệt Chìm (vector thuần · chữ teal #0e4a52)',
+      swatchColor: '#ede0c8',
+      usage: 'Tờ thứ 3 trong bộ quầy order, phục vụ khách không uống cà phê hoặc gọi đồ uống ấm.',
+      breakdownTitle: 'Cơ cấu 4 nhóm trà & matcha',
+      categories: [
+        {
+          name: 'Matcha',
+          count: '3 món',
+          dishes: 'Matcha dừa xiêm, Matcha cold whisk yến mạch, Matcha latte'
+        },
+        {
+          name: 'Trà sữa',
+          count: '4 món',
+          dishes: 'Trà sữa hạt dẻ, Ô long hạnh nhân, Hồng trà thạch đen, Trà sữa cà phê'
+        },
+        {
+          name: 'Trà trái cây',
+          count: '4 món',
+          dishes: 'Trà vải mận ba hoa, Trà đào atisô, Trà đào cam xả, Trà ổi hồng'
+        },
+        {
+          name: 'Trà nóng',
+          count: '4 món',
+          dishes: 'Trà gừng mật ong, Trà hoa cúc táo đỏ, Trà Đào Cam quế, Sữa tươi mật gừng nóng'
+        }
+      ],
+      frameClass: 'preview-frame--a4',
+      modalBoxClass: '',
+      thumb: { iframeW: 1098, iframeH: 1640, cropX: 24, cropY: 24, cropW: 1050, cropH: 1485 },
+      modal: { iframeW: 2148, iframeH: 3100, cropX: 24, cropY: 24, cropW: 2100, cropH: 2970, baseW: 820 }
+    },
+    {
+      id: 'traicay',
+      group: 'a4',
+      groupLabel: 'Bộ Menu Quầy Order · A4 dọc',
+      shortName: 'Tờ Trái cây & Ăn nhẹ',
+      title: 'Tờ Trái cây & Ăn nhẹ',
+      file: 'menu-a4-trang4-traicay.html',
+      pdfFile: 'pdf-in/04-traicay-banh-A4.pdf',
+      dimensions: '210 × 297 mm',
+      formatDetail: 'A4 dọc (2100 × 2970 px · tỉ lệ in 10px/mm)',
+      countLabel: '18 món',
+      isSpecial: false,
+      summary: 'Sinh tố – Sữa chua, Nước ép tươi, Đồ uống khác & Đồ ăn nhẹ kèm tranh minh hoạ quán Nâng.',
+      patternName: 'Nền ngà ấm #ede0c8 · Sóng Thoi Dệt Chìm',
+      paletteNote: 'Nền ngà ấm #ede0c8 · Sóng Thoi Dệt Chìm + minh hoạ không gian quán',
+      swatchColor: '#ede0c8',
+      usage: 'Tờ thứ 4 khép bộ quầy order: đồ uống trái cây, sữa tươi, cacao và món ăn kèm.',
+      breakdownTitle: 'Cơ cấu 4 nhóm món',
+      categories: [
+        {
+          name: 'Sinh tố – Sữa chua',
+          count: '5 món',
+          dishes: 'Sen cốm cốt dừa, Chanh tuyết, Sinh tố xoài, Sinh tố mãng cầu, Sữa chua chanh leo'
+        },
+        {
+          name: 'Nước ép',
+          count: '5 món',
+          dishes: 'Dưa hấu, Lựu, Cam / Táo, Chanh dây, Chanh tươi'
+        },
+        {
+          name: 'Đồ uống khác',
+          count: '5 món',
+          dishes: 'Sữa tươi hạt dẻ nướng, Sữa tươi trân châu đường đen, CaCao T-bros, Dừa xiêm, Nước dừa hạt sen'
+        },
+        {
+          name: 'Đồ ăn nhẹ',
+          count: '3 món',
+          dishes: 'Hướng dương, Bánh chuối, Croissant (+ tranh minh hoạ Nâng Cafe)'
+        }
+      ],
+      frameClass: 'preview-frame--a4',
+      modalBoxClass: '',
+      thumb: { iframeW: 1098, iframeH: 1640, cropX: 24, cropY: 24, cropW: 1050, cropH: 1485 },
+      modal: { iframeW: 2148, iframeH: 3100, cropX: 24, cropY: 24, cropW: 2100, cropH: 2970, baseW: 820 }
+    },
+    {
+      id: 'b3',
+      group: 'wide',
+      groupLabel: 'Bản Tổng Hợp · Khổ lớn B3',
+      shortName: 'Bảng Ngang B3',
+      title: 'Menu Tổng Hợp Bảng Ngang B3',
+      file: 'index.html',
+      dimensions: '500 × 353 mm',
+      formatDetail: 'B3 ngang (5000 × 3530 px · lề ngoài 48px)',
+      countLabel: '48 món',
+      isSpecial: false,
+      summary: 'Toàn bộ 48 món thường trực quy tụ trên 1 mặt bảng ngang 2 cột thẳng hàng. Dùng cho web/điện thoại & in khổ lớn B3.',
+      patternName: 'Giấy kem phẳng · Lưới 2 cột đồng nhịp',
+      paletteNote: 'Nền kem #f6eddd · Cột trái Cà phê–Trà, cột phải Trái cây–Ăn nhẹ + minh hoạ',
+      swatchColor: '#f6eddd',
+      usage: 'Bản chính chia sẻ online (web/QR điện thoại) và in bảng treo hoặc đặt bàn khổ lớn B3.',
+      breakdownTitle: 'Cơ cấu 9 mục trên bảng B3',
+      categories: [
+        {
+          name: 'Cà phê (Robusta & Arabica Blend)',
+          count: '15 món',
+          dishes: '7 món Robusta Gia Lai · 8 món Arabica Blend & Cold Brew'
+        },
+        {
+          name: 'Matcha & Trà sữa',
+          count: '7 món',
+          dishes: '3 món Matcha · 4 món Trà sữa'
+        },
+        {
+          name: 'Trà trái cây & Trà nóng',
+          count: '8 món',
+          dishes: '4 món Trà trái cây · 4 món Trà nóng'
+        },
+        {
+          name: 'Sinh tố – Sữa chua & Nước ép',
+          count: '10 món',
+          dishes: '5 món Sinh tố–Sữa chua · 5 món Nước ép tươi'
+        },
+        {
+          name: 'Đồ uống khác & Đồ ăn nhẹ',
+          count: '8 món',
+          dishes: '5 món Đồ uống khác · 3 món Đồ ăn nhẹ + minh hoạ quán'
+        }
+      ],
+      frameClass: 'preview-frame--wide',
+      modalBoxClass: 'inspector-canvas-box--cream',
+      /* index.html: .menu-wrapper padding 48px, .menu-board 5000x3530 */
+      thumb: { iframeW: 5140, iframeH: 3680, cropX: 48, cropY: 48, cropW: 5000, cropH: 3530 },
+      modal: { iframeW: 5140, iframeH: 3680, cropX: 48, cropY: 48, cropW: 5000, cropH: 3530, baseW: 1360 }
+    },
+    {
+      id: 'patterns',
+      group: 'wide',
+      groupLabel: 'Tài Nguyên Nhận Diện · Vector',
+      shortName: 'Họa Tiết Tày – Nùng',
+      title: 'Bộ Họa Tiết Tày – Nùng Cao Bằng',
+      file: 'hoa-van-tay-nung-preview.html',
+      dimensions: 'Seamless SVG',
+      formatDetail: '3 hướng họa tiết vector lặp liền mạch + bảng thử màu',
+      countLabel: '3 hướng SVG',
+      isSpecial: false,
+      summary: 'Hệ thống 3 hướng họa tiết thổ cẩm Tày – Nùng thuần vector kèm bản vàng sáng #e5b978, cho phép đổi màu nền và độ mờ trực tiếp.',
+      patternName: 'Hoa Thị · Sóng Thoi · Hồi Văn Mặt Địu',
+      paletteNote: '6 preset màu thương hiệu (Giấy kem Nâng, Teal Signature, vàng sáng #e5b978...)',
+      swatchColor: '#e5b978',
+      usage: 'Kho họa tiết gốc phục vụ đồng bộ menu in ấn, bao bì, lót ly và ấn phẩm thương hiệu Nâng Cafe.',
+      breakdownTitle: '3 hướng tạo hình vector',
+      categories: [
+        {
+          name: 'Hướng 01 · Hoa Thị Đương Đại',
+          count: 'Vector SVG',
+          dishes: 'Tái diễn giải họa tiết hoa tám cánh thổ cẩm Tày – Nùng theo hình học tiết chế'
+        },
+        {
+          name: 'Hướng 02 · Sóng Thoi Dệt Chìm',
+          count: 'Đang dùng (3 tờ A4)',
+          dishes: 'Áp dụng làm nền dập chìm trên 3 tờ A4 nền ngà ấm #ede0c8 (Cà phê, Matcha & Trà, Trái cây)'
+        },
+        {
+          name: 'Hướng 03 · Hồi Văn Mặt Địu Cổ Điển',
+          count: 'Đang dùng (Special)',
+          dishes: 'Áp dụng trên Tờ Special nền teal sâu #083036 với nét vàng đồng sáng #e5b978'
+        }
+      ],
+      frameClass: 'preview-frame--wide preview-frame--dark',
+      modalBoxClass: 'inspector-canvas-box--dark',
+      interactiveInModal: true,
+      /* At 1320px width, 3-column grid is active; 1320x932 matches exact 5000:3530 ratio */
+      thumb: { iframeW: 1320, iframeH: 1560, cropX: 0, cropY: 0, cropW: 1320, cropH: 932 },
+      modal: { iframeW: 1440, iframeH: 1017, cropX: 0, cropY: 0, cropW: 1440, cropH: 1017, baseW: 1440 }
+    }
+  ];
+
+  const A4_ITEMS = ITEMS.filter(item => item.group === 'a4');
+  const ITEM_BY_ID = Object.fromEntries(ITEMS.map(item => [item.id, item]));
+
+  /* =========================================================
+     SHARED RESIZE SCALER FOR CROPPED IFRAMES
+     Uses ResizeObserver on the outer frame — never touches
+     cross-frame contentDocument so it works cleanly on file://
+     ========================================================= */
+  const trackedFrames = new Set();
+
+  function syncFrameScale(frameEl) {
+    const iframe = frameEl.querySelector('.preview-iframe');
+    if (!iframe) return;
+    const width = frameEl.getBoundingClientRect().width;
+    if (width <= 0) return;
+
+    const cropW = Number(frameEl.dataset.cropW);
+    const cropX = Number(frameEl.dataset.cropX);
+    const cropY = Number(frameEl.dataset.cropY);
+    const scale = width / cropW;
+
+    iframe.style.transform = `scale(${scale}) translate(${-cropX}px, ${-cropY}px)`;
+  }
+
+  const frameResizeObserver = typeof ResizeObserver !== 'undefined'
+    ? new ResizeObserver(entries => {
+        for (const entry of entries) {
+          syncFrameScale(entry.target);
+        }
+      })
+    : null;
+
+  function registerScaledFrame(frameEl) {
+    trackedFrames.add(frameEl);
+    if (frameResizeObserver) {
+      frameResizeObserver.observe(frameEl);
+    }
+    syncFrameScale(frameEl);
+  }
+
+  function createScaledFrame(item, spec, extraClass) {
+    const frame = document.createElement('div');
+    frame.className = `preview-frame ${item.frameClass}${extraClass ? ' ' + extraClass : ''}`;
+    frame.dataset.cropX = String(spec.cropX);
+    frame.dataset.cropY = String(spec.cropY);
+    frame.dataset.cropW = String(spec.cropW);
+    frame.dataset.cropH = String(spec.cropH);
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'preview-iframe';
+    iframe.src = item.file;
+    iframe.title = `Xem trước ${item.title}`;
+    iframe.width = String(spec.iframeW);
+    iframe.height = String(spec.iframeH);
+    iframe.style.width = `${spec.iframeW}px`;
+    iframe.style.height = `${spec.iframeH}px`;
+    iframe.setAttribute('scrolling', 'no');
+    iframe.setAttribute('tabindex', '-1');
+    iframe.setAttribute('aria-hidden', 'true');
+
+    frame.appendChild(iframe);
+    return frame;
+  }
+
+  /* =========================================================
+     BUILD LIBRARY CARDS
+     ========================================================= */
+  const ICON_EXPAND = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>`;
+  const ICON_EXTERNAL = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`;
+
+  function buildCard(item) {
+    const card = document.createElement('article');
+    card.className = 'menu-card';
+    card.dataset.id = item.id;
+
+    // Clickable visual stage
+    const stageBtn = document.createElement('button');
+    stageBtn.type = 'button';
+    stageBtn.className = `card-stage${item.isSpecial ? ' card-stage--dark-mat' : ''}`;
+    stageBtn.setAttribute('aria-label', `Xem chi tiết ${item.title}`);
+    stageBtn.addEventListener('click', () => openInspector(item.id));
+
+    const frame = createScaledFrame(item, item.thumb);
+    stageBtn.appendChild(frame);
+
+    const pill = document.createElement('span');
+    pill.className = 'stage-pill';
+    pill.innerHTML = `${ICON_EXPAND}<span>Soi chi tiết</span>`;
+    stageBtn.appendChild(pill);
+
+    // Card info body
+    const body = document.createElement('div');
+    body.className = 'card-body';
+    body.innerHTML = `
+      <div class="card-head">
+        <h3 class="card-title">${escapeHtml(item.title)}</h3>
+        <span class="count-pill num${item.isSpecial ? ' count-pill--special' : ''}">${escapeHtml(item.countLabel)}</span>
+      </div>
+      <p class="card-summary">${escapeHtml(item.summary)}</p>
+      <div class="card-pattern">
+        <span class="swatch-dot" style="background:${item.swatchColor};" aria-hidden="true"></span>
+        <span>${escapeHtml(item.patternName)}</span>
+      </div>
+    `;
+
+    // Footer action strip
+    const footer = document.createElement('div');
+    footer.className = 'card-footer';
+    const pdfMini = item.pdfFile
+      ? `<a class="btn-pdf-mini" href="${encodeURI(item.pdfFile)}" target="_blank" rel="noopener" title="Mở PDF bản in A4 · 300 DPI (${escapeHtml(item.pdfFile)})">PDF</a>`
+      : '';
+    footer.innerHTML = `
+      <span class="card-spec num">${escapeHtml(item.dimensions)}</span>
+      <div class="card-actions">
+        <button type="button" class="btn-detail" data-open-id="${item.id}">Xem chi tiết</button>
+        ${pdfMini}
+        <a class="btn-icon-link" href="${encodeURI(item.file)}" target="_blank" rel="noopener" title="Mở ${escapeHtml(item.file)} trong tab mới" aria-label="Mở ${escapeHtml(item.title)} trong tab mới">${ICON_EXTERNAL}</a>
+      </div>
+    `;
+
+    footer.querySelector('.btn-detail').addEventListener('click', () => openInspector(item.id));
+
+    card.append(stageBtn, body, footer);
+    return { card, frame };
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  const gridA4 = document.getElementById('gridA4');
+  const gridWide = document.getElementById('gridWide');
+
+  ITEMS.forEach(item => {
+    const { card, frame } = buildCard(item);
+    if (item.group === 'a4') {
+      gridA4.appendChild(card);
+    } else {
+      gridWide.appendChild(card);
+    }
+    registerScaledFrame(frame);
+  });
+
+  /* =========================================================
+     FILTER TABS & MODE SWITCHING
+     ========================================================= */
+  const libraryView = document.getElementById('libraryView');
+  const pairingView = document.getElementById('pairingView');
+  const modeLibraryBtn = document.getElementById('modeLibraryBtn');
+  const modePairingBtn = document.getElementById('modePairingBtn');
+  const groupA4 = document.getElementById('groupA4');
+  const groupWide = document.getElementById('groupWide');
+  const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+
+  let currentMode = 'library';
+  let currentFilter = 'all';
+  let pairingInitialized = false;
+
+  function setMode(mode) {
+    currentMode = mode;
+    const isPairing = mode === 'pairing';
+    libraryView.hidden = isPairing;
+    pairingView.hidden = !isPairing;
+    modeLibraryBtn.setAttribute('aria-pressed', String(!isPairing));
+    modePairingBtn.setAttribute('aria-pressed', String(isPairing));
+
+    if (isPairing) {
+      if (!pairingInitialized) {
+        renderPairingSlots();
+        pairingInitialized = true;
+      } else {
+        requestAnimationFrame(resyncAllFrames);
+      }
+    } else {
+      requestAnimationFrame(resyncAllFrames);
+    }
+  }
+
+  function setFilter(filter) {
+    currentFilter = filter;
+    tabButtons.forEach(btn => {
+      btn.setAttribute('aria-selected', String(btn.dataset.filter === filter));
+    });
+    groupA4.hidden = filter === 'wide';
+    groupWide.hidden = filter === 'a4';
+    requestAnimationFrame(resyncAllFrames);
+  }
+
+  function resyncAllFrames() {
+    trackedFrames.forEach(frame => syncFrameScale(frame));
+  }
+
+  modeLibraryBtn.addEventListener('click', () => setMode('library'));
+  modePairingBtn.addEventListener('click', () => setMode('pairing'));
+  document.getElementById('jumpToPairingBtn').addEventListener('click', () => setMode('pairing'));
+  document.getElementById('backToLibraryBtn').addEventListener('click', () => setMode('library'));
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => setFilter(btn.dataset.filter));
+  });
+
+  /* =========================================================
+     COUNTER PAIRING SIMULATOR ("Ghép 2 tờ đặt quầy")
+     ========================================================= */
+  const pairLeftSelect = document.getElementById('pairLeftSelect');
+  const pairRightSelect = document.getElementById('pairRightSelect');
+  const pairSlotLeft = document.getElementById('pairSlotLeft');
+  const pairSlotRight = document.getElementById('pairSlotRight');
+  const presetButtons = Array.from(document.querySelectorAll('.preset-chip'));
+
+  let pairState = { left: 'special', right: 'caphe' };
+
+  function populatePairSelects() {
+    [pairLeftSelect, pairRightSelect].forEach(sel => {
+      sel.innerHTML = '';
+      A4_ITEMS.forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = `${item.shortName} (${item.countLabel})`;
+        sel.appendChild(opt);
+      });
+    });
+    pairLeftSelect.value = pairState.left;
+    pairRightSelect.value = pairState.right;
+  }
+
+  function syncPresetHighlights() {
+    const key = `${pairState.left},${pairState.right}`;
+    presetButtons.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.pair === key));
+    });
+  }
+
+  function renderSinglePairSlot(container, itemId, sideLabel) {
+    const oldFrame = container.querySelector('.preview-frame');
+    if (oldFrame) {
+      trackedFrames.delete(oldFrame);
+      if (frameResizeObserver) frameResizeObserver.unobserve(oldFrame);
+    }
+
+    const item = ITEM_BY_ID[itemId];
+    container.innerHTML = '';
+
+    const wrapBtn = document.createElement('button');
+    wrapBtn.type = 'button';
+    wrapBtn.className = 'counter-sheet-wrap';
+    wrapBtn.setAttribute('aria-label', `${sideLabel}: Xem chi tiết ${item.title}`);
+    wrapBtn.addEventListener('click', () => openInspector(item.id));
+
+    const frame = createScaledFrame(item, item.thumb);
+    wrapBtn.appendChild(frame);
+
+    const meta = document.createElement('div');
+    meta.className = 'counter-slot-meta';
+    meta.innerHTML = `
+      <div class="counter-slot-info">
+        <span class="counter-slot-name">${escapeHtml(item.shortName)}</span>
+        <span class="counter-slot-count num">${escapeHtml(item.countLabel)}</span>
+      </div>
+      <div class="counter-slot-btns">
+        <button type="button" class="counter-mini-btn" data-inspect="${item.id}">Soi chi tiết</button>
+        ${item.pdfFile ? `<a class="counter-mini-btn" href="${encodeURI(item.pdfFile)}" target="_blank" rel="noopener">PDF in</a>` : ''}
+        <a class="counter-mini-btn" href="${encodeURI(item.file)}" target="_blank" rel="noopener">Mở tab</a>
+      </div>
+    `;
+    meta.querySelector('[data-inspect]').addEventListener('click', () => openInspector(item.id));
+
+    container.append(wrapBtn, meta);
+    registerScaledFrame(frame);
+  }
+
+  function renderPairingSlots() {
+    pairLeftSelect.value = pairState.left;
+    pairRightSelect.value = pairState.right;
+    syncPresetHighlights();
+    renderSinglePairSlot(pairSlotLeft, pairState.left, 'Tờ bên trái');
+    renderSinglePairSlot(pairSlotRight, pairState.right, 'Tờ bên phải');
+  }
+
+  populatePairSelects();
+
+  presetButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const [leftId, rightId] = btn.dataset.pair.split(',');
+      pairState = { left: leftId, right: rightId };
+      renderPairingSlots();
+    });
+  });
+
+  pairLeftSelect.addEventListener('change', () => {
+    pairState.left = pairLeftSelect.value;
+    renderPairingSlots();
+  });
+
+  pairRightSelect.addEventListener('change', () => {
+    pairState.right = pairRightSelect.value;
+    renderPairingSlots();
+  });
+
+  document.getElementById('swapPairBtn').addEventListener('click', () => {
+    pairState = { left: pairState.right, right: pairState.left };
+    renderPairingSlots();
+  });
+
+  /* =========================================================
+     FULL DETAIL INSPECTOR MODAL
+     ========================================================= */
+  const dialog = document.getElementById('inspectorDialog');
+  const inspectorViewport = document.getElementById('inspectorViewport');
+  const inspectorFilename = document.getElementById('inspectorFilename');
+  const inspectorDimsBar = document.getElementById('inspectorDimsBar');
+  const inspectorGroupTag = document.getElementById('inspectorGroupTag');
+  const inspectorTitle = document.getElementById('inspectorTitle');
+  const inspectorSubtitle = document.getElementById('inspectorSubtitle');
+  const inspectorSpecs = document.getElementById('inspectorSpecs');
+  const breakdownHeading = document.getElementById('breakdownHeading');
+  const breakdownTotal = document.getElementById('breakdownTotal');
+  const inspectorBreakdown = document.getElementById('inspectorBreakdown');
+  const inspectorOpenLink = document.getElementById('inspectorOpenLink');
+  const inspectorPdfLink = document.getElementById('inspectorPdfLink');
+  const inspectorPairBtn = document.getElementById('inspectorPairBtn');
+  const inspectorPos = document.getElementById('inspectorPos');
+  const zoomButtons = Array.from(document.querySelectorAll('.zoom-btn'));
+
+  let activeIndex = 0;
+  let activeZoom = 'fit'; // 'fit' | '100' | '140'
+  let modalCanvasBox = null;
+  let modalIframe = null;
+
+  function renderInspectorContent(index) {
+    activeIndex = (index + ITEMS.length) % ITEMS.length;
+    const item = ITEMS[activeIndex];
+
+    inspectorFilename.textContent = item.file;
+    inspectorDimsBar.textContent = `${item.dimensions} · ${item.countLabel}`;
+    inspectorGroupTag.textContent = item.groupLabel;
+    inspectorTitle.textContent = item.title;
+    inspectorSubtitle.textContent = item.summary;
+
+    inspectorSpecs.innerHTML = `
+      <div class="spec-row"><dt class="spec-key">Tệp nguồn</dt><dd class="spec-val spec-val--mono">${escapeHtml(item.file)}</dd></div>
+      ${item.pdfFile ? `<div class="spec-row"><dt class="spec-key">Bản in PDF</dt><dd class="spec-val spec-val--mono">${escapeHtml(item.pdfFile)}</dd></div>` : ''}
+      <div class="spec-row"><dt class="spec-key">Khổ in</dt><dd class="spec-val num">${escapeHtml(item.formatDetail)}</dd></div>
+      <div class="spec-row"><dt class="spec-key">Quy mô</dt><dd class="spec-val num">${escapeHtml(item.countLabel)}</dd></div>
+      <div class="spec-row"><dt class="spec-key">Nền &amp; Họa tiết</dt><dd class="spec-val">${escapeHtml(item.paletteNote)}</dd></div>
+      <div class="spec-row"><dt class="spec-key">Mục đích</dt><dd class="spec-val">${escapeHtml(item.usage)}</dd></div>
+    `;
+
+    breakdownHeading.textContent = item.breakdownTitle;
+    breakdownTotal.textContent = item.countLabel;
+    inspectorBreakdown.innerHTML = item.categories.map(cat => `
+      <li class="breakdown-item">
+        <div class="breakdown-row">
+          <span class="breakdown-cat">${escapeHtml(cat.name)}</span>
+          <span class="breakdown-count num">${escapeHtml(cat.count)}</span>
+        </div>
+        <p class="breakdown-dishes">${escapeHtml(cat.dishes)}</p>
+      </li>
+    `).join('');
+
+    inspectorOpenLink.href = encodeURI(item.file);
+    if (item.pdfFile) {
+      inspectorPdfLink.href = encodeURI(item.pdfFile);
+      inspectorPdfLink.hidden = false;
+    } else {
+      inspectorPdfLink.hidden = true;
+    }
+    inspectorPairBtn.hidden = item.group !== 'a4';
+    inspectorPos.textContent = `${activeIndex + 1} / ${ITEMS.length}`;
+
+    buildInspectorPreview(item);
+  }
+
+  function buildInspectorPreview(item) {
+    inspectorViewport.innerHTML = '';
+    modalCanvasBox = null;
+    modalIframe = null;
+
+    if (item.interactiveInModal && activeZoom === 'fit') {
+      inspectorViewport.className = 'inspector-viewport inspector-viewport--live';
+      const iframe = document.createElement('iframe');
+      iframe.className = 'inspector-iframe-live';
+      iframe.src = item.file;
+      iframe.title = item.title;
+      inspectorViewport.appendChild(iframe);
+      modalIframe = iframe;
+      return;
+    }
+
+    const spec = item.modal;
+    const box = document.createElement('div');
+    box.className = `inspector-canvas-box${item.modalBoxClass ? ' ' + item.modalBoxClass : ''}`;
+
+    const iframe = document.createElement('iframe');
+    iframe.className = 'preview-iframe';
+    iframe.src = item.file;
+    iframe.title = item.title;
+    iframe.width = String(spec.iframeW);
+    iframe.height = String(spec.iframeH);
+    iframe.style.width = `${spec.iframeW}px`;
+    iframe.style.height = `${spec.iframeH}px`;
+    if (item.interactiveInModal) {
+      iframe.style.pointerEvents = 'auto';
+    } else {
+      iframe.setAttribute('scrolling', 'no');
+    }
+
+    box.appendChild(iframe);
+    inspectorViewport.appendChild(box);
+    modalCanvasBox = box;
+    modalIframe = iframe;
+
+    applyInspectorZoom();
+  }
+
+  function applyInspectorZoom() {
+    const item = ITEMS[activeIndex];
+    zoomButtons.forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.zoom === activeZoom));
+    });
+
+    if (item.interactiveInModal) {
+      const isLive = inspectorViewport.classList.contains('inspector-viewport--live');
+      if (activeZoom === 'fit' && !isLive) {
+        buildInspectorPreview(item);
+        return;
+      }
+      if (activeZoom !== 'fit' && isLive) {
+        buildInspectorPreview(item);
+        return;
+      }
+      if (activeZoom === 'fit') return;
+    }
+
+    if (!modalCanvasBox || !modalIframe) return;
+
+    const spec = item.modal;
+    const vpRect = inspectorViewport.getBoundingClientRect();
+    const availW = Math.max(240, vpRect.width - 48);
+    const availH = Math.max(240, vpRect.height - 48);
+
+    let targetW;
+    if (activeZoom === 'fit') {
+      inspectorViewport.className = 'inspector-viewport inspector-viewport--fit';
+      const fitScale = Math.min(availW / spec.cropW, availH / spec.cropH);
+      targetW = Math.floor(spec.cropW * fitScale);
+    } else {
+      inspectorViewport.className = 'inspector-viewport';
+      const factor = activeZoom === '140' ? 1.4 : 1.0;
+      targetW = Math.round(spec.baseW * factor);
+    }
+
+    const scale = targetW / spec.cropW;
+    const targetH = Math.round(spec.cropH * scale);
+
+    modalCanvasBox.style.width = `${targetW}px`;
+    modalCanvasBox.style.height = `${targetH}px`;
+    modalIframe.style.transform = `scale(${scale}) translate(${-spec.cropX}px, ${-spec.cropY}px)`;
+  }
+
+  function openInspector(itemId) {
+    const idx = ITEMS.findIndex(item => item.id === itemId);
+    if (idx === -1) return;
+    activeZoom = 'fit';
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+    renderInspectorContent(idx);
+    requestAnimationFrame(applyInspectorZoom);
+  }
+
+  function closeInspector() {
+    if (dialog.open) {
+      dialog.close();
+      inspectorViewport.innerHTML = '';
+    }
+  }
+
+  document.getElementById('closeInspectorBtn').addEventListener('click', closeInspector);
+  document.getElementById('prevItemBtn').addEventListener('click', () => {
+    renderInspectorContent(activeIndex - 1);
+    requestAnimationFrame(applyInspectorZoom);
+  });
+  document.getElementById('nextItemBtn').addEventListener('click', () => {
+    renderInspectorContent(activeIndex + 1);
+    requestAnimationFrame(applyInspectorZoom);
+  });
+
+  zoomButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeZoom = btn.dataset.zoom;
+      applyInspectorZoom();
+    });
+  });
+
+  inspectorPairBtn.addEventListener('click', () => {
+    const item = ITEMS[activeIndex];
+    if (item.group === 'a4') {
+      const other = item.id === 'special' ? 'caphe' : (item.id === 'caphe' ? 'special' : (item.id === 'tra' ? 'traicay' : 'tra'));
+      pairState = { left: item.id, right: other };
+      closeInspector();
+      setMode('pairing');
+      renderPairingSlots();
+      pairingInitialized = true;
+    }
+  });
+
+  // Click backdrop to close dialog
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      closeInspector();
+    }
+  });
+
+  // Keyboard shortcuts when inspector is open
+  document.addEventListener('keydown', event => {
+    if (!dialog.open) return;
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      renderInspectorContent(activeIndex - 1);
+      requestAnimationFrame(applyInspectorZoom);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      renderInspectorContent(activeIndex + 1);
+      requestAnimationFrame(applyInspectorZoom);
+    }
+  });
+
+  // Keep inspector and thumbnails crisp on window resize
+  window.addEventListener('resize', () => {
+    resyncAllFrames();
+    if (dialog.open && activeZoom === 'fit') {
+      applyInspectorZoom();
+    }
+  });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => {
+      if (dialog.open && activeZoom === 'fit') {
+        applyInspectorZoom();
+      }
+    }).observe(inspectorViewport);
+  }
+
+  /* Optional deep-link hash support (#pair, #pair=tra,traicay, #inspect=special, #filter=a4) */
+  function applyInitialHash() {
+    const hash = window.location.hash.replace(/^#/, '');
+    if (!hash) return;
+    if (hash === 'pair' || hash.startsWith('pair=')) {
+      if (hash.startsWith('pair=')) {
+        const parts = hash.slice(5).split(',');
+        if (parts.length === 2 && ITEM_BY_ID[parts[0]] && ITEM_BY_ID[parts[1]]) {
+          pairState = { left: parts[0], right: parts[1] };
+        }
+      }
+      setMode('pairing');
+    } else if (hash.startsWith('filter=')) {
+      const f = hash.slice(7);
+      if (f === 'all' || f === 'a4' || f === 'wide') {
+        setFilter(f);
+      }
+    } else if (hash.startsWith('inspect=')) {
+      const id = hash.slice(8);
+      if (ITEM_BY_ID[id]) {
+        openInspector(id);
+      }
+    }
+  }
+  applyInitialHash();
+})();
+</script>
+</body>
+</html>

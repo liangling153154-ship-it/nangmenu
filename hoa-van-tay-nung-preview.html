@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoa Văn Nền Menu · Tày – Nùng Cao Bằng (3 Hướng SVG)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ui-bg: #15191b;
+    --ui-surface: #1d2326;
+    --ui-surface-2: #242b2f;
+    --ui-border: rgba(245, 234, 224, 0.12);
+    --ui-text: #f3ece2;
+    --ui-muted: #a69f95;
+    --ui-accent: #e5b978;
+    --ui-accent-dim: rgba(229, 185, 120, 0.14);
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --font-display: 'Fraunces', 'Source Serif 4', Georgia, serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1540px;
+    margin: 0 auto;
+    padding: 28px 28px 56px;
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--ui-border);
+    margin-bottom: 20px;
+  }
+  .hero-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ui-accent);
+    margin-bottom: 6px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 2.4vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  .hero-desc {
+    color: var(--ui-muted);
+    font-size: 13.5px;
+    margin-top: 6px;
+    max-width: 680px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    font-size: 11.5px;
+    color: var(--ui-muted);
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    white-space: nowrap;
+  }
+
+  /* Control bar */
+  .controls {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.35fr;
+    gap: 18px;
+    align-items: start;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 1120px) {
+    .controls { grid-template-columns: 1fr; }
+  }
+  .ctrl-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .ctrl-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ui-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ctrl-val {
+    color: var(--ui-accent);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .preset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--ui-surface-2);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, transform .1s;
+  }
+  .preset-btn:hover { border-color: rgba(229, 185, 120, 0.45); }
+  .preset-btn.active {
+    border-color: var(--ui-accent);
+    background: var(--ui-accent-dim);
+    color: #fff;
+  }
+  .swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.28);
+    display: inline-block;
+    flex: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .swatch::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 7px;
+    height: 7px;
+    background: var(--sw-fg);
+  }
+
+  .sliders-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--ui-accent);
+    cursor: pointer;
+  }
+
+  .tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  @media (max-width: 1120px) {
+    .tools-row { justify-content: flex-start; }
+  }
+  .color-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--ui-surface-2);
+    border: 1px solid var(--ui-border);
+    border-radius: 8px;
+    padding: 4px 9px 4px 6px;
+    font-size: 12px;
+    color: var(--ui-muted);
+  }
+  .color-chip input[type="color"] {
+    width: 22px;
+    height: 22px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    padding: 0;
+  }
+  .toggle-btn {
+    background: var(--ui-surface-2);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .toggle-btn:hover { border-color: rgba(229, 185, 120, 0.45); }
+  .toggle-btn.active {
+    border-color: var(--ui-accent);
+    background: var(--ui-accent-dim);
+    color: var(--ui-accent);
+  }
+
+  /* 3-Direction Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 1080px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Canvas preview area (A4-ish portrait card) */
+  .canvas-wrap {
+    position: relative;
+    aspect-ratio: 4 / 4.7;
+    overflow: hidden;
+    transition: background-color .2s;
+    cursor: zoom-in;
+  }
+  .pattern-layer {
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    background-position: center center;
+    transition: opacity .15s;
+  }
+  .a4-frame {
+    position: absolute;
+    inset: 16px;
+    border: 1px solid currentColor;
+    opacity: 0.28;
+    pointer-events: none;
+    transition: opacity .2s;
+  }
+  .menu-mockup {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 34px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    transition: opacity .2s;
+  }
+  .mock-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid currentColor;
+    border-bottom-color: color-mix(in srgb, currentColor 18%, transparent);
+    padding-bottom: 10px;
+  }
+  .mock-brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+  }
+  .mock-tag {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.72;
+  }
+  .mock-center {
+    text-align: center;
+    padding: 10px 8px;
+  }
+  .mock-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.72;
+    margin-bottom: 8px;
+  }
+  .mock-title {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.12;
+    margin-bottom: 6px;
+  }
+  .mock-sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 13.5px;
+    opacity: 0.78;
+    margin-bottom: 18px;
+  }
+  .mock-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 310px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .mock-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 13px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .mock-item:last-child { border-bottom: none; }
+  .mock-item-name { font-family: var(--font-serif); font-weight: 600; }
+  .mock-item-en { font-size: 10.5px; opacity: 0.65; display: block; font-style: italic; }
+  .mock-price { font-size: 12.5px; font-weight: 600; opacity: 0.75; white-space: nowrap; }
+  .mock-foot {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.58;
+  }
+
+  .card-eyebrow {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ui-accent);
+    margin-bottom: 4px;
+  }
+  .zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 4;
+    background: rgba(18, 22, 24, 0.76);
+    backdrop-filter: blur(6px);
+    color: #eee;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 7px;
+    border: 1px solid rgba(255,255,255,0.14);
+    opacity: 0;
+    transition: opacity .18s;
+  }
+  .canvas-wrap:hover .zoom-hint { opacity: 1; }
+
+  /* Card info body */
+  .card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .card-sub {
+    font-size: 12.5px;
+    color: var(--ui-accent);
+    margin-top: 3px;
+  }
+  .tile-dim {
+    font-size: 11px;
+    color: var(--ui-muted);
+    background: var(--ui-surface-2);
+    border: 1px solid var(--ui-border);
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .notes {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12.5px;
+    color: var(--ui-muted);
+    line-height: 1.48;
+  }
+  .notes strong { color: var(--ui-text); font-weight: 600; }
+
+  .actions {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--ui-border);
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+  }
+  .btn {
+    background: var(--ui-surface-2);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all .15s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: rgba(229, 185, 120, 0.55); color: #fff; }
+  .btn-primary {
+    background: var(--ui-accent);
+    border-color: var(--ui-accent);
+    color: #161819;
+  }
+  .btn-primary:hover { background: #efca90; color: #111; }
+
+  /* Lightbox modal (A4 full view & 1x1 Tile inspect) */
+  dialog.modal {
+    margin: auto;
+    border: 1px solid var(--ui-border);
+    border-radius: 16px;
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    padding: 0;
+    width: min(94vw, 960px);
+    max-height: 92vh;
+    overflow: hidden;
+    box-shadow: 0 32px 96px rgba(0,0,0,0.65);
+  }
+  dialog.modal::backdrop {
+    background: rgba(10, 13, 14, 0.8);
+    backdrop-filter: blur(5px);
+  }
+  .modal-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--ui-border);
+    gap: 12px;
+  }
+  .modal-title { font-weight: 600; font-size: 14px; }
+  .modal-body {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-height: calc(92vh - 58px);
+    overflow: auto;
+  }
+  .a4-sheet {
+    position: relative;
+    width: min(100%, 560px);
+    aspect-ratio: 210 / 297;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .tile-inspect-box {
+    width: min(100%, 480px);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    padding: 24px;
+    border: 1px dashed rgba(229, 185, 120, 0.45);
+  }
+  .tile-inspect-box svg {
+    width: 100%;
+    height: 100%;
+    max-height: 430px;
+    border: 1px solid rgba(176, 123, 62, 0.4);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: #101415;
+    color: var(--ui-accent);
+    border: 1px solid rgba(229, 185, 120, 0.4);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all .2s;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  body.hide-mock .menu-mockup { opacity: 0; }
+  body.hide-frame .a4-frame { opacity: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="hero-kicker">Bộ Asset SVG Nền Menu · Thổ Cẩm Cao Bằng</div>
+      <h1>Hoa Văn Dân Tộc Tày – Nùng · 3 Hướng Tạo Hình</h1>
+      <p class="hero-desc">
+        3 mẫu <strong>Seamless SVG Tile</strong> lặp vô hạn không vết nối, đơn sắc 2 tầng sắc độ (in chìm tone-on-tone).
+        Đổi màu nền, màu nét, cỡ lặp và độ mờ ngay bên dưới để so sánh — tải về file <code>.svg</code> chuẩn cho HTML/CSS, PDF in ấn, Figma, Illustrator và Canva.
+      </p>
+    </div>
+    <div class="hero-meta">
+      <span class="pill">Seamless X &amp; Y</span>
+      <span class="pill">2 tầng nét đơn sắc</span>
+      <span class="pill">Thư mục: assets/patterns/</span>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="Bảng tùy chỉnh trực tiếp">
+    <div class="ctrl-group">
+      <div class="ctrl-label"><span>Phối nền thử nhanh</span></div>
+      <div class="presets" id="presets"></div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="sliders-row">
+        <div>
+          <div class="ctrl-label"><span>Cỡ ô lặp</span><span class="ctrl-val" id="scaleVal">100%</span></div>
+          <input type="range" id="scaleRange" min="60" max="180" value="100" step="5">
+        </div>
+        <div>
+          <div class="ctrl-label"><span>Độ mờ hoa văn</span><span class="ctrl-val" id="opacityVal">18%</span></div>
+          <input type="range" id="opacityRange" min="6" max="100" value="18" step="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label"><span>Tùy chỉnh tự do &amp; Lớp thử</span></div>
+      <div class="tools-row">
+        <label class="color-chip" title="Màu nền menu">
+          <input type="color" id="bgPicker" value="#f6eddd"> Nền
+        </label>
+        <label class="color-chip" title="Màu nét hoa văn">
+          <input type="color" id="fgPicker" value="#b07b3e"> Nét
+        </label>
+        <button class="toggle-btn" id="btnInspect100" type="button">Soi nét 100%</button>
+        <button class="toggle-btn active" id="btnMock" type="button">Chữ mẫu</button>
+        <button class="toggle-btn active" id="btnFrame" type="button">Khung A4</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+</div>
+
+<dialog class="modal" id="modal">
+  <div class="modal-bar">
+    <div class="modal-title" id="modalTitle">Xem chi tiết</div>
+    <button class="btn" id="modalClose" type="button">Đóng (Esc)</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PATTERNS = [{"id": "01", "filename": "tay-nung-01-hoa-thi-duong-dai.svg", "name": "Hoa Thị Đương Đại", "subtitle": "Lưới thoi-bát giác · Hoa 8 cánh & Trám sao 4 khía", "styleTag": "Hình học đương đại · Nét mảnh", "inspiration": "Ảnh 1 & 5 — nhịp hoa 8 cánh thổ cẩm xen kẽ mắt trám sao trên nền tổ ong chéo.", "bestFor": "Đa năng nhất: hợp menu nhiều ảnh món, menu cà phê/trà nền kem hoặc teal hiện đại.", "width": 240, "height": 240, "defaultSizeW": 168, "defaultSizeH": 168, "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"240\" viewBox=\"0 0 240 240\" fill=\"none\">\n  <title>Hoa văn Tày - Nùng Cao Bằng — Hướng 01: Hoa Thị Đương Đại</title>\n  <desc>Seamless SVG tile (240x240). Hoa 8 cánh Tày - Nùng xen kẽ trám sao 4 khía trên lưới hình thoi-bát giác đương đại nét mảnh.</desc>\n  <defs>\n    <clipPath id=\"tn01-clip\"><rect width=\"240\" height=\"240\"/></clipPath>\n  </defs>\n  <g clip-path=\"url(#tn01-clip)\">\n    <g id=\"layer-secondary\" data-role=\"secondary\" stroke=\"#b07b3e\" opacity=\"0.48\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\n      <path d=\"M100 16.5L140 16.5L223.5 100L223.5 140L140 223.5L100 223.5L16.5 140L16.5 100Z\" stroke-width=\"1.15\"/>\n      <path d=\"M0 -99L99 0L0 99L-99 0Z\" stroke-width=\"1.05\"/>\n      <path d=\"M0 -82L82 0L0 82L-82 0Z\" stroke-width=\"1.1\"/>\n      <path d=\"M41 -7L50 0L41 7\" stroke-width=\"1.1\"/>\n      <path d=\"M28 0L44 0\" stroke-width=\"1.05\"/>\n      <path d=\"M7 41L0 50L-7 41\" stroke-width=\"1.1\"/>\n      <path d=\"M0 28L0 44\" stroke-width=\"1.05\"/>\n      <path d=\"M17.68 17.68L18.38 27.58L28.28 28.28L27.58 18.38Z\" stroke-width=\"1.1\"/>\n      <path d=\"M0 141L99 240L0 339L-99 240Z\" stroke-width=\"1.05\"/>\n      <path d=\"M0 158L82 240L0 322L-82 240Z\" stroke-width=\"1.1\"/>\n      <path d=\"M-7 199L0 190L7 199\" stroke-width=\"1.1\"/>\n      <path d=\"M0 212L0 196\" stroke-width=\"1.05\"/>\n      <path d=\"M41 233L50 240L41 247\" stroke-width=\"1.1\"/>\n      <path d=\"M28 240L44 240\" stroke-width=\"1.05\"/>\n      <path d=\"M17.68 222.32L27.58 221.62L28.28 211.72L18.38 212.42Z\" stroke-width=\"1.1\"/>\n      <path d=\"M240 -99L339 0L240 99L141 0Z\" stroke-width=\"1.05\"/>\n      <path d=\"M240 -82L322 0L240 82L158 0Z\" stroke-width=\"1.1\"/>\n      <path d=\"M247 41L240 50L233 41\" stroke-width=\"1.1\"/>\n      <path d=\"M240 28L240 44\" stroke-width=\"1.05\"/>\n      <path d=\"M199 7L190 0L199 -7\" stroke-width=\"1.1\"/>\n      <path d=\"M212 0L196 0\" stroke-width=\"1.05\"/>\n      <path d=\"M222.32 17.68L212.42 18.38L211.72 28.28L221.62 27.58Z\" stroke-width=\"1.1\"/>\n      <path d=\"M240 141L339 240L240 339L141 240Z\" stroke-width=\"1.05\"/>\n      <path d=\"M240 158L322 240L240 322L158 240Z\" stroke-width=\"1.1\"/>\n      <path d=\"M233 199L240 190L247 199\" stroke-width=\"1.1\"/>\n      <path d=\"M240 212L240 196\" stroke-width=\"1.05\"/>\n      <path d=\"M199 247L190 240L199 233\" stroke-width=\"1.1\"/>\n      <path d=\"M212 240L196 240\" stroke-width=\"1.05\"/>\n      <path d=\"M222.32 222.32L221.62 212.42L211.72 211.72L212.42 221.62Z\" stroke-width=\"1.1\"/>\n      <path d=\"M147.58 75.45L165.25 74.75L164.55 92.42\" stroke-width=\"1.15\"/>\n      <path d=\"M142.27 88.53L152.53 87.47L151.47 97.73\" stroke-width=\"1.1\"/>\n      <path d=\"M164.55 147.58L165.25 165.25L147.58 164.55\" stroke-width=\"1.15\"/>\n      <path d=\"M151.47 142.27L152.53 152.53L142.27 151.47\" stroke-width=\"1.1\"/>\n      <path d=\"M92.42 164.55L74.75 165.25L75.45 147.58\" stroke-width=\"1.15\"/>\n      <path d=\"M97.73 151.47L87.47 152.53L88.53 142.27\" stroke-width=\"1.1\"/>\n      <path d=\"M75.45 92.42L74.75 74.75L92.42 75.45\" stroke-width=\"1.15\"/>\n      <path d=\"M88.53 97.73L87.47 87.47L97.73 88.53\" stroke-width=\"1.1\"/>\n      <path d=\"M120 84L120 51\" stroke-width=\"1.1\"/>\n      <path d=\"M120 30L127.5 23.5L120 17L112.5 23.5Z\" stroke-width=\"1.1\"/>\n      <path d=\"M156 120L189 120\" stroke-width=\"1.1\"/>\n      <path d=\"M210 120L216.5 127.5L223 120L216.5 112.5Z\" stroke-width=\"1.1\"/>\n      <path d=\"M120 156L120 189\" stroke-width=\"1.1\"/>\n      <path d=\"M120 210L112.5 216.5L120 223L127.5 216.5Z\" stroke-width=\"1.1\"/>\n      <path d=\"M84 120L51 120\" stroke-width=\"1.1\"/>\n      <path d=\"M30 120L23.5 112.5L17 120L23.5 127.5Z\" stroke-width=\"1.1\"/>\n      <path d=\"M120 108L132 120L120 132L108 120Z\" stroke-width=\"1.15\"/>\n      <path d=\"M105 -10L105 10\" stroke-width=\"1.15\"/>\n      <path d=\"M135 -10L135 10\" stroke-width=\"1.15\"/>\n      <path d=\"M105 230L105 250\" stroke-width=\"1.15\"/>\n      <path d=\"M135 230L135 250\" stroke-width=\"1.15\"/>\n      <path d=\"M-10 105L10 105\" stroke-width=\"1.15\"/>\n      <path d=\"M-10 135L10 135\" stroke-width=\"1.15\"/>\n      <path d=\"M230 105L250 105\" stroke-width=\"1.15\"/>\n      <path d=\"M230 135L250 135\" stroke-width=\"1.15\"/>\n    </g>\n    <g id=\"layer-primary\" data-role=\"primary\" stroke=\"#b07b3e\" opacity=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\n      <path d=\"M98 10L142 10L230 98L230 142L142 230L98 230L10 142L10 98Z\" stroke-width=\"1.7\"/>\n      <path d=\"M0 -90L90 0L0 90L-90 0Z\" stroke-width=\"1.7\"/>\n      <path d=\"M19 0L38 17L66 0L38 -17Z\" stroke-width=\"1.55\"/>\n      <path d=\"M0 19L-17 38L0 66L17 38Z\" stroke-width=\"1.55\"/>\n      <path d=\"M-13.5 -13.5L13.5 -13.5L13.5 13.5L-13.5 13.5Z\" stroke-width=\"1.55\"/>\n      <path d=\"M0 -5.5L5.5 0L0 5.5L-5.5 0Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M0 150L90 240L0 330L-90 240Z\" stroke-width=\"1.7\"/>\n      <path d=\"M0 221L17 202L0 174L-17 202Z\" stroke-width=\"1.55\"/>\n      <path d=\"M19 240L38 257L66 240L38 223Z\" stroke-width=\"1.55\"/>\n      <path d=\"M-13.5 226.5L13.5 226.5L13.5 253.5L-13.5 253.5Z\" stroke-width=\"1.55\"/>\n      <path d=\"M0 234.5L5.5 240L0 245.5L-5.5 240Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M240 -90L330 0L240 90L150 0Z\" stroke-width=\"1.7\"/>\n      <path d=\"M240 19L223 38L240 66L257 38Z\" stroke-width=\"1.55\"/>\n      <path d=\"M221 0L202 -17L174 0L202 17Z\" stroke-width=\"1.55\"/>\n      <path d=\"M226.5 -13.5L253.5 -13.5L253.5 13.5L226.5 13.5Z\" stroke-width=\"1.55\"/>\n      <path d=\"M240 -5.5L245.5 0L240 5.5L234.5 0Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M240 150L330 240L240 330L150 240Z\" stroke-width=\"1.7\"/>\n      <path d=\"M240 221L257 202L240 174L223 202Z\" stroke-width=\"1.55\"/>\n      <path d=\"M221 240L202 223L174 240L202 257Z\" stroke-width=\"1.55\"/>\n      <path d=\"M226.5 226.5L253.5 226.5L253.5 253.5L226.5 253.5Z\" stroke-width=\"1.55\"/>\n      <path d=\"M240 234.5L245.5 240L240 245.5L234.5 240Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M135.56 104.44L163.13 103.74L180.46 92.78L177.63 76.51L178.69 61.31L163.49 62.37L147.22 59.54L136.26 76.87Z\" stroke-width=\"1.7\"/>\n      <path d=\"M135.56 135.56L136.26 163.13L147.22 180.46L163.49 177.63L178.69 178.69L177.63 163.49L180.46 147.22L163.13 136.26Z\" stroke-width=\"1.7\"/>\n      <path d=\"M104.44 135.56L76.87 136.26L59.54 147.22L62.37 163.49L61.31 178.69L76.51 177.63L92.78 180.46L103.74 163.13Z\" stroke-width=\"1.7\"/>\n      <path d=\"M104.44 104.44L103.74 76.87L92.78 59.54L76.51 62.37L61.31 61.31L62.37 76.51L59.54 92.78L76.87 103.74Z\" stroke-width=\"1.7\"/>\n      <path d=\"M120 95L134 68L120 37L106 68Z\" stroke-width=\"1.65\"/>\n      <path d=\"M145 120L172 134L203 120L172 106Z\" stroke-width=\"1.65\"/>\n      <path d=\"M120 145L106 172L120 203L134 172Z\" stroke-width=\"1.65\"/>\n      <path d=\"M95 120L68 106L37 120L68 134Z\" stroke-width=\"1.65\"/>\n      <path d=\"M120 98L142 120L120 142L98 120Z\" stroke-width=\"1.7\"/>\n      <path d=\"M120 114.8L125.2 120L120 125.2L114.8 120Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M110 0L120 -6L130 0L120 6Z\" stroke-width=\"1.45\"/>\n      <path d=\"M117.4 0L120 -2.6L122.6 0L120 2.6Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M110 240L120 234L130 240L120 246Z\" stroke-width=\"1.45\"/>\n      <path d=\"M117.4 240L120 237.4L122.6 240L120 242.6Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M0 110L6 120L0 130L-6 120Z\" stroke-width=\"1.45\"/>\n      <path d=\"M0 117.4L2.6 120L0 122.6L-2.6 120Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M240 110L246 120L240 130L234 120Z\" stroke-width=\"1.45\"/>\n      <path d=\"M240 117.4L242.6 120L240 122.6L237.4 120Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n    </g>\n  </g>\n</svg>\n"}, {"id": "02", "filename": "tay-nung-02-song-thoi-det.svg", "name": "Sóng Thoi Dệt Chìm", "subtitle": "Sóng hình thoi bậc thang · Chữ thập móc câu & sợi dệt", "styleTag": "Thủ công khung cửi · Dập chìm", "inspiration": "Ảnh 3 & 4 — nền sóng thoi dập chìm bìa sách Văn hóa truyền thống Tày, Nùng + chữ thập móc câu.", "bestFor": "Chảy dọc êm mắt: lý tưởng cho tờ menu A4/A3 toàn trang, menu giấy mỹ thuật & trang kể chuyện.", "width": 240, "height": 312, "defaultSizeW": 156, "defaultSizeH": 203, "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"312\" viewBox=\"0 0 240 312\" fill=\"none\">\n  <title>Hoa văn Tày - Nùng Cao Bằng — Hướng 02: Sóng Thoi Dệt Chìm</title>\n  <desc>Seamless SVG tile (240x312). Sóng hình thoi bậc thang đồng tâm bước đều chuẩn khung cửi (cảm hứng nền dập chìm bìa sách Văn hóa truyền thống Tày, Nùng) kết hợp chữ thập móc câu và gạch dệt sợi thủ công.</desc>\n  <defs>\n    <clipPath id=\"tn02-clip\"><rect width=\"240\" height=\"312\"/></clipPath>\n  </defs>\n  <g clip-path=\"url(#tn02-clip)\">\n    <g id=\"layer-secondary\" data-role=\"secondary\" stroke=\"#b07b3e\" opacity=\"0.48\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\n      <path d=\"M108.5 141.05L97.5 126.75\" stroke-width=\"1.15\"/>\n      <path d=\"M108.5 170.95L97.5 185.25\" stroke-width=\"1.15\"/>\n      <path d=\"M131.5 141.05L142.5 126.75\" stroke-width=\"1.15\"/>\n      <path d=\"M131.5 170.95L142.5 185.25\" stroke-width=\"1.15\"/>\n      <path d=\"M106.75 91L113.25 91\" stroke-width=\"1.35\"/>\n      <path d=\"M106.75 221L113.25 221\" stroke-width=\"1.35\"/>\n      <path d=\"M126.75 91L133.25 91\" stroke-width=\"1.35\"/>\n      <path d=\"M126.75 221L133.25 221\" stroke-width=\"1.35\"/>\n      <path d=\"M96.75 104L103.25 104\" stroke-width=\"1.35\"/>\n      <path d=\"M96.75 208L103.25 208\" stroke-width=\"1.35\"/>\n      <path d=\"M136.75 104L143.25 104\" stroke-width=\"1.35\"/>\n      <path d=\"M136.75 208L143.25 208\" stroke-width=\"1.35\"/>\n      <path d=\"M86.75 117L93.25 117\" stroke-width=\"1.35\"/>\n      <path d=\"M86.75 195L93.25 195\" stroke-width=\"1.35\"/>\n      <path d=\"M146.75 117L153.25 117\" stroke-width=\"1.35\"/>\n      <path d=\"M146.75 195L153.25 195\" stroke-width=\"1.35\"/>\n      <path d=\"M76.75 130L83.25 130\" stroke-width=\"1.35\"/>\n      <path d=\"M76.75 182L83.25 182\" stroke-width=\"1.35\"/>\n      <path d=\"M156.75 130L163.25 130\" stroke-width=\"1.35\"/>\n      <path d=\"M156.75 182L163.25 182\" stroke-width=\"1.35\"/>\n      <path d=\"M66.75 143L73.25 143\" stroke-width=\"1.35\"/>\n      <path d=\"M66.75 169L73.25 169\" stroke-width=\"1.35\"/>\n      <path d=\"M166.75 143L173.25 143\" stroke-width=\"1.35\"/>\n      <path d=\"M166.75 169L173.25 169\" stroke-width=\"1.35\"/>\n      <path d=\"M125 58.5L125 71.5L135 71.5L135 84.5L145 84.5L145 97.5L155 97.5L155 110.5L165 110.5L165 123.5L175 123.5L175 136.5L185 136.5L185 149.5L195 149.5L195 162.5L185 162.5L185 175.5L175 175.5L175 188.5L165 188.5L165 201.5L155 201.5L155 214.5L145 214.5L145 227.5L135 227.5L135 240.5L125 240.5L125 253.5L115 253.5L115 240.5L105 240.5L105 227.5L95 227.5L95 214.5L85 214.5L85 201.5L75 201.5L75 188.5L65 188.5L65 175.5L55 175.5L55 162.5L45 162.5L45 149.5L55 149.5L55 136.5L65 136.5L65 123.5L75 123.5L75 110.5L85 110.5L85 97.5L95 97.5L95 84.5L105 84.5L105 71.5L115 71.5L115 58.5Z\" stroke-width=\"1.3\"/>\n      <path d=\"M106.9 52L113.1 52\" stroke-width=\"1.35\"/>\n      <path d=\"M106.9 260L113.1 260\" stroke-width=\"1.35\"/>\n      <path d=\"M126.9 52L133.1 52\" stroke-width=\"1.35\"/>\n      <path d=\"M126.9 260L133.1 260\" stroke-width=\"1.35\"/>\n      <path d=\"M96.9 65L103.1 65\" stroke-width=\"1.35\"/>\n      <path d=\"M96.9 247L103.1 247\" stroke-width=\"1.35\"/>\n      <path d=\"M136.9 65L143.1 65\" stroke-width=\"1.35\"/>\n      <path d=\"M136.9 247L143.1 247\" stroke-width=\"1.35\"/>\n      <path d=\"M86.9 78L93.1 78\" stroke-width=\"1.35\"/>\n      <path d=\"M86.9 234L93.1 234\" stroke-width=\"1.35\"/>\n      <path d=\"M146.9 78L153.1 78\" stroke-width=\"1.35\"/>\n      <path d=\"M146.9 234L153.1 234\" stroke-width=\"1.35\"/>\n      <path d=\"M76.9 91L83.1 91\" stroke-width=\"1.35\"/>\n      <path d=\"M76.9 221L83.1 221\" stroke-width=\"1.35\"/>\n      <path d=\"M156.9 91L163.1 91\" stroke-width=\"1.35\"/>\n      <path d=\"M156.9 221L163.1 221\" stroke-width=\"1.35\"/>\n      <path d=\"M66.9 104L73.1 104\" stroke-width=\"1.35\"/>\n      <path d=\"M66.9 208L73.1 208\" stroke-width=\"1.35\"/>\n      <path d=\"M166.9 104L173.1 104\" stroke-width=\"1.35\"/>\n      <path d=\"M166.9 208L173.1 208\" stroke-width=\"1.35\"/>\n      <path d=\"M56.9 117L63.1 117\" stroke-width=\"1.35\"/>\n      <path d=\"M56.9 195L63.1 195\" stroke-width=\"1.35\"/>\n      <path d=\"M176.9 117L183.1 117\" stroke-width=\"1.35\"/>\n      <path d=\"M176.9 195L183.1 195\" stroke-width=\"1.35\"/>\n      <path d=\"M46.9 130L53.1 130\" stroke-width=\"1.35\"/>\n      <path d=\"M46.9 182L53.1 182\" stroke-width=\"1.35\"/>\n      <path d=\"M186.9 130L193.1 130\" stroke-width=\"1.35\"/>\n      <path d=\"M186.9 182L193.1 182\" stroke-width=\"1.35\"/>\n      <path d=\"M36.9 143L43.1 143\" stroke-width=\"1.35\"/>\n      <path d=\"M36.9 169L43.1 169\" stroke-width=\"1.35\"/>\n      <path d=\"M196.9 143L203.1 143\" stroke-width=\"1.35\"/>\n      <path d=\"M196.9 169L203.1 169\" stroke-width=\"1.35\"/>\n      <path d=\"M107.1 13L112.9 13\" stroke-width=\"1.35\"/>\n      <path d=\"M107.1 299L112.9 299\" stroke-width=\"1.35\"/>\n      <path d=\"M127.1 13L132.9 13\" stroke-width=\"1.35\"/>\n      <path d=\"M127.1 299L132.9 299\" stroke-width=\"1.35\"/>\n      <path d=\"M97.1 26L102.9 26\" stroke-width=\"1.35\"/>\n      <path d=\"M97.1 286L102.9 286\" stroke-width=\"1.35\"/>\n      <path d=\"M137.1 26L142.9 26\" stroke-width=\"1.35\"/>\n      <path d=\"M137.1 286L142.9 286\" stroke-width=\"1.35\"/>\n      <path d=\"M87.1 39L92.9 39\" stroke-width=\"1.35\"/>\n      <path d=\"M87.1 273L92.9 273\" stroke-width=\"1.35\"/>\n      <path d=\"M147.1 39L152.9 39\" stroke-width=\"1.35\"/>\n      <path d=\"M147.1 273L152.9 273\" stroke-width=\"1.35\"/>\n      <path d=\"M77.1 52L82.9 52\" stroke-width=\"1.35\"/>\n      <path d=\"M77.1 260L82.9 260\" stroke-width=\"1.35\"/>\n      <path d=\"M157.1 52L162.9 52\" stroke-width=\"1.35\"/>\n      <path d=\"M157.1 260L162.9 260\" stroke-width=\"1.35\"/>\n      <path d=\"M67.1 65L72.9 65\" stroke-width=\"1.35\"/>\n      <path d=\"M67.1 247L72.9 247\" stroke-width=\"1.35\"/>\n      <path d=\"M167.1 65L172.9 65\" stroke-width=\"1.35\"/>\n      <path d=\"M167.1 247L172.9 247\" stroke-width=\"1.35\"/>\n      <path d=\"M57.1 78L62.9 78\" stroke-width=\"1.35\"/>\n      <path d=\"M57.1 234L62.9 234\" stroke-width=\"1.35\"/>\n      <path d=\"M177.1 78L182.9 78\" stroke-width=\"1.35\"/>\n      <path d=\"M177.1 234L182.9 234\" stroke-width=\"1.35\"/>\n      <path d=\"M47.1 91L52.9 91\" stroke-width=\"1.35\"/>\n      <path d=\"M47.1 221L52.9 221\" stroke-width=\"1.35\"/>\n      <path d=\"M187.1 91L192.9 91\" stroke-width=\"1.35\"/>\n      <path d=\"M187.1 221L192.9 221\" stroke-width=\"1.35\"/>\n      <path d=\"M37.1 104L42.9 104\" stroke-width=\"1.35\"/>\n      <path d=\"M37.1 208L42.9 208\" stroke-width=\"1.35\"/>\n      <path d=\"M197.1 104L202.9 104\" stroke-width=\"1.35\"/>\n      <path d=\"M197.1 208L202.9 208\" stroke-width=\"1.35\"/>\n      <path d=\"M27.1 117L32.9 117\" stroke-width=\"1.35\"/>\n      <path d=\"M27.1 195L32.9 195\" stroke-width=\"1.35\"/>\n      <path d=\"M207.1 117L212.9 117\" stroke-width=\"1.35\"/>\n      <path d=\"M207.1 195L212.9 195\" stroke-width=\"1.35\"/>\n      <path d=\"M17.1 130L22.9 130\" stroke-width=\"1.35\"/>\n      <path d=\"M17.1 182L22.9 182\" stroke-width=\"1.35\"/>\n      <path d=\"M217.1 130L222.9 130\" stroke-width=\"1.35\"/>\n      <path d=\"M217.1 182L222.9 182\" stroke-width=\"1.35\"/>\n      <path d=\"M7.1 143L12.9 143\" stroke-width=\"1.35\"/>\n      <path d=\"M7.1 169L12.9 169\" stroke-width=\"1.35\"/>\n      <path d=\"M227.1 143L232.9 143\" stroke-width=\"1.35\"/>\n      <path d=\"M227.1 169L232.9 169\" stroke-width=\"1.35\"/>\n      <path d=\"M16 16.25L19.5 20.8L16 25.35L12.5 20.8Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M5 -58.5L5 -45.5L15 -45.5L15 -32.5L25 -32.5L25 -19.5L35 -19.5L35 -6.5L45 -6.5L45 6.5L35 6.5L35 19.5L25 19.5L25 32.5L15 32.5L15 45.5L5 45.5L5 58.5L-5 58.5L-5 45.5L-15 45.5L-15 32.5L-25 32.5L-25 19.5L-35 19.5L-35 6.5L-45 6.5L-45 -6.5L-35 -6.5L-35 -19.5L-25 -19.5L-25 -32.5L-15 -32.5L-15 -45.5L-5 -45.5L-5 -58.5Z\" stroke-width=\"1.3\"/>\n      <path d=\"M-13 65L-7 65\" stroke-width=\"1.35\"/>\n      <path d=\"M7 65L13 65\" stroke-width=\"1.35\"/>\n      <path d=\"M17 52L23 52\" stroke-width=\"1.35\"/>\n      <path d=\"M27 39L33 39\" stroke-width=\"1.35\"/>\n      <path d=\"M37 26L43 26\" stroke-width=\"1.35\"/>\n      <path d=\"M47 13L53 13\" stroke-width=\"1.35\"/>\n      <path d=\"M-13 104L-7 104\" stroke-width=\"1.35\"/>\n      <path d=\"M7 104L13 104\" stroke-width=\"1.35\"/>\n      <path d=\"M17 91L23 91\" stroke-width=\"1.35\"/>\n      <path d=\"M27 78L33 78\" stroke-width=\"1.35\"/>\n      <path d=\"M37 65L43 65\" stroke-width=\"1.35\"/>\n      <path d=\"M47 52L53 52\" stroke-width=\"1.35\"/>\n      <path d=\"M57 39L63 39\" stroke-width=\"1.35\"/>\n      <path d=\"M67 26L73 26\" stroke-width=\"1.35\"/>\n      <path d=\"M77 13L83 13\" stroke-width=\"1.35\"/>\n      <path d=\"M5 -136.5L5 -123.5L15 -123.5L15 -110.5L25 -110.5L25 -97.5L35 -97.5L35 -84.5L45 -84.5L45 -71.5L55 -71.5L55 -58.5L65 -58.5L65 -45.5L75 -45.5L75 -32.5L85 -32.5L85 -19.5L95 -19.5L95 -6.5L105 -6.5L105 6.5L95 6.5L95 19.5L85 19.5L85 32.5L75 32.5L75 45.5L65 45.5L65 58.5L55 58.5L55 71.5L45 71.5L45 84.5L35 84.5L35 97.5L25 97.5L25 110.5L15 110.5L15 123.5L5 123.5L5 136.5L-5 136.5L-5 123.5L-15 123.5L-15 110.5L-25 110.5L-25 97.5L-35 97.5L-35 84.5L-45 84.5L-45 71.5L-55 71.5L-55 58.5L-65 58.5L-65 45.5L-75 45.5L-75 32.5L-85 32.5L-85 19.5L-95 19.5L-95 6.5L-105 6.5L-105 -6.5L-95 -6.5L-95 -19.5L-85 -19.5L-85 -32.5L-75 -32.5L-75 -45.5L-65 -45.5L-65 -58.5L-55 -58.5L-55 -71.5L-45 -71.5L-45 -84.5L-35 -84.5L-35 -97.5L-25 -97.5L-25 -110.5L-15 -110.5L-15 -123.5L-5 -123.5L-5 -136.5Z\" stroke-width=\"1.25\"/>\n      <path d=\"M224 16.25L227.5 20.8L224 25.35L220.5 20.8Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M245 -58.5L245 -45.5L255 -45.5L255 -32.5L265 -32.5L265 -19.5L275 -19.5L275 -6.5L285 -6.5L285 6.5L275 6.5L275 19.5L265 19.5L265 32.5L255 32.5L255 45.5L245 45.5L245 58.5L235 58.5L235 45.5L225 45.5L225 32.5L215 32.5L215 19.5L205 19.5L205 6.5L195 6.5L195 -6.5L205 -6.5L205 -19.5L215 -19.5L215 -32.5L225 -32.5L225 -45.5L235 -45.5L235 -58.5Z\" stroke-width=\"1.3\"/>\n      <path d=\"M227 65L233 65\" stroke-width=\"1.35\"/>\n      <path d=\"M247 65L253 65\" stroke-width=\"1.35\"/>\n      <path d=\"M217 52L223 52\" stroke-width=\"1.35\"/>\n      <path d=\"M207 39L213 39\" stroke-width=\"1.35\"/>\n      <path d=\"M197 26L203 26\" stroke-width=\"1.35\"/>\n      <path d=\"M187 13L193 13\" stroke-width=\"1.35\"/>\n      <path d=\"M227 104L233 104\" stroke-width=\"1.35\"/>\n      <path d=\"M247 104L253 104\" stroke-width=\"1.35\"/>\n      <path d=\"M217 91L223 91\" stroke-width=\"1.35\"/>\n      <path d=\"M207 78L213 78\" stroke-width=\"1.35\"/>\n      <path d=\"M197 65L203 65\" stroke-width=\"1.35\"/>\n      <path d=\"M187 52L193 52\" stroke-width=\"1.35\"/>\n      <path d=\"M177 39L183 39\" stroke-width=\"1.35\"/>\n      <path d=\"M167 26L173 26\" stroke-width=\"1.35\"/>\n      <path d=\"M157 13L163 13\" stroke-width=\"1.35\"/>\n      <path d=\"M245 -136.5L245 -123.5L255 -123.5L255 -110.5L265 -110.5L265 -97.5L275 -97.5L275 -84.5L285 -84.5L285 -71.5L295 -71.5L295 -58.5L305 -58.5L305 -45.5L315 -45.5L315 -32.5L325 -32.5L325 -19.5L335 -19.5L335 -6.5L345 -6.5L345 6.5L335 6.5L335 19.5L325 19.5L325 32.5L315 32.5L315 45.5L305 45.5L305 58.5L295 58.5L295 71.5L285 71.5L285 84.5L275 84.5L275 97.5L265 97.5L265 110.5L255 110.5L255 123.5L245 123.5L245 136.5L235 136.5L235 123.5L225 123.5L225 110.5L215 110.5L215 97.5L205 97.5L205 84.5L195 84.5L195 71.5L185 71.5L185 58.5L175 58.5L175 45.5L165 45.5L165 32.5L155 32.5L155 19.5L145 19.5L145 6.5L135 6.5L135 -6.5L145 -6.5L145 -19.5L155 -19.5L155 -32.5L165 -32.5L165 -45.5L175 -45.5L175 -58.5L185 -58.5L185 -71.5L195 -71.5L195 -84.5L205 -84.5L205 -97.5L215 -97.5L215 -110.5L225 -110.5L225 -123.5L235 -123.5L235 -136.5Z\" stroke-width=\"1.25\"/>\n      <path d=\"M16 286.65L19.5 291.2L16 295.75L12.5 291.2Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M5 253.5L5 266.5L15 266.5L15 279.5L25 279.5L25 292.5L35 292.5L35 305.5L45 305.5L45 318.5L35 318.5L35 331.5L25 331.5L25 344.5L15 344.5L15 357.5L5 357.5L5 370.5L-5 370.5L-5 357.5L-15 357.5L-15 344.5L-25 344.5L-25 331.5L-35 331.5L-35 318.5L-45 318.5L-45 305.5L-35 305.5L-35 292.5L-25 292.5L-25 279.5L-15 279.5L-15 266.5L-5 266.5L-5 253.5Z\" stroke-width=\"1.3\"/>\n      <path d=\"M-13 247L-7 247\" stroke-width=\"1.35\"/>\n      <path d=\"M7 247L13 247\" stroke-width=\"1.35\"/>\n      <path d=\"M17 260L23 260\" stroke-width=\"1.35\"/>\n      <path d=\"M27 273L33 273\" stroke-width=\"1.35\"/>\n      <path d=\"M37 286L43 286\" stroke-width=\"1.35\"/>\n      <path d=\"M47 299L53 299\" stroke-width=\"1.35\"/>\n      <path d=\"M-13 208L-7 208\" stroke-width=\"1.35\"/>\n      <path d=\"M7 208L13 208\" stroke-width=\"1.35\"/>\n      <path d=\"M17 221L23 221\" stroke-width=\"1.35\"/>\n      <path d=\"M27 234L33 234\" stroke-width=\"1.35\"/>\n      <path d=\"M37 247L43 247\" stroke-width=\"1.35\"/>\n      <path d=\"M47 260L53 260\" stroke-width=\"1.35\"/>\n      <path d=\"M57 273L63 273\" stroke-width=\"1.35\"/>\n      <path d=\"M67 286L73 286\" stroke-width=\"1.35\"/>\n      <path d=\"M77 299L83 299\" stroke-width=\"1.35\"/>\n      <path d=\"M5 175.5L5 188.5L15 188.5L15 201.5L25 201.5L25 214.5L35 214.5L35 227.5L45 227.5L45 240.5L55 240.5L55 253.5L65 253.5L65 266.5L75 266.5L75 279.5L85 279.5L85 292.5L95 292.5L95 305.5L105 305.5L105 318.5L95 318.5L95 331.5L85 331.5L85 344.5L75 344.5L75 357.5L65 357.5L65 370.5L55 370.5L55 383.5L45 383.5L45 396.5L35 396.5L35 409.5L25 409.5L25 422.5L15 422.5L15 435.5L5 435.5L5 448.5L-5 448.5L-5 435.5L-15 435.5L-15 422.5L-25 422.5L-25 409.5L-35 409.5L-35 396.5L-45 396.5L-45 383.5L-55 383.5L-55 370.5L-65 370.5L-65 357.5L-75 357.5L-75 344.5L-85 344.5L-85 331.5L-95 331.5L-95 318.5L-105 318.5L-105 305.5L-95 305.5L-95 292.5L-85 292.5L-85 279.5L-75 279.5L-75 266.5L-65 266.5L-65 253.5L-55 253.5L-55 240.5L-45 240.5L-45 227.5L-35 227.5L-35 214.5L-25 214.5L-25 201.5L-15 201.5L-15 188.5L-5 188.5L-5 175.5Z\" stroke-width=\"1.25\"/>\n      <path d=\"M224 286.65L227.5 291.2L224 295.75L220.5 291.2Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M245 253.5L245 266.5L255 266.5L255 279.5L265 279.5L265 292.5L275 292.5L275 305.5L285 305.5L285 318.5L275 318.5L275 331.5L265 331.5L265 344.5L255 344.5L255 357.5L245 357.5L245 370.5L235 370.5L235 357.5L225 357.5L225 344.5L215 344.5L215 331.5L205 331.5L205 318.5L195 318.5L195 305.5L205 305.5L205 292.5L215 292.5L215 279.5L225 279.5L225 266.5L235 266.5L235 253.5Z\" stroke-width=\"1.3\"/>\n      <path d=\"M227 247L233 247\" stroke-width=\"1.35\"/>\n      <path d=\"M247 247L253 247\" stroke-width=\"1.35\"/>\n      <path d=\"M217 260L223 260\" stroke-width=\"1.35\"/>\n      <path d=\"M207 273L213 273\" stroke-width=\"1.35\"/>\n      <path d=\"M197 286L203 286\" stroke-width=\"1.35\"/>\n      <path d=\"M187 299L193 299\" stroke-width=\"1.35\"/>\n      <path d=\"M227 208L233 208\" stroke-width=\"1.35\"/>\n      <path d=\"M247 208L253 208\" stroke-width=\"1.35\"/>\n      <path d=\"M217 221L223 221\" stroke-width=\"1.35\"/>\n      <path d=\"M207 234L213 234\" stroke-width=\"1.35\"/>\n      <path d=\"M197 247L203 247\" stroke-width=\"1.35\"/>\n      <path d=\"M187 260L193 260\" stroke-width=\"1.35\"/>\n      <path d=\"M177 273L183 273\" stroke-width=\"1.35\"/>\n      <path d=\"M167 286L173 286\" stroke-width=\"1.35\"/>\n      <path d=\"M157 299L163 299\" stroke-width=\"1.35\"/>\n      <path d=\"M245 175.5L245 188.5L255 188.5L255 201.5L265 201.5L265 214.5L275 214.5L275 227.5L285 227.5L285 240.5L295 240.5L295 253.5L305 253.5L305 266.5L315 266.5L315 279.5L325 279.5L325 292.5L335 292.5L335 305.5L345 305.5L345 318.5L335 318.5L335 331.5L325 331.5L325 344.5L315 344.5L315 357.5L305 357.5L305 370.5L295 370.5L295 383.5L285 383.5L285 396.5L275 396.5L275 409.5L265 409.5L265 422.5L255 422.5L255 435.5L245 435.5L245 448.5L235 448.5L235 435.5L225 435.5L225 422.5L215 422.5L215 409.5L205 409.5L205 396.5L195 396.5L195 383.5L185 383.5L185 370.5L175 370.5L175 357.5L165 357.5L165 344.5L155 344.5L155 331.5L145 331.5L145 318.5L135 318.5L135 305.5L145 305.5L145 292.5L155 292.5L155 279.5L165 279.5L165 266.5L175 266.5L175 253.5L185 253.5L185 240.5L195 240.5L195 227.5L205 227.5L205 214.5L215 214.5L215 201.5L225 201.5L225 188.5L235 188.5L235 175.5Z\" stroke-width=\"1.25\"/>\n    </g>\n    <g id=\"layer-primary\" data-role=\"primary\" stroke=\"#b07b3e\" opacity=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\n      <path d=\"M125 123.5L125 136.5L135 136.5L135 149.5L145 149.5L145 162.5L135 162.5L135 175.5L125 175.5L125 188.5L115 188.5L115 175.5L105 175.5L105 162.5L95 162.5L95 149.5L105 149.5L105 136.5L115 136.5L115 123.5Z\" stroke-width=\"1.6\"/>\n      <path d=\"M120 146.25L127.5 156L120 165.75L112.5 156Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M125 97.5L125 110.5L135 110.5L135 123.5L145 123.5L145 136.5L155 136.5L155 149.5L165 149.5L165 162.5L155 162.5L155 175.5L145 175.5L145 188.5L135 188.5L135 201.5L125 201.5L125 214.5L115 214.5L115 201.5L105 201.5L105 188.5L95 188.5L95 175.5L85 175.5L85 162.5L75 162.5L75 149.5L85 149.5L85 136.5L95 136.5L95 123.5L105 123.5L105 110.5L115 110.5L115 97.5Z\" stroke-width=\"1.6\"/>\n      <path d=\"M125 19.5L125 32.5L135 32.5L135 45.5L145 45.5L145 58.5L155 58.5L155 71.5L165 71.5L165 84.5L175 84.5L175 97.5L185 97.5L185 110.5L195 110.5L195 123.5L205 123.5L205 136.5L215 136.5L215 149.5L225 149.5L225 162.5L215 162.5L215 175.5L205 175.5L205 188.5L195 188.5L195 201.5L185 201.5L185 214.5L175 214.5L175 227.5L165 227.5L165 240.5L155 240.5L155 253.5L145 253.5L145 266.5L135 266.5L135 279.5L125 279.5L125 292.5L115 292.5L115 279.5L105 279.5L105 266.5L95 266.5L95 253.5L85 253.5L85 240.5L75 240.5L75 227.5L65 227.5L65 214.5L55 214.5L55 201.5L45 201.5L45 188.5L35 188.5L35 175.5L25 175.5L25 162.5L15 162.5L15 149.5L25 149.5L25 136.5L35 136.5L35 123.5L45 123.5L45 110.5L55 110.5L55 97.5L65 97.5L65 84.5L75 84.5L75 71.5L85 71.5L85 58.5L95 58.5L95 45.5L105 45.5L105 32.5L115 32.5L115 19.5Z\" stroke-width=\"1.7\"/>\n      <path d=\"M0 -9.75L7.5 0L0 9.75L-7.5 0Z\" stroke-width=\"1.5\"/>\n      <path d=\"M0 9.75L0 35.1\" stroke-width=\"1.65\"/>\n      <path d=\"M-10.5 27.3L-10.5 35.1L10.5 35.1L10.5 27.3\" stroke-width=\"1.55\"/>\n      <path d=\"M-7.5 0L-27 0\" stroke-width=\"1.65\"/>\n      <path d=\"M7.5 0L27 0\" stroke-width=\"1.65\"/>\n      <path d=\"M21 -13.65L27 -13.65L27 13.65L21 13.65\" stroke-width=\"1.55\"/>\n      <path d=\"M5 -97.5L5 -84.5L15 -84.5L15 -71.5L25 -71.5L25 -58.5L35 -58.5L35 -45.5L45 -45.5L45 -32.5L55 -32.5L55 -19.5L65 -19.5L65 -6.5L75 -6.5L75 6.5L65 6.5L65 19.5L55 19.5L55 32.5L45 32.5L45 45.5L35 45.5L35 58.5L25 58.5L25 71.5L15 71.5L15 84.5L5 84.5L5 97.5L-5 97.5L-5 84.5L-15 84.5L-15 71.5L-25 71.5L-25 58.5L-35 58.5L-35 45.5L-45 45.5L-45 32.5L-55 32.5L-55 19.5L-65 19.5L-65 6.5L-75 6.5L-75 -6.5L-65 -6.5L-65 -19.5L-55 -19.5L-55 -32.5L-45 -32.5L-45 -45.5L-35 -45.5L-35 -58.5L-25 -58.5L-25 -71.5L-15 -71.5L-15 -84.5L-5 -84.5L-5 -97.5Z\" stroke-width=\"1.65\"/>\n      <path d=\"M240 -9.75L247.5 0L240 9.75L232.5 0Z\" stroke-width=\"1.5\"/>\n      <path d=\"M240 9.75L240 35.1\" stroke-width=\"1.65\"/>\n      <path d=\"M229.5 27.3L229.5 35.1L250.5 35.1L250.5 27.3\" stroke-width=\"1.55\"/>\n      <path d=\"M232.5 0L213 0\" stroke-width=\"1.65\"/>\n      <path d=\"M219 -13.65L213 -13.65L213 13.65L219 13.65\" stroke-width=\"1.55\"/>\n      <path d=\"M247.5 0L267 0\" stroke-width=\"1.65\"/>\n      <path d=\"M245 -97.5L245 -84.5L255 -84.5L255 -71.5L265 -71.5L265 -58.5L275 -58.5L275 -45.5L285 -45.5L285 -32.5L295 -32.5L295 -19.5L305 -19.5L305 -6.5L315 -6.5L315 6.5L305 6.5L305 19.5L295 19.5L295 32.5L285 32.5L285 45.5L275 45.5L275 58.5L265 58.5L265 71.5L255 71.5L255 84.5L245 84.5L245 97.5L235 97.5L235 84.5L225 84.5L225 71.5L215 71.5L215 58.5L205 58.5L205 45.5L195 45.5L195 32.5L185 32.5L185 19.5L175 19.5L175 6.5L165 6.5L165 -6.5L175 -6.5L175 -19.5L185 -19.5L185 -32.5L195 -32.5L195 -45.5L205 -45.5L205 -58.5L215 -58.5L215 -71.5L225 -71.5L225 -84.5L235 -84.5L235 -97.5Z\" stroke-width=\"1.65\"/>\n      <path d=\"M0 302.25L7.5 312L0 321.75L-7.5 312Z\" stroke-width=\"1.5\"/>\n      <path d=\"M0 302.25L0 276.9\" stroke-width=\"1.65\"/>\n      <path d=\"M-10.5 284.7L-10.5 276.9L10.5 276.9L10.5 284.7\" stroke-width=\"1.55\"/>\n      <path d=\"M-7.5 312L-27 312\" stroke-width=\"1.65\"/>\n      <path d=\"M7.5 312L27 312\" stroke-width=\"1.65\"/>\n      <path d=\"M21 298.35L27 298.35L27 325.65L21 325.65\" stroke-width=\"1.55\"/>\n      <path d=\"M5 214.5L5 227.5L15 227.5L15 240.5L25 240.5L25 253.5L35 253.5L35 266.5L45 266.5L45 279.5L55 279.5L55 292.5L65 292.5L65 305.5L75 305.5L75 318.5L65 318.5L65 331.5L55 331.5L55 344.5L45 344.5L45 357.5L35 357.5L35 370.5L25 370.5L25 383.5L15 383.5L15 396.5L5 396.5L5 409.5L-5 409.5L-5 396.5L-15 396.5L-15 383.5L-25 383.5L-25 370.5L-35 370.5L-35 357.5L-45 357.5L-45 344.5L-55 344.5L-55 331.5L-65 331.5L-65 318.5L-75 318.5L-75 305.5L-65 305.5L-65 292.5L-55 292.5L-55 279.5L-45 279.5L-45 266.5L-35 266.5L-35 253.5L-25 253.5L-25 240.5L-15 240.5L-15 227.5L-5 227.5L-5 214.5Z\" stroke-width=\"1.65\"/>\n      <path d=\"M240 302.25L247.5 312L240 321.75L232.5 312Z\" stroke-width=\"1.5\"/>\n      <path d=\"M240 302.25L240 276.9\" stroke-width=\"1.65\"/>\n      <path d=\"M229.5 284.7L229.5 276.9L250.5 276.9L250.5 284.7\" stroke-width=\"1.55\"/>\n      <path d=\"M232.5 312L213 312\" stroke-width=\"1.65\"/>\n      <path d=\"M219 298.35L213 298.35L213 325.65L219 325.65\" stroke-width=\"1.55\"/>\n      <path d=\"M247.5 312L267 312\" stroke-width=\"1.65\"/>\n      <path d=\"M245 214.5L245 227.5L255 227.5L255 240.5L265 240.5L265 253.5L275 253.5L275 266.5L285 266.5L285 279.5L295 279.5L295 292.5L305 292.5L305 305.5L315 305.5L315 318.5L305 318.5L305 331.5L295 331.5L295 344.5L285 344.5L285 357.5L275 357.5L275 370.5L265 370.5L265 383.5L255 383.5L255 396.5L245 396.5L245 409.5L235 409.5L235 396.5L225 396.5L225 383.5L215 383.5L215 370.5L205 370.5L205 357.5L195 357.5L195 344.5L185 344.5L185 331.5L175 331.5L175 318.5L165 318.5L165 305.5L175 305.5L175 292.5L185 292.5L185 279.5L195 279.5L195 266.5L205 266.5L205 253.5L215 253.5L215 240.5L225 240.5L225 227.5L235 227.5L235 214.5Z\" stroke-width=\"1.65\"/>\n      <path d=\"M120 -11.7L129 0L120 11.7L111 0Z\" stroke-width=\"1.45\"/>\n      <path d=\"M120 -4.55L123.5 0L120 4.55L116.5 0Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M120 300.3L129 312L120 323.7L111 312Z\" stroke-width=\"1.45\"/>\n      <path d=\"M120 307.45L123.5 312L120 316.55L116.5 312Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M0 144.3L9 156L0 167.7L-9 156Z\" stroke-width=\"1.45\"/>\n      <path d=\"M0 151.45L3.5 156L0 160.55L-3.5 156Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M240 144.3L249 156L240 167.7L231 156Z\" stroke-width=\"1.45\"/>\n      <path d=\"M240 151.45L243.5 156L240 160.55L236.5 156Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n    </g>\n  </g>\n</svg>\n"}, {"id": "03", "filename": "tay-nung-03-hoi-van-mat-diu.svg", "name": "Hồi Văn Mặt Địu", "subtitle": "Khung hồi văn chữ công chéo · Hoa 8 cánh 4 trục", "styleTag": "Khắc chìm cổ điển · Kiến trúc", "inspiration": "Ảnh 2, 3 & 4 — mặt địu Cao Bằng viền hồi văn chữ công đan xen ô chữ thập móc câu.", "bestFor": "Giàu bản sắc nhất: nổi bật làm bìa menu, menu Signature nền tối hoặc ấn phẩm đặc sản Cao Bằng.", "width": 320, "height": 320, "defaultSizeW": 210, "defaultSizeH": 210, "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"320\" viewBox=\"0 0 320 320\" fill=\"none\">\n  <title>Hoa văn Tày - Nùng Cao Bằng — Hướng 03: Hồi Văn Mặt Địu Cổ Điển</title>\n  <desc>Seamless SVG tile (320x320). Hình thoi lớn viền hồi văn chữ công chạy chéo và hoa 8 cánh 4 trục (mặt địu Cao Bằng) đan xen chữ thập móc câu Tày - Nùng.</desc>\n  <defs>\n    <clipPath id=\"tn03-clip\"><rect width=\"320\" height=\"320\"/></clipPath>\n  </defs>\n  <g clip-path=\"url(#tn03-clip)\">\n    <g id=\"layer-secondary\" data-role=\"secondary\" stroke=\"#b07b3e\" opacity=\"0.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\n      <path d=\"M160 0L320 160L160 320L0 160Z\" stroke-width=\"1.15\"/>\n      <path d=\"M160 149.5L170.5 160L160 170.5L149.5 160Z\" stroke-width=\"1.1\"/>\n      <path d=\"M176.26 176.26L208.08 208.08\" stroke-width=\"1.2\"/>\n      <path d=\"M186.52 181.57L202.07 177.32L205.61 184.4L193.94 188.28Z\" stroke-width=\"1.15\"/>\n      <path d=\"M181.57 186.52L177.32 202.07L184.4 205.61L188.28 193.94Z\" stroke-width=\"1.15\"/>\n      <path d=\"M143.74 176.26L111.92 208.08\" stroke-width=\"1.2\"/>\n      <path d=\"M138.43 186.52L142.68 202.07L135.6 205.61L131.72 193.94Z\" stroke-width=\"1.15\"/>\n      <path d=\"M133.48 181.57L117.93 177.32L114.39 184.4L126.06 188.28Z\" stroke-width=\"1.15\"/>\n      <path d=\"M143.74 143.74L111.92 111.92\" stroke-width=\"1.2\"/>\n      <path d=\"M133.48 138.43L117.93 142.68L114.39 135.6L126.06 131.72Z\" stroke-width=\"1.15\"/>\n      <path d=\"M138.43 133.48L142.68 117.93L135.6 114.39L131.72 126.06Z\" stroke-width=\"1.15\"/>\n      <path d=\"M176.26 143.74L208.08 111.92\" stroke-width=\"1.2\"/>\n      <path d=\"M181.57 133.48L177.32 117.93L184.4 114.39L188.28 126.06Z\" stroke-width=\"1.15\"/>\n      <path d=\"M186.52 138.43L202.07 142.68L205.61 135.6L193.94 131.72Z\" stroke-width=\"1.15\"/>\n      <path d=\"M160 73.8L164.2 78L160 82.2L155.8 78Z\" stroke-width=\"1\"/>\n      <path d=\"M242 155.8L246.2 160L242 164.2L237.8 160Z\" stroke-width=\"1\"/>\n      <path d=\"M160 237.8L164.2 242L160 246.2L155.8 242Z\" stroke-width=\"1\"/>\n      <path d=\"M78 155.8L82.2 160L78 164.2L73.8 160Z\" stroke-width=\"1\"/>\n      <path d=\"M0 -144.25L144.25 0L0 144.25L-144.25 0Z\" stroke-width=\"1.15\"/>\n      <path d=\"M0 -118.79L118.79 0L0 118.79L-118.79 0Z\" stroke-width=\"1.1\"/>\n      <path d=\"M123.04 14.85L116.67 21.21L110.31 14.85L116.67 8.49Z\" stroke-width=\"1.1\"/>\n      <path d=\"M106.07 31.82L99.7 38.18L93.34 31.82L99.7 25.46Z\" stroke-width=\"1.1\"/>\n      <path d=\"M89.1 48.79L82.73 55.15L76.37 48.79L82.73 42.43Z\" stroke-width=\"1.1\"/>\n      <path d=\"M72.12 65.76L65.76 72.12L59.4 65.76L65.76 59.4Z\" stroke-width=\"1.1\"/>\n      <path d=\"M55.15 82.73L48.79 89.1L42.43 82.73L48.79 76.37Z\" stroke-width=\"1.1\"/>\n      <path d=\"M38.18 99.7L31.82 106.07L25.46 99.7L31.82 93.34Z\" stroke-width=\"1.1\"/>\n      <path d=\"M21.21 116.67L14.85 123.04L8.49 116.67L14.85 110.31Z\" stroke-width=\"1.1\"/>\n      <path d=\"M131.52 -7.07L138.59 0L131.52 7.07L124.45 0Z\" stroke-width=\"1.15\"/>\n      <path d=\"M131.52 -2.83L134.35 0L131.52 2.83L128.69 0Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M0 124.45L7.07 131.52L0 138.59L-7.07 131.52Z\" stroke-width=\"1.15\"/>\n      <path d=\"M0 128.69L2.83 131.52L0 134.35L-2.83 131.52Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M38 -11.5L31 -11.5L31 11.5L38 11.5\" stroke-width=\"1.15\"/>\n      <path d=\"M68 0L75 5.5L82 0L75 -5.5Z\" stroke-width=\"1.15\"/>\n      <path d=\"M11.5 38L11.5 31L-11.5 31L-11.5 38\" stroke-width=\"1.15\"/>\n      <path d=\"M0 68L-5.5 75L0 82L5.5 75Z\" stroke-width=\"1.15\"/>\n      <path d=\"M39.6 35.36L47.16 33.73L48.79 26.16L41.22 27.79Z\" stroke-width=\"1.1\"/>\n      <path d=\"M39.6 39.6L41.22 47.16L48.79 48.79L47.16 41.22Z\" stroke-width=\"1.1\"/>\n      <path d=\"M35.36 39.6L27.79 41.22L26.16 48.79L33.73 47.16Z\" stroke-width=\"1.1\"/>\n      <path d=\"M35.36 35.36L33.73 27.79L26.16 26.16L27.79 33.73Z\" stroke-width=\"1.1\"/>\n      <path d=\"M37.48 34.48L40.48 37.48L37.48 40.48L34.48 37.48Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M0 175.75L144.25 320L0 464.25L-144.25 320Z\" stroke-width=\"1.15\"/>\n      <path d=\"M0 201.21L118.79 320L0 438.79L-118.79 320Z\" stroke-width=\"1.1\"/>\n      <path d=\"M14.85 196.96L21.21 203.33L14.85 209.69L8.49 203.33Z\" stroke-width=\"1.1\"/>\n      <path d=\"M31.82 213.93L38.18 220.3L31.82 226.66L25.46 220.3Z\" stroke-width=\"1.1\"/>\n      <path d=\"M48.79 230.9L55.15 237.27L48.79 243.63L42.43 237.27Z\" stroke-width=\"1.1\"/>\n      <path d=\"M65.76 247.88L72.12 254.24L65.76 260.6L59.4 254.24Z\" stroke-width=\"1.1\"/>\n      <path d=\"M82.73 264.85L89.1 271.21L82.73 277.57L76.37 271.21Z\" stroke-width=\"1.1\"/>\n      <path d=\"M99.7 281.82L106.07 288.18L99.7 294.54L93.34 288.18Z\" stroke-width=\"1.1\"/>\n      <path d=\"M116.67 298.79L123.04 305.15L116.67 311.51L110.31 305.15Z\" stroke-width=\"1.1\"/>\n      <path d=\"M0 181.41L7.07 188.48L0 195.55L-7.07 188.48Z\" stroke-width=\"1.15\"/>\n      <path d=\"M0 185.65L2.83 188.48L0 191.31L-2.83 188.48Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M131.52 312.93L138.59 320L131.52 327.07L124.45 320Z\" stroke-width=\"1.15\"/>\n      <path d=\"M131.52 317.17L134.35 320L131.52 322.83L128.69 320Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M-11.5 282L-11.5 289L11.5 289L11.5 282\" stroke-width=\"1.15\"/>\n      <path d=\"M0 252L5.5 245L0 238L-5.5 245Z\" stroke-width=\"1.15\"/>\n      <path d=\"M38 308.5L31 308.5L31 331.5L38 331.5\" stroke-width=\"1.15\"/>\n      <path d=\"M68 320L75 325.5L82 320L75 314.5Z\" stroke-width=\"1.15\"/>\n      <path d=\"M39.6 280.4L47.16 278.78L48.79 271.21L41.22 272.84Z\" stroke-width=\"1.1\"/>\n      <path d=\"M39.6 284.64L41.22 292.21L48.79 293.84L47.16 286.27Z\" stroke-width=\"1.1\"/>\n      <path d=\"M35.36 284.64L27.79 286.27L26.16 293.84L33.73 292.21Z\" stroke-width=\"1.1\"/>\n      <path d=\"M35.36 280.4L33.73 272.84L26.16 271.21L27.79 278.78Z\" stroke-width=\"1.1\"/>\n      <path d=\"M37.48 279.52L40.48 282.52L37.48 285.52L34.48 282.52Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M320 -144.25L464.25 0L320 144.25L175.75 0Z\" stroke-width=\"1.15\"/>\n      <path d=\"M320 -118.79L438.79 0L320 118.79L201.21 0Z\" stroke-width=\"1.1\"/>\n      <path d=\"M305.15 123.04L298.79 116.67L305.15 110.31L311.51 116.67Z\" stroke-width=\"1.1\"/>\n      <path d=\"M288.18 106.07L281.82 99.7L288.18 93.34L294.54 99.7Z\" stroke-width=\"1.1\"/>\n      <path d=\"M271.21 89.1L264.85 82.73L271.21 76.37L277.57 82.73Z\" stroke-width=\"1.1\"/>\n      <path d=\"M254.24 72.12L247.88 65.76L254.24 59.4L260.6 65.76Z\" stroke-width=\"1.1\"/>\n      <path d=\"M237.27 55.15L230.9 48.79L237.27 42.43L243.63 48.79Z\" stroke-width=\"1.1\"/>\n      <path d=\"M220.3 38.18L213.93 31.82L220.3 25.46L226.66 31.82Z\" stroke-width=\"1.1\"/>\n      <path d=\"M203.33 21.21L196.96 14.85L203.33 8.49L209.69 14.85Z\" stroke-width=\"1.1\"/>\n      <path d=\"M188.48 -7.07L195.55 0L188.48 7.07L181.41 0Z\" stroke-width=\"1.15\"/>\n      <path d=\"M188.48 -2.83L191.31 0L188.48 2.83L185.65 0Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M320 124.45L327.07 131.52L320 138.59L312.93 131.52Z\" stroke-width=\"1.15\"/>\n      <path d=\"M320 128.69L322.83 131.52L320 134.35L317.17 131.52Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M331.5 38L331.5 31L308.5 31L308.5 38\" stroke-width=\"1.15\"/>\n      <path d=\"M320 68L314.5 75L320 82L325.5 75Z\" stroke-width=\"1.15\"/>\n      <path d=\"M282 11.5L289 11.5L289 -11.5L282 -11.5\" stroke-width=\"1.15\"/>\n      <path d=\"M252 0L245 -5.5L238 0L245 5.5Z\" stroke-width=\"1.15\"/>\n      <path d=\"M284.64 35.36L292.21 33.73L293.84 26.16L286.27 27.79Z\" stroke-width=\"1.1\"/>\n      <path d=\"M284.64 39.6L286.27 47.16L293.84 48.79L292.21 41.22Z\" stroke-width=\"1.1\"/>\n      <path d=\"M280.4 39.6L272.84 41.22L271.21 48.79L278.78 47.16Z\" stroke-width=\"1.1\"/>\n      <path d=\"M280.4 35.36L278.78 27.79L271.21 26.16L272.84 33.73Z\" stroke-width=\"1.1\"/>\n      <path d=\"M282.52 34.48L285.52 37.48L282.52 40.48L279.52 37.48Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M320 175.75L464.25 320L320 464.25L175.75 320Z\" stroke-width=\"1.15\"/>\n      <path d=\"M320 201.21L438.79 320L320 438.79L201.21 320Z\" stroke-width=\"1.1\"/>\n      <path d=\"M196.96 305.15L203.33 298.79L209.69 305.15L203.33 311.51Z\" stroke-width=\"1.1\"/>\n      <path d=\"M213.93 288.18L220.3 281.82L226.66 288.18L220.3 294.54Z\" stroke-width=\"1.1\"/>\n      <path d=\"M230.9 271.21L237.27 264.85L243.63 271.21L237.27 277.57Z\" stroke-width=\"1.1\"/>\n      <path d=\"M247.88 254.24L254.24 247.88L260.6 254.24L254.24 260.6Z\" stroke-width=\"1.1\"/>\n      <path d=\"M264.85 237.27L271.21 230.9L277.57 237.27L271.21 243.63Z\" stroke-width=\"1.1\"/>\n      <path d=\"M281.82 220.3L288.18 213.93L294.54 220.3L288.18 226.66Z\" stroke-width=\"1.1\"/>\n      <path d=\"M298.79 203.33L305.15 196.96L311.51 203.33L305.15 209.69Z\" stroke-width=\"1.1\"/>\n      <path d=\"M320 181.41L327.07 188.48L320 195.55L312.93 188.48Z\" stroke-width=\"1.15\"/>\n      <path d=\"M320 185.65L322.83 188.48L320 191.31L317.17 188.48Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M188.48 312.93L195.55 320L188.48 327.07L181.41 320Z\" stroke-width=\"1.15\"/>\n      <path d=\"M188.48 317.17L191.31 320L188.48 322.83L185.65 320Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M308.5 282L308.5 289L331.5 289L331.5 282\" stroke-width=\"1.15\"/>\n      <path d=\"M320 252L325.5 245L320 238L314.5 245Z\" stroke-width=\"1.15\"/>\n      <path d=\"M282 331.5L289 331.5L289 308.5L282 308.5\" stroke-width=\"1.15\"/>\n      <path d=\"M252 320L245 314.5L238 320L245 325.5Z\" stroke-width=\"1.15\"/>\n      <path d=\"M284.64 280.4L292.21 278.78L293.84 271.21L286.27 272.84Z\" stroke-width=\"1.1\"/>\n      <path d=\"M284.64 284.64L286.27 292.21L293.84 293.84L292.21 286.27Z\" stroke-width=\"1.1\"/>\n      <path d=\"M280.4 284.64L272.84 286.27L271.21 293.84L278.78 292.21Z\" stroke-width=\"1.1\"/>\n      <path d=\"M280.4 280.4L278.78 272.84L271.21 271.21L272.84 278.78Z\" stroke-width=\"1.1\"/>\n      <path d=\"M282.52 279.52L285.52 282.52L282.52 285.52L279.52 282.52Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n    </g>\n    <g id=\"layer-primary\" data-role=\"primary\" stroke=\"#b07b3e\" opacity=\"1\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" stroke-miterlimit=\"4\">\n      <path d=\"M160 11.51L308.49 160L160 308.49L11.51 160Z\" stroke-width=\"1.55\"/>\n      <path d=\"M160 42.62L277.38 160L160 277.38L42.62 160Z\" stroke-width=\"1.55\"/>\n      <path d=\"M164.24 31.31L168.84 26.71L180.51 38.38L175.91 42.97L170.08 37.14L165.48 41.74L175.2 51.46L179.8 46.86L184.4 42.27L196.06 53.93L191.47 58.53L185.63 52.7L181.04 57.29L190.76 67.02L195.36 62.42L199.95 57.82L211.62 69.49L207.02 74.09L201.19 68.25L196.59 72.85L206.32 82.57L210.91 77.98L215.51 73.38L227.18 85.05L222.58 89.64L216.75 83.81L212.15 88.41L221.87 98.13L226.47 93.53L231.06 88.94L242.73 100.6L238.14 105.2L232.3 99.37L227.71 103.96L237.43 113.68L242.02 109.09L246.62 104.49L258.29 116.16L253.69 120.76L247.86 114.92L243.26 119.52L252.98 129.24L257.58 124.64L262.18 120.05L273.84 131.72L269.25 136.31L263.41 130.48L258.82 135.07L268.54 144.8L273.14 140.2L277.73 135.6L289.4 147.27L284.8 151.87L278.97 146.03L274.37 150.63L284.1 160.35L288.69 155.76\" stroke-width=\"1.45\"/>\n      <path d=\"M288.69 164.24L293.29 168.84L281.62 180.51L277.03 175.91L282.86 170.08L278.26 165.48L268.54 175.2L273.14 179.8L277.73 184.4L266.07 196.06L261.47 191.47L267.3 185.63L262.71 181.04L252.98 190.76L257.58 195.36L262.18 199.95L250.51 211.62L245.91 207.02L251.75 201.19L247.15 196.59L237.43 206.32L242.02 210.91L246.62 215.51L234.95 227.18L230.36 222.58L236.19 216.75L231.59 212.15L221.87 221.87L226.47 226.47L231.06 231.06L219.4 242.73L214.8 238.14L220.63 232.3L216.04 227.71L206.32 237.43L210.91 242.02L215.51 246.62L203.84 258.29L199.24 253.69L205.08 247.86L200.48 243.26L190.76 252.98L195.36 257.58L199.95 262.18L188.28 273.84L183.69 269.25L189.52 263.41L184.93 258.82L175.2 268.54L179.8 273.14L184.4 277.73L172.73 289.4L168.13 284.8L173.97 278.97L169.37 274.37L159.65 284.1L164.24 288.69\" stroke-width=\"1.45\"/>\n      <path d=\"M155.76 288.69L151.16 293.29L139.49 281.62L144.09 277.03L149.92 282.86L154.52 278.26L144.8 268.54L140.2 273.14L135.6 277.73L123.94 266.07L128.53 261.47L134.37 267.3L138.96 262.71L129.24 252.98L124.64 257.58L120.05 262.18L108.38 250.51L112.98 245.91L118.81 251.75L123.41 247.15L113.68 237.43L109.09 242.02L104.49 246.62L92.82 234.95L97.42 230.36L103.25 236.19L107.85 231.59L98.13 221.87L93.53 226.47L88.94 231.06L77.27 219.4L81.86 214.8L87.7 220.63L92.29 216.04L82.57 206.32L77.98 210.91L73.38 215.51L61.71 203.84L66.31 199.24L72.14 205.08L76.74 200.48L67.02 190.76L62.42 195.36L57.82 199.95L46.16 188.28L50.75 183.69L56.59 189.52L61.18 184.93L51.46 175.2L46.86 179.8L42.27 184.4L30.6 172.73L35.2 168.13L41.03 173.97L45.63 169.37L35.9 159.65L31.31 164.24\" stroke-width=\"1.45\"/>\n      <path d=\"M31.31 155.76L26.71 151.16L38.38 139.49L42.97 144.09L37.14 149.92L41.74 154.52L51.46 144.8L46.86 140.2L42.27 135.6L53.93 123.94L58.53 128.53L52.7 134.37L57.29 138.96L67.02 129.24L62.42 124.64L57.82 120.05L69.49 108.38L74.09 112.98L68.25 118.81L72.85 123.41L82.57 113.68L77.98 109.09L73.38 104.49L85.05 92.82L89.64 97.42L83.81 103.25L88.41 107.85L98.13 98.13L93.53 93.53L88.94 88.94L100.6 77.27L105.2 81.86L99.37 87.7L103.96 92.29L113.68 82.57L109.09 77.98L104.49 73.38L116.16 61.71L120.76 66.31L114.92 72.14L119.52 76.74L129.24 67.02L124.64 62.42L120.05 57.82L131.72 46.16L136.31 50.75L130.48 56.59L135.07 61.18L144.8 51.46L140.2 46.86L135.6 42.27L147.27 30.6L151.87 35.2L146.03 41.03L150.63 45.63L160.35 35.9L155.76 31.31\" stroke-width=\"1.45\"/>\n      <path d=\"M160 18.58L168.49 27.06L160 35.55L151.51 27.06Z\" stroke-width=\"1.45\"/>\n      <path d=\"M160 23.81L163.25 27.06L160 30.32L156.75 27.06Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M27.06 151.51L35.55 160L27.06 168.49L18.58 160Z\" stroke-width=\"1.45\"/>\n      <path d=\"M27.06 156.75L30.32 160L27.06 163.25L23.81 160Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M292.94 151.51L301.42 160L292.94 168.49L284.45 160Z\" stroke-width=\"1.45\"/>\n      <path d=\"M292.94 156.75L296.19 160L292.94 163.25L289.68 160Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M160 284.45L168.49 292.94L160 301.42L151.51 292.94Z\" stroke-width=\"1.45\"/>\n      <path d=\"M160 289.68L163.25 292.94L160 296.19L156.75 292.94Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M195 160L174.78 166.12L184.75 184.75L166.12 174.78L160 195L153.88 174.78L135.25 184.75L145.22 166.12L125 160L145.22 153.88L135.25 135.25L153.88 145.22L160 125L166.12 145.22L184.75 135.25L174.78 153.88Z\" stroke-width=\"1.55\"/>\n      <path d=\"M160 155.8L164.2 160L160 164.2L155.8 160Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M196.77 196.77L211.12 198.68L213.03 213.03L198.68 211.12Z\" stroke-width=\"1.45\"/>\n      <path d=\"M123.23 196.77L121.32 211.12L106.97 213.03L108.88 198.68Z\" stroke-width=\"1.45\"/>\n      <path d=\"M123.23 123.23L108.88 121.32L106.97 106.97L121.32 108.88Z\" stroke-width=\"1.45\"/>\n      <path d=\"M196.77 123.23L198.68 108.88L213.03 106.97L211.12 121.32Z\" stroke-width=\"1.45\"/>\n      <path d=\"M177 78L166.84 80.83L172.02 90.02L162.83 84.84L160 95L157.17 84.84L147.98 90.02L153.16 80.83L143 78L153.16 75.17L147.98 65.98L157.17 71.16L160 61L162.83 71.16L172.02 65.98L166.84 75.17Z\" stroke-width=\"1.35\"/>\n      <path d=\"M259 160L248.84 162.83L254.02 172.02L244.83 166.84L242 177L239.17 166.84L229.98 172.02L235.16 162.83L225 160L235.16 157.17L229.98 147.98L239.17 153.16L242 143L244.83 153.16L254.02 147.98L248.84 157.17Z\" stroke-width=\"1.35\"/>\n      <path d=\"M177 242L166.84 244.83L172.02 254.02L162.83 248.84L160 259L157.17 248.84L147.98 254.02L153.16 244.83L143 242L153.16 239.17L147.98 229.98L157.17 235.16L160 225L162.83 235.16L172.02 229.98L166.84 239.17Z\" stroke-width=\"1.35\"/>\n      <path d=\"M95 160L84.84 162.83L90.02 172.02L80.83 166.84L78 177L75.17 166.84L65.98 172.02L71.16 162.83L61 160L71.16 157.17L65.98 147.98L75.17 153.16L78 143L80.83 153.16L90.02 147.98L84.84 157.17Z\" stroke-width=\"1.35\"/>\n      <path d=\"M0 -14L14 0L0 14L-14 0Z\" stroke-width=\"1.55\"/>\n      <path d=\"M0 -5.2L5.2 0L0 5.2L-5.2 0Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M14 0L58 0\" stroke-width=\"1.65\"/>\n      <path d=\"M43 -21L58 -21L58 21L43 21\" stroke-width=\"1.55\"/>\n      <path d=\"M0 14L0 58\" stroke-width=\"1.65\"/>\n      <path d=\"M21 43L21 58L-21 58L-21 43\" stroke-width=\"1.55\"/>\n      <path d=\"M0 306L14 320L0 334L-14 320Z\" stroke-width=\"1.55\"/>\n      <path d=\"M0 314.8L5.2 320L0 325.2L-5.2 320Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M0 306L0 262\" stroke-width=\"1.65\"/>\n      <path d=\"M-21 277L-21 262L21 262L21 277\" stroke-width=\"1.55\"/>\n      <path d=\"M14 320L58 320\" stroke-width=\"1.65\"/>\n      <path d=\"M43 299L58 299L58 341L43 341\" stroke-width=\"1.55\"/>\n      <path d=\"M320 -14L334 0L320 14L306 0Z\" stroke-width=\"1.55\"/>\n      <path d=\"M320 -5.2L325.2 0L320 5.2L314.8 0Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M320 14L320 58\" stroke-width=\"1.65\"/>\n      <path d=\"M341 43L341 58L299 58L299 43\" stroke-width=\"1.55\"/>\n      <path d=\"M306 0L262 0\" stroke-width=\"1.65\"/>\n      <path d=\"M277 21L262 21L262 -21L277 -21\" stroke-width=\"1.55\"/>\n      <path d=\"M320 306L334 320L320 334L306 320Z\" stroke-width=\"1.55\"/>\n      <path d=\"M320 314.8L325.2 320L320 325.2L314.8 320Z\" fill=\"#b07b3e\" stroke=\"none\"/>\n      <path d=\"M320 306L320 262\" stroke-width=\"1.65\"/>\n      <path d=\"M299 277L299 262L341 262L341 277\" stroke-width=\"1.55\"/>\n      <path d=\"M306 320L262 320\" stroke-width=\"1.65\"/>\n      <path d=\"M277 341L262 341L262 299L277 299\" stroke-width=\"1.55\"/>\n    </g>\n  </g>\n</svg>\n"}];
+
+const PRESETS = [
+  { id: 'cream',  name: 'Giấy kem Nâng',   bg: '#f6eddd', fg: '#b07b3e', ink: '#0e4a52', op: 18 },
+  { id: 'teal',   name: 'Teal Signature',  bg: '#0b3d44', fg: '#e5b978', ink: '#f5eae0', op: 15 },
+  { id: 'brown',  name: 'Nâu bìa sách',    bg: '#6d452e', fg: '#f3d4a0', ink: '#f8eee0', op: 16 },
+  { id: 'terra',  name: 'Đỏ đất dân gian', bg: '#7d2f24', fg: '#f4d39c', ink: '#fbf1e2', op: 15 },
+  { id: 'indigo', name: 'Chàm mặt địu',    bg: '#1c233a', fg: '#dec08b', ink: '#f3ece2', op: 16 },
+  { id: 'white',  name: 'Trắng tối giản',  bg: '#ffffff', fg: '#2b4449', ink: '#12333a', op: 13 },
+];
+
+const state = {
+  preset: 'cream',
+  bg: '#f6eddd',
+  fg: '#b07b3e',
+  ink: '#0e4a52',
+  scale: 100,
+  opacity: 18,
+  savedOpacity: 18,
+  inspect100: false,
+  showMock: true,
+  showFrame: true,
+};
+
+function recolorSvg(svgText, hex) {
+  return svgText.replaceAll('#b07b3e', hex);
+}
+
+function toDataUri(svgText) {
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
+}
+
+function getContrastInk(hex) {
+  const r = parseInt(hex.slice(1,3), 16);
+  const g = parseInt(hex.slice(3,5), 16);
+  const b = parseInt(hex.slice(5,7), 16);
+  const lum = (0.299*r + 0.587*g + 0.114*b) / 255;
+  return lum > 0.55 ? '#0e4a52' : '#f5eae0';
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function buildMockupHtml() {
+  return `
+    <div class="menu-mockup">
+      <div class="mock-top">
+        <span class="mock-brand">NÂNG CAFE</span>
+        <span class="mock-tag">Cao Bằng · Đặc Sản Bản Địa</span>
+      </div>
+      <div class="mock-center">
+        <div class="mock-kicker">Thực Đơn Gợi Ý</div>
+        <div class="mock-title">Hương Núi Rừng</div>
+        <div class="mock-sub">Hạt dẻ Trùng Khánh · Mác kham · Thạch đen</div>
+        <div class="mock-list">
+          <div class="mock-item">
+            <div><span class="mock-item-name">Cà Phê Hạt Dẻ</span><span class="mock-item-en">Roasted Chestnut Coffee</span></div>
+            <span class="mock-price">48k</span>
+          </div>
+          <div class="mock-item">
+            <div><span class="mock-item-name">Trà Mác Kham Ủ Lạnh</span><span class="mock-item-en">Wild Gooseberry Tea</span></div>
+            <span class="mock-price">45k</span>
+          </div>
+          <div class="mock-item">
+            <div><span class="mock-item-name">Hồng Trà Thạch Đen</span><span class="mock-item-en">Cao Bang Grass Jelly Tea</span></div>
+            <span class="mock-price">42k</span>
+          </div>
+        </div>
+      </div>
+      <div class="mock-foot">Nâng niu mùa thu Cao Bằng</div>
+    </div>
+  `;
+}
+
+// Render presets
+const presetsEl = document.getElementById('presets');
+PRESETS.forEach(pr => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'preset-btn' + (pr.id === state.preset ? ' active' : '');
+  btn.dataset.id = pr.id;
+  btn.innerHTML = `<span class="swatch" style="background:${pr.bg};--sw-fg:${pr.fg}"></span>${pr.name}`;
+  btn.addEventListener('click', () => {
+    state.preset = pr.id;
+    state.bg = pr.bg;
+    state.fg = pr.fg;
+    state.ink = pr.ink;
+    if (!state.inspect100) {
+      state.opacity = pr.op;
+      state.savedOpacity = pr.op;
+      document.getElementById('opacityRange').value = pr.op;
+    }
+    document.getElementById('bgPicker').value = pr.bg;
+    document.getElementById('fgPicker').value = pr.fg;
+    updatePresetButtons();
+    renderAll();
+  });
+  presetsEl.appendChild(btn);
+});
+
+function updatePresetButtons() {
+  document.querySelectorAll('.preset-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.id === state.preset);
+  });
+}
+
+// Render cards
+const gridEl = document.getElementById('grid');
+PATTERNS.forEach(p => {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="canvas-wrap" data-open-a4="${p.id}">
+      <div class="pattern-layer" id="pat-${p.id}"></div>
+      <div class="a4-frame"></div>
+      ${buildMockupHtml()}
+      <span class="zoom-hint">Bấm để phóng to khổ A4</span>
+    </div>
+    <div class="card-body">
+      <div class="card-head">
+        <div>
+          <div class="card-eyebrow">Hướng ${p.id} · ${p.styleTag}</div>
+          <h2 class="card-title">${p.name}</h2>
+          <div class="card-sub">${p.subtitle}</div>
+        </div>
+        <span class="tile-dim">${p.width}×${p.height}</span>
+      </div>
+      <div class="notes">
+        <div><strong>Cảm hứng:</strong> ${p.inspiration}</div>
+        <div><strong>Hợp dùng:</strong> ${p.bestFor}</div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" type="button" data-dl="${p.id}">Tải SVG màu này</button>
+        <button class="btn" type="button" data-css="${p.id}">Copy CSS</button>
+        <button class="btn" type="button" data-tile="${p.id}" title="Soi 1 ô lặp gốc">1×1</button>
+      </div>
+    </div>
+  `;
+  gridEl.appendChild(card);
+});
+
+function renderAll() {
+  document.getElementById('scaleVal').textContent = state.scale + '%';
+  document.getElementById('opacityVal').textContent = state.opacity + '%';
+
+  PATTERNS.forEach(p => {
+    const svgColored = recolorSvg(p.svg, state.fg);
+    const uri = toDataUri(svgColored);
+    const w = Math.round(p.defaultSizeW * state.scale / 100);
+    const h = Math.round(p.defaultSizeH * state.scale / 100);
+    const layer = document.getElementById('pat-' + p.id);
+    const wrap = layer.parentElement;
+    wrap.style.backgroundColor = state.bg;
+    wrap.style.color = state.ink;
+    layer.style.backgroundImage = `url("${uri}")`;
+    layer.style.backgroundSize = `${w}px ${h}px`;
+    layer.style.opacity = (state.opacity / 100).toFixed(2);
+  });
+}
+
+// Controls events
+document.getElementById('scaleRange').addEventListener('input', e => {
+  state.scale = Number(e.target.value);
+  renderAll();
+});
+
+document.getElementById('opacityRange').addEventListener('input', e => {
+  state.opacity = Number(e.target.value);
+  state.inspect100 = state.opacity === 100;
+  document.getElementById('btnInspect100').classList.toggle('active', state.inspect100);
+  renderAll();
+});
+
+document.getElementById('bgPicker').addEventListener('input', e => {
+  state.preset = null;
+  state.bg = e.target.value;
+  state.ink = getContrastInk(state.bg);
+  updatePresetButtons();
+  renderAll();
+});
+
+document.getElementById('fgPicker').addEventListener('input', e => {
+  state.preset = null;
+  state.fg = e.target.value;
+  updatePresetButtons();
+  renderAll();
+});
+
+document.getElementById('btnInspect100').addEventListener('click', e => {
+  state.inspect100 = !state.inspect100;
+  if (state.inspect100) {
+    state.savedOpacity = state.opacity < 95 ? state.opacity : 16;
+    state.opacity = 100;
+  } else {
+    state.opacity = state.savedOpacity;
+  }
+  document.getElementById('opacityRange').value = state.opacity;
+  e.currentTarget.classList.toggle('active', state.inspect100);
+  renderAll();
+});
+
+document.getElementById('btnMock').addEventListener('click', e => {
+  state.showMock = !state.showMock;
+  document.body.classList.toggle('hide-mock', !state.showMock);
+  e.currentTarget.classList.toggle('active', state.showMock);
+});
+
+document.getElementById('btnFrame').addEventListener('click', e => {
+  state.showFrame = !state.showFrame;
+  document.body.classList.toggle('hide-frame', !state.showFrame);
+  e.currentTarget.classList.toggle('active', state.showFrame);
+});
+
+// Download SVG with current custom color
+document.querySelectorAll('[data-dl]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = PATTERNS.find(x => x.id === btn.dataset.dl);
+    const svgOut = recolorSvg(p.svg, state.fg);
+    const blob = new Blob([svgOut], { type: 'image/svg+xml;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = p.filename;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast(`Đã tải ${p.filename} (màu ${state.fg})`);
+  });
+});
+
+// Copy CSS snippet
+document.querySelectorAll('[data-css]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const p = PATTERNS.find(x => x.id === btn.dataset.css);
+    const w = Math.round(p.defaultSizeW * state.scale / 100);
+    const h = Math.round(p.defaultSizeH * state.scale / 100);
+    const op = (state.opacity / 100).toFixed(2);
+    const css = `/* ${p.name} — Nền hoa văn Tày - Nùng Cao Bằng */
+.menu-surface {
+  position: relative;
+  background-color: ${state.bg};
+}
+.menu-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/patterns/${p.filename}");
+  background-repeat: repeat;
+  background-size: ${w}px ${h}px;
+  opacity: ${op};
+  pointer-events: none;
+}`;
+    try {
+      await navigator.clipboard.writeText(css);
+      showToast(`Đã copy CSS cho Hướng ${p.id}`);
+    } catch {
+      showToast('Trình duyệt chặn clipboard — dùng file trong assets/patterns/');
+    }
+  });
+});
+
+// Modal: A4 full preview & 1x1 tile inspector
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalBody = document.getElementById('modalBody');
+
+document.getElementById('modalClose').addEventListener('click', () => modal.close());
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+document.querySelectorAll('[data-open-a4]').forEach(el => {
+  el.addEventListener('click', () => {
+    const p = PATTERNS.find(x => x.id === el.dataset.openA4);
+    const uri = toDataUri(recolorSvg(p.svg, state.fg));
+    const w = Math.round(p.defaultSizeW * state.scale / 100);
+    const h = Math.round(p.defaultSizeH * state.scale / 100);
+    modalTitle.textContent = `Hướng ${p.id}: ${p.name} — Xem thử khổ A4 dọc (${state.bg} · opacity ${state.opacity}%)`;
+    modalBody.innerHTML = `
+      <div class="a4-sheet" style="background:${state.bg};color:${state.ink};">
+        <div class="pattern-layer" style="background-image:url('${uri}');background-size:${w}px ${h}px;opacity:${(state.opacity/100).toFixed(2)};"></div>
+        <div class="a4-frame"></div>
+        ${buildMockupHtml()}
+      </div>
+    `;
+    modal.showModal();
+  });
+});
+
+document.querySelectorAll('[data-tile]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const p = PATTERNS.find(x => x.id === btn.dataset.tile);
+    modalTitle.textContent = `Ô lặp gốc 1×1 · Hướng ${p.id}: ${p.name} (${p.width}×${p.height}px)`;
+    modalBody.innerHTML = `
+      <div class="tile-inspect-box" style="background:${state.bg};">
+        ${recolorSvg(p.svg, state.fg)}
+      </div>
+    `;
+    modal.showModal();
+  });
+});
+
+renderAll();
+</script>
+</body>
+</html>

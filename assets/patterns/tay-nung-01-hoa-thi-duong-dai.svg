@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <title>Hoa văn Tày - Nùng Cao Bằng — Hướng 01: Hoa Thị Đương Đại</title>
+  <desc>Seamless SVG tile (240x240). Hoa 8 cánh Tày - Nùng xen kẽ trám sao 4 khía trên lưới hình thoi-bát giác đương đại nét mảnh.</desc>
+  <defs>
+    <clipPath id="tn01-clip"><rect width="240" height="240"/></clipPath>
+  </defs>
+  <g clip-path="url(#tn01-clip)">
+    <g id="layer-secondary" data-role="secondary" stroke="#b07b3e" opacity="0.48" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="4">
+      <path d="M100 16.5L140 16.5L223.5 100L223.5 140L140 223.5L100 223.5L16.5 140L16.5 100Z" stroke-width="1.15"/>
+      <path d="M0 -99L99 0L0 99L-99 0Z" stroke-width="1.05"/>
+      <path d="M0 -82L82 0L0 82L-82 0Z" stroke-width="1.1"/>
+      <path d="M41 -7L50 0L41 7" stroke-width="1.1"/>
+      <path d="M28 0L44 0" stroke-width="1.05"/>
+      <path d="M7 41L0 50L-7 41" stroke-width="1.1"/>
+      <path d="M0 28L0 44" stroke-width="1.05"/>
+      <path d="M17.68 17.68L18.38 27.58L28.28 28.28L27.58 18.38Z" stroke-width="1.1"/>
+      <path d="M0 141L99 240L0 339L-99 240Z" stroke-width="1.05"/>
+      <path d="M0 158L82 240L0 322L-82 240Z" stroke-width="1.1"/>
+      <path d="M-7 199L0 190L7 199" stroke-width="1.1"/>
+      <path d="M0 212L0 196" stroke-width="1.05"/>
+      <path d="M41 233L50 240L41 247" stroke-width="1.1"/>
+      <path d="M28 240L44 240" stroke-width="1.05"/>
+      <path d="M17.68 222.32L27.58 221.62L28.28 211.72L18.38 212.42Z" stroke-width="1.1"/>
+      <path d="M240 -99L339 0L240 99L141 0Z" stroke-width="1.05"/>
+      <path d="M240 -82L322 0L240 82L158 0Z" stroke-width="1.1"/>
+      <path d="M247 41L240 50L233 41" stroke-width="1.1"/>
+      <path d="M240 28L240 44" stroke-width="1.05"/>
+      <path d="M199 7L190 0L199 -7" stroke-width="1.1"/>
+      <path d="M212 0L196 0" stroke-width="1.05"/>
+      <path d="M222.32 17.68L212.42 18.38L211.72 28.28L221.62 27.58Z" stroke-width="1.1"/>
+      <path d="M240 141L339 240L240 339L141 240Z" stroke-width="1.05"/>
+      <path d="M240 158L322 240L240 322L158 240Z" stroke-width="1.1"/>
+      <path d="M233 199L240 190L247 199" stroke-width="1.1"/>
+      <path d="M240 212L240 196" stroke-width="1.05"/>
+      <path d="M199 247L190 240L199 233" stroke-width="1.1"/>
+      <path d="M212 240L196 240" stroke-width="1.05"/>
+      <path d="M222.32 222.32L221.62 212.42L211.72 211.72L212.42 221.62Z" stroke-width="1.1"/>
+      <path d="M147.58 75.45L165.25 74.75L164.55 92.42" stroke-width="1.15"/>
+      <path d="M142.27 88.53L152.53 87.47L151.47 97.73" stroke-width="1.1"/>
+      <path d="M164.55 147.58L165.25 165.25L147.58 164.55" stroke-width="1.15"/>
+      <path d="M151.47 142.27L152.53 152.53L142.27 151.47" stroke-width="1.1"/>
+      <path d="M92.42 164.55L74.75 165.25L75.45 147.58" stroke-width="1.15"/>
+      <path d="M97.73 151.47L87.47 152.53L88.53 142.27" stroke-width="1.1"/>
+      <path d="M75.45 92.42L74.75 74.75L92.42 75.45" stroke-width="1.15"/>
+      <path d="M88.53 97.73L87.47 87.47L97.73 88.53" stroke-width="1.1"/>
+      <path d="M120 84L120 51" stroke-width="1.1"/>
+      <path d="M120 30L127.5 23.5L120 17L112.5 23.5Z" stroke-width="1.1"/>
+      <path d="M156 120L189 120" stroke-width="1.1"/>
+      <path d="M210 120L216.5 127.5L223 120L216.5 112.5Z" stroke-width="1.1"/>
+      <path d="M120 156L120 189" stroke-width="1.1"/>
+      <path d="M120 210L112.5 216.5L120 223L127.5 216.5Z" stroke-width="1.1"/>
+      <path d="M84 120L51 120" stroke-width="1.1"/>
+      <path d="M30 120L23.5 112.5L17 120L23.5 127.5Z" stroke-width="1.1"/>
+      <path d="M120 108L132 120L120 132L108 120Z" stroke-width="1.15"/>
+      <path d="M105 -10L105 10" stroke-width="1.15"/>
+      <path d="M135 -10L135 10" stroke-width="1.15"/>
+      <path d="M105 230L105 250" stroke-width="1.15"/>
+      <path d="M135 230L135 250" stroke-width="1.15"/>
+      <path d="M-10 105L10 105" stroke-width="1.15"/>
+      <path d="M-10 135L10 135" stroke-width="1.15"/>
+      <path d="M230 105L250 105" stroke-width="1.15"/>
+      <path d="M230 135L250 135" stroke-width="1.15"/>
+    </g>
+    <g id="layer-primary" data-role="primary" stroke="#b07b3e" opacity="1" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="4">
+      <path d="M98 10L142 10L230 98L230 142L142 230L98 230L10 142L10 98Z" stroke-width="1.7"/>
+      <path d="M0 -90L90 0L0 90L-90 0Z" stroke-width="1.7"/>
+      <path d="M19 0L38 17L66 0L38 -17Z" stroke-width="1.55"/>
+      <path d="M0 19L-17 38L0 66L17 38Z" stroke-width="1.55"/>
+      <path d="M-13.5 -13.5L13.5 -13.5L13.5 13.5L-13.5 13.5Z" stroke-width="1.55"/>
+      <path d="M0 -5.5L5.5 0L0 5.5L-5.5 0Z" fill="#b07b3e" stroke="none"/>
+      <path d="M0 150L90 240L0 330L-90 240Z" stroke-width="1.7"/>
+      <path d="M0 221L17 202L0 174L-17 202Z" stroke-width="1.55"/>
+      <path d="M19 240L38 257L66 240L38 223Z" stroke-width="1.55"/>
+      <path d="M-13.5 226.5L13.5 226.5L13.5 253.5L-13.5 253.5Z" stroke-width="1.55"/>
+      <path d="M0 234.5L5.5 240L0 245.5L-5.5 240Z" fill="#b07b3e" stroke="none"/>
+      <path d="M240 -90L330 0L240 90L150 0Z" stroke-width="1.7"/>
+      <path d="M240 19L223 38L240 66L257 38Z" stroke-width="1.55"/>
+      <path d="M221 0L202 -17L174 0L202 17Z" stroke-width="1.55"/>
+      <path d="M226.5 -13.5L253.5 -13.5L253.5 13.5L226.5 13.5Z" stroke-width="1.55"/>
+      <path d="M240 -5.5L245.5 0L240 5.5L234.5 0Z" fill="#b07b3e" stroke="none"/>
+      <path d="M240 150L330 240L240 330L150 240Z" stroke-width="1.7"/>
+      <path d="M240 221L257 202L240 174L223 202Z" stroke-width="1.55"/>
+      <path d="M221 240L202 223L174 240L202 257Z" stroke-width="1.55"/>
+      <path d="M226.5 226.5L253.5 226.5L253.5 253.5L226.5 253.5Z" stroke-width="1.55"/>
+      <path d="M240 234.5L245.5 240L240 245.5L234.5 240Z" fill="#b07b3e" stroke="none"/>
+      <path d="M135.56 104.44L163.13 103.74L180.46 92.78L177.63 76.51L178.69 61.31L163.49 62.37L147.22 59.54L136.26 76.87Z" stroke-width="1.7"/>
+      <path d="M135.56 135.56L136.26 163.13L147.22 180.46L163.49 177.63L178.69 178.69L177.63 163.49L180.46 147.22L163.13 136.26Z" stroke-width="1.7"/>
+      <path d="M104.44 135.56L76.87 136.26L59.54 147.22L62.37 163.49L61.31 178.69L76.51 177.63L92.78 180.46L103.74 163.13Z" stroke-width="1.7"/>
+      <path d="M104.44 104.44L103.74 76.87L92.78 59.54L76.51 62.37L61.31 61.31L62.37 76.51L59.54 92.78L76.87 103.74Z" stroke-width="1.7"/>
+      <path d="M120 95L134 68L120 37L106 68Z" stroke-width="1.65"/>
+      <path d="M145 120L172 134L203 120L172 106Z" stroke-width="1.65"/>
+      <path d="M120 145L106 172L120 203L134 172Z" stroke-width="1.65"/>
+      <path d="M95 120L68 106L37 120L68 134Z" stroke-width="1.65"/>
+      <path d="M120 98L142 120L120 142L98 120Z" stroke-width="1.7"/>
+      <path d="M120 114.8L125.2 120L120 125.2L114.8 120Z" fill="#b07b3e" stroke="none"/>
+      <path d="M110 0L120 -6L130 0L120 6Z" stroke-width="1.45"/>
+      <path d="M117.4 0L120 -2.6L122.6 0L120 2.6Z" fill="#b07b3e" stroke="none"/>
+      <path d="M110 240L120 234L130 240L120 246Z" stroke-width="1.45"/>
+      <path d="M117.4 240L120 237.4L122.6 240L120 242.6Z" fill="#b07b3e" stroke="none"/>
+      <path d="M0 110L6 120L0 130L-6 120Z" stroke-width="1.45"/>
+      <path d="M0 117.4L2.6 120L0 122.6L-2.6 120Z" fill="#b07b3e" stroke="none"/>
+      <path d="M240 110L246 120L240 130L234 120Z" stroke-width="1.45"/>
+      <path d="M240 117.4L242.6 120L240 122.6L237.4 120Z" fill="#b07b3e" stroke="none"/>
+    </g>
+  </g>
+</svg>

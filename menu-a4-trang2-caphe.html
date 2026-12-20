@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NÂNG CAFE — Chuyên Cà Phê (Menu A4 để quầy)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Bitter:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================================
+     NÂNG CAFE — MENU A4 DỌC ĐỂ QUẦY · CHUYÊN CÀ PHÊ (15 MÓN)
+     Khổ in: 210 × 297 mm · quy ước 10px = 1mm → 2100 × 2970 px
+     Bộ 4 tờ A4 độc lập đặt quầy gọi món — đồng bộ nhận diện thương hiệu
+     ========================================================== */
+
+  :root {
+    /* --- Bảng màu dùng chung --- */
+    --paper:       #ede0c8;
+    --deep:        #0e4a52;
+    --ink:         #12333a;
+    --orange:      #f2a05c;
+    --gold:        #b07b3e;
+    --desc:        #5a5347;
+    --muted:       #6b6457;
+    --rule:        rgba(14, 74, 82, 0.14);
+    --frame-line:  rgba(176, 123, 62, 0.28);
+    --stage-bg:    #d9d2c7;
+
+    /* --- Bộ chữ --- */
+    --font-sans:   'Be Vietnam Pro', system-ui, sans-serif;
+    --font-serif:  'Source Serif 4', Georgia, serif;
+    --font-num:    'Bitter', Georgia, serif;
+
+    /* --- Thang chữ A4 --- */
+    --fs-cat-num:   34px;
+    --fs-cat-title: 50px;
+    --fs-cat-sub:   27px;
+    --fs-name:      39px;
+    --fs-en:        26px;
+    --fs-price:     31px;
+
+    /* --- Huy hiệu sao món nên thử --- */
+    --star-size:    66px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    min-height: 100%;
+  }
+
+  body {
+    background: var(--stage-bg);
+    font-family: var(--font-serif);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- Khung xem trên màn hình (tự co vừa mọi bề ngang) ---------- */
+  .stage {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 28px 24px 40px;
+    overflow-x: hidden;
+  }
+
+  .board-scaler {
+    width:  calc(2100px * var(--fit, 1));
+    height: calc(2970px * var(--fit, 1));
+    flex: none;
+  }
+
+  .board {
+    position: relative;
+    width: 2100px;
+    height: 2970px;
+    transform: scale(var(--fit, 1));
+    transform-origin: top left;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 84px 104px 76px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 28px 72px rgba(14, 74, 82, 0.22);
+    overflow: hidden;
+  }
+
+  /* Nền hoa văn dệt chìm Tày - Nùng (Hướng 02 — Sóng Thoi Dệt Chìm, inline SVG vector) */
+  .board-pattern {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Khung viền mảnh vàng đồng cách 4 mép trang 44px */
+  .board::before {
+    content: "";
+    position: absolute;
+    inset: 44px;
+    border: 1.5px solid var(--frame-line);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* ---------- Đầu trang (Header — cao đúng 140px) ---------- */
+  .page-header {
+    position: relative;
+    z-index: 1;
+    height: 140px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid var(--rule);
+    margin-bottom: 42px;
+  }
+
+  .brand-logo {
+    display: block;
+    height: 108px;
+    width: auto;
+    border-radius: 10px;
+    flex: none;
+  }
+
+  .header-meta {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .header-kicker {
+    font-family: var(--font-sans);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+
+  .header-sub {
+    font-family: var(--font-sans);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--desc);
+    line-height: 1.2;
+  }
+
+  /* ---------- Nội dung chính (2 nhóm cà phê) ---------- */
+  .page-main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 4px 0 34px;
+  }
+
+  .coffee-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Tiêu đề nhóm */
+  .group-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 34px;
+  }
+
+  .cat-badge {
+    width: 64px;
+    height: 64px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--deep);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-num);
+    font-size: var(--fs-cat-num);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cat-heading {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cat-title-row {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .cat-title {
+    font-family: var(--font-sans);
+    font-size: var(--fs-cat-title);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--deep);
+    line-height: 1.08;
+    white-space: nowrap;
+  }
+
+  .cat-rule {
+    flex: 1;
+    height: 1.5px;
+    background: var(--rule);
+  }
+
+  .cat-sub {
+    font-family: var(--font-serif);
+    font-size: var(--fs-cat-sub);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--desc);
+    line-height: 1.25;
+  }
+
+  /* Đường phân nhóm mảnh giữa 01 và 02 */
+  .group-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 6px 0;
+  }
+
+  .group-divider::before,
+  .group-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .group-divider-diamond {
+    width: 10px;
+    height: 10px;
+    background: var(--orange);
+    transform: rotate(45deg);
+    flex: none;
+    opacity: 0.85;
+  }
+
+  /* ---------- Lưới 4 cột sản phẩm ---------- */
+  .product-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 46px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 44px;
+    align-items: start;
+  }
+
+  .product {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .shot {
+    height: var(--shot, 340px);
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 22px;
+  }
+
+  .shot img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    filter: drop-shadow(0 8px 16px rgba(18, 51, 58, 0.18));
+  }
+
+  .shot .starred {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    line-height: 0;
+  }
+
+  .star-badge {
+    position: absolute;
+    top: var(--star-top, -16px);
+    right: var(--star-right, -34px);
+    width: var(--star-size);
+    height: var(--star-size);
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .star-badge .rim {
+    fill: none;
+    stroke: var(--deep);
+    stroke-width: 10;
+    stroke-linejoin: round;
+  }
+
+  .star-badge .body {
+    fill: var(--orange);
+    stroke: var(--orange);
+    stroke-width: 6;
+    stroke-linejoin: round;
+  }
+
+  .product-name {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--fs-name);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.22;
+    min-height: calc(var(--name-lines, 1) * 1.22em);
+  }
+
+  .product-en {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--fs-en);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--desc);
+    line-height: 1.24;
+    margin-top: 6px;
+  }
+
+  .product-price {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: var(--fs-price);
+    font-weight: 300;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    margin-top: 12px;
+  }
+
+  /* ---------- Ô ghi chú pha chế (Ô 4, hàng 2 nhóm Robusta) ---------- */
+  .brew-card {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: 26px;
+  }
+
+  .brew-card-inner {
+    background: rgba(14, 74, 82, 0.036);
+    border: 1.5px solid rgba(176, 123, 62, 0.34);
+    border-radius: 16px;
+    padding: 40px 34px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: relative;
+  }
+
+  .brew-card-inner::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(176, 123, 62, 0.16);
+    border-radius: 9px;
+    pointer-events: none;
+  }
+
+  .brew-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+
+  .brew-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orange);
+    flex: none;
+  }
+
+  .brew-title {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--deep);
+    line-height: 1.2;
+    margin-top: -8px;
+  }
+
+  .brew-lead {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--desc);
+    line-height: 1.44;
+  }
+
+  .brew-specs {
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .brew-spec-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brew-spec-key {
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .brew-spec-val {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  /* ---------- Chân trang (Footer — cao đúng 56px) ---------- */
+  .page-footer {
+    position: relative;
+    z-index: 1;
+    height: 56px;
+    flex: none;
+    border-top: 1.5px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .footer-hours {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---------- Xem trên màn hình nhỏ ---------- */
+  @media (max-width: 600px) {
+    .stage {
+      padding: 16px 12px 32px;
+    }
+  }
+
+  /* ---------- Chuẩn in A4 dọc 1 trang không lề ---------- */
+  @page {
+    size: 210mm 297mm;
+    margin: 0;
+  }
+
+  @media print {
+    html, body {
+      background: var(--paper);
+      margin: 0;
+      padding: 0;
+    }
+    .stage {
+      display: block;
+      padding: 0;
+    }
+    .board-scaler {
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+    }
+    .board {
+      transform: scale(0.3779527559);
+      transform-origin: top left;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="board-scaler">
+    <div class="board">
+      <svg class="board-pattern" viewBox="0 0 2100 2970" width="2100" height="2970" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="tn02-clip"><rect width="240" height="312"/></clipPath>
+          <g id="tn02-tile" transform="scale(1.75)">
+            <g clip-path="url(#tn02-clip)">
+                <g id="layer-secondary" data-role="secondary" stroke="#b07b3e" opacity="0.48" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="4">
+                  <path d="M108.5 141.05L97.5 126.75" stroke-width="1.15"/>
+                  <path d="M108.5 170.95L97.5 185.25" stroke-width="1.15"/>
+                  <path d="M131.5 141.05L142.5 126.75" stroke-width="1.15"/>
+                  <path d="M131.5 170.95L142.5 185.25" stroke-width="1.15"/>
+                  <path d="M106.75 91L113.25 91" stroke-width="1.35"/>
+                  <path d="M106.75 221L113.25 221" stroke-width="1.35"/>
+                  <path d="M126.75 91L133.25 91" stroke-width="1.35"/>
+                  <path d="M126.75 221L133.25 221" stroke-width="1.35"/>
+                  <path d="M96.75 104L103.25 104" stroke-width="1.35"/>
+                  <path d="M96.75 208L103.25 208" stroke-width="1.35"/>
+                  <path d="M136.75 104L143.25 104" stroke-width="1.35"/>
+                  <path d="M136.75 208L143.25 208" stroke-width="1.35"/>
+                  <path d="M86.75 117L93.25 117" stroke-width="1.35"/>
+                  <path d="M86.75 195L93.25 195" stroke-width="1.35"/>
+                  <path d="M146.75 117L153.25 117" stroke-width="1.35"/>
+                  <path d="M146.75 195L153.25 195" stroke-width="1.35"/>
+                  <path d="M76.75 130L83.25 130" stroke-width="1.35"/>
+                  <path d="M76.75 182L83.25 182" stroke-width="1.35"/>
+                  <path d="M156.75 130L163.25 130" stroke-width="1.35"/>
+                  <path d="M156.75 182L163.25 182" stroke-width="1.35"/>
+                  <path d="M66.75 143L73.25 143" stroke-width="1.35"/>
+                  <path d="M66.75 169L73.25 169" stroke-width="1.35"/>
+                  <path d="M166.75 143L173.25 143" stroke-width="1.35"/>
+                  <path d="M166.75 169L173.25 169" stroke-width="1.35"/>
+                  <path d="M125 58.5L125 71.5L135 71.5L135 84.5L145 84.5L145 97.5L155 97.5L155 110.5L165 110.5L165 123.5L175 123.5L175 136.5L185 136.5L185 149.5L195 149.5L195 162.5L185 162.5L185 175.5L175 175.5L175 188.5L165 188.5L165 201.5L155 201.5L155 214.5L145 214.5L145 227.5L135 227.5L135 240.5L125 240.5L125 253.5L115 253.5L115 240.5L105 240.5L105 227.5L95 227.5L95 214.5L85 214.5L85 201.5L75 201.5L75 188.5L65 188.5L65 175.5L55 175.5L55 162.5L45 162.5L45 149.5L55 149.5L55 136.5L65 136.5L65 123.5L75 123.5L75 110.5L85 110.5L85 97.5L95 97.5L95 84.5L105 84.5L105 71.5L115 71.5L115 58.5Z" stroke-width="1.3"/>
+                  <path d="M106.9 52L113.1 52" stroke-width="1.35"/>
+                  <path d="M106.9 260L113.1 260" stroke-width="1.35"/>
+                  <path d="M126.9 52L133.1 52" stroke-width="1.35"/>
+                  <path d="M126.9 260L133.1 260" stroke-width="1.35"/>
+                  <path d="M96.9 65L103.1 65" stroke-width="1.35"/>
+                  <path d="M96.9 247L103.1 247" stroke-width="1.35"/>
+                  <path d="M136.9 65L143.1 65" stroke-width="1.35"/>
+                  <path d="M136.9 247L143.1 247" stroke-width="1.35"/>
+                  <path d="M86.9 78L93.1 78" stroke-width="1.35"/>
+                  <path d="M86.9 234L93.1 234" stroke-width="1.35"/>
+                  <path d="M146.9 78L153.1 78" stroke-width="1.35"/>
+                  <path d="M146.9 234L153.1 234" stroke-width="1.35"/>
+                  <path d="M76.9 91L83.1 91" stroke-width="1.35"/>
+                  <path d="M76.9 221L83.1 221" stroke-width="1.35"/>
+                  <path d="M156.9 91L163.1 91" stroke-width="1.35"/>
+                  <path d="M156.9 221L163.1 221" stroke-width="1.35"/>
+                  <path d="M66.9 104L73.1 104" stroke-width="1.35"/>
+                  <path d="M66.9 208L73.1 208" stroke-width="1.35"/>
+                  <path d="M166.9 104L173.1 104" stroke-width="1.35"/>
+                  <path d="M166.9 208L173.1 208" stroke-width="1.35"/>
+                  <path d="M56.9 117L63.1 117" stroke-width="1.35"/>
+                  <path d="M56.9 195L63.1 195" stroke-width="1.35"/>
+                  <path d="M176.9 117L183.1 117" stroke-width="1.35"/>
+                  <path d="M176.9 195L183.1 195" stroke-width="1.35"/>
+                  <path d="M46.9 130L53.1 130" stroke-width="1.35"/>
+                  <path d="M46.9 182L53.1 182" stroke-width="1.35"/>
+                  <path d="M186.9 130L193.1 130" stroke-width="1.35"/>
+                  <path d="M186.9 182L193.1 182" stroke-width="1.35"/>
+                  <path d="M36.9 143L43.1 143" stroke-width="1.35"/>
+                  <path d="M36.9 169L43.1 169" stroke-width="1.35"/>
+                  <path d="M196.9 143L203.1 143" stroke-width="1.35"/>
+                  <path d="M196.9 169L203.1 169" stroke-width="1.35"/>
+                  <path d="M107.1 13L112.9 13" stroke-width="1.35"/>
+                  <path d="M107.1 299L112.9 299" stroke-width="1.35"/>
+                  <path d="M127.1 13L132.9 13" stroke-width="1.35"/>
+                  <path d="M127.1 299L132.9 299" stroke-width="1.35"/>
+                  <path d="M97.1 26L102.9 26" stroke-width="1.35"/>
+                  <path d="M97.1 286L102.9 286" stroke-width="1.35"/>
+                  <path d="M137.1 26L142.9 26" stroke-width="1.35"/>
+                  <path d="M137.1 286L142.9 286" stroke-width="1.35"/>
+                  <path d="M87.1 39L92.9 39" stroke-width="1.35"/>
+                  <path d="M87.1 273L92.9 273" stroke-width="1.35"/>
+                  <path d="M147.1 39L152.9 39" stroke-width="1.35"/>
+                  <path d="M147.1 273L152.9 273" stroke-width="1.35"/>
+                  <path d="M77.1 52L82.9 52" stroke-width="1.35"/>
+                  <path d="M77.1 260L82.9 260" stroke-width="1.35"/>
+                  <path d="M157.1 52L162.9 52" stroke-width="1.35"/>
+                  <path d="M157.1 260L162.9 260" stroke-width="1.35"/>
+                  <path d="M67.1 65L72.9 65" stroke-width="1.35"/>
+                  <path d="M67.1 247L72.9 247" stroke-width="1.35"/>
+                  <path d="M167.1 65L172.9 65" stroke-width="1.35"/>
+                  <path d="M167.1 247L172.9 247" stroke-width="1.35"/>
+                  <path d="M57.1 78L62.9 78" stroke-width="1.35"/>
+                  <path d="M57.1 234L62.9 234" stroke-width="1.35"/>
+                  <path d="M177.1 78L182.9 78" stroke-width="1.35"/>
+                  <path d="M177.1 234L182.9 234" stroke-width="1.35"/>
+                  <path d="M47.1 91L52.9 91" stroke-width="1.35"/>
+                  <path d="M47.1 221L52.9 221" stroke-width="1.35"/>
+                  <path d="M187.1 91L192.9 91" stroke-width="1.35"/>
+                  <path d="M187.1 221L192.9 221" stroke-width="1.35"/>
+                  <path d="M37.1 104L42.9 104" stroke-width="1.35"/>
+                  <path d="M37.1 208L42.9 208" stroke-width="1.35"/>
+                  <path d="M197.1 104L202.9 104" stroke-width="1.35"/>
+                  <path d="M197.1 208L202.9 208" stroke-width="1.35"/>
+                  <path d="M27.1 117L32.9 117" stroke-width="1.35"/>
+                  <path d="M27.1 195L32.9 195" stroke-width="1.35"/>
+                  <path d="M207.1 117L212.9 117" stroke-width="1.35"/>
+                  <path d="M207.1 195L212.9 195" stroke-width="1.35"/>
+                  <path d="M17.1 130L22.9 130" stroke-width="1.35"/>
+                  <path d="M17.1 182L22.9 182" stroke-width="1.35"/>
+                  <path d="M217.1 130L222.9 130" stroke-width="1.35"/>
+                  <path d="M217.1 182L222.9 182" stroke-width="1.35"/>
+                  <path d="M7.1 143L12.9 143" stroke-width="1.35"/>
+                  <path d="M7.1 169L12.9 169" stroke-width="1.35"/>
+                  <path d="M227.1 143L232.9 143" stroke-width="1.35"/>
+                  <path d="M227.1 169L232.9 169" stroke-width="1.35"/>
+                  <path d="M16 16.25L19.5 20.8L16 25.35L12.5 20.8Z" fill="#b07b3e" stroke="none"/>
+                  <path d="M5 -58.5L5 -45.5L15 -45.5L15 -32.5L25 -32.5L25 -19.5L35 -19.5L35 -6.5L45 -6.5L45 6.5L35 6.5L35 19.5L25 19.5L25 32.5L15 32.5L15 45.5L5 45.5L5 58.5L-5 58.5L-5 45.5L-15 45.5L-15 32.5L-25 32.5L-25 19.5L-35 19.5L-35 6.5L-45 6.5L-45 -6.5L-35 -6.5L-35 -19.5L-25 -19.5L-25 -32.5L-15 -32.5L-15 -45.5L-5 -45.5L-5 -58.5Z" stroke-width="1.3"/>
+                  <path d="M-13 65L-7 65" stroke-width="1.35"/>
+                  <path d="M7 65L13 65" stroke-width="1.35"/>
+                  <path d="M17 52L23 52" stroke-width="1.35"/>
+                  <path d="M27 39L33 39" stroke-width="1.35"/>
+                  <path d="M37 26L43 26" stroke-width="1.35"/>
+                  <path d="M47 13L53 13" stroke-width="1.35"/>
+                  <path d="M-13 104L-7 104" stroke-width="1.35"/>
+                  <path d="M7 104L13 104" stroke-width="1.35"/>
+                  <path d="M17 91L23 91" stroke-width="1.35"/>
+                  <path d="M27 78L33 78" stroke-width="1.35"/>
+                  <path d="M37 65L43 65" stroke-width="1.35"/>
+                  <path d="M47 52L53 52" stroke-width="1.35"/>
+                  <path d="M57 39L63 39" stroke-width="1.35"/>
+                  <path d="M67 26L73 26" stroke-width="1.35"/>
+                  <path d="M77 13L83 13" stroke-width="1.35"/>
+                  <path d="M5 -136.5L5 -123.5L15 -123.5L15 -110.5L25 -110.5L25 -97.5L35 -97.5L35 -84.5L45 -84.5L45 -71.5L55 -71.5L55 -58.5L65 -58.5L65 -45.5L75 -45.5L75 -32.5L85 -32.5L85 -19.5L95 -19.5L95 -6.5L105 -6.5L105 6.5L95 6.5L95 19.5L85 19.5L85 32.5L75 32.5L75 45.5L65 45.5L65 58.5L55 58.5L55 71.5L45 71.5L45 84.5L35 84.5L35 97.5L25 97.5L25 110.5L15 110.5L15 123.5L5 123.5L5 136.5L-5 136.5L-5 123.5L-15 123.5L-15 110.5L-25 110.5L-25 97.5L-35 97.5L-35 84.5L-45 84.5L-45 71.5L-55 71.5L-55 58.5L-65 58.5L-65 45.5L-75 45.5L-75 32.5L-85 32.5L-85 19.5L-95 19.5L-95 6.5L-105 6.5L-105 -6.5L-95 -6.5L-95 -19.5L-85 -19.5L-85 -32.5L-75 -32.5L-75 -45.5L-65 -45.5L-65 -58.5L-55 -58.5L-55 -71.5L-45 -71.5L-45 -84.5L-35 -84.5L-35 -97.5L-25 -97.5L-25 -110.5L-15 -110.5L-15 -123.5L-5 -123.5L-5 -136.5Z" stroke-width="1.25"/>
+                  <path d="M224 16.25L227.5 20.8L224 25.35L220.5 20.8Z" fill="#b07b3e" stroke="none"/>
+                  <path d="M245 -58.5L245 -45.5L255 -45.5L255 -32.5L265 -32.5L265 -19.5L275 -19.5L275 -6.5L285 -6.5L285 6.5L275 6.5L275 19.5L265 19.5L265 32.5L255 32.5L255 45.5L245 45.5L245 58.5L235 58.5L235 45.5L225 45.5L225 32.5L215 32.5L215 19.5L205 19.5L205 6.5L195 6.5L195 -6.5L205 -6.5L205 -19.5L215 -19.5L215 -32.5L225 -32.5L225 -45.5L235 -45.5L235 -58.5Z" stroke-width="1.3"/>
+                  <path d="M227 65L233 65" stroke-width="1.35"/>
+                  <path d="M247 65L253 65" stroke-width="1.35"/>
+                  <path d="M217 52L223 52" stroke-width="1.35"/>
+                  <path d="M207 39L213 39" stroke-width="1.35"/>
+                  <path d="M197 26L203 26" stroke-width="1.35"/>
+                  <path d="M187 13L193 13" stroke-width="1.35"/>
+                  <path d="M227 104L233 104" stroke-width="1.35"/>
+                  <path d="M247 104L253 104" stroke-width="1.35"/>
+                  <path d="M217 91L223 91" stroke-width="1.35"/>
+                  <path d="M207 78L213 78" stroke-width="1.35"/>
+                  <path d="M197 65L203 65" stroke-width="1.35"/>
+                  <path d="M187 52L193 52" stroke-width="1.35"/>
+                  <path d="M177 39L183 39" stroke-width="1.35"/>
+                  <path d="M167 26L173 26" stroke-width="1.35"/>
+                  <path d="M157 13L163 13" stroke-width="1.35"/>
+                  <path d="M245 -136.5L245 -123.5L255 -123.5L255 -110.5L265 -110.5L265 -97.5L275 -97.5L275 -84.5L285 -84.5L285 -71.5L295 -71.5L295 -58.5L305 -58.5L305 -45.5L315 -45.5L315 -32.5L325 -32.5L325 -19.5L335 -19.5L335 -6.5L345 -6.5L345 6.5L335 6.5L335 19.5L325 19.5L325 32.5L315 32.5L315 45.5L305 45.5L305 58.5L295 58.5L295 71.5L285 71.5L285 84.5L275 84.5L275 97.5L265 97.5L265 110.5L255 110.5L255 123.5L245 123.5L245 136.5L235 136.5L235 123.5L225 123.5L225 110.5L215 110.5L215 97.5L205 97.5L205 84.5L195 84.5L195 71.5L185 71.5L185 58.5L175 58.5L175 45.5L165 45.5L165 32.5L155 32.5L155 19.5L145 19.5L145 6.5L135 6.5L135 -6.5L145 -6.5L145 -19.5L155 -19.5L155 -32.5L165 -32.5L165 -45.5L175 -45.5L175 -58.5L185 -58.5L185 -71.5L195 -71.5L195 -84.5L205 -84.5L205 -97.5L215 -97.5L215 -110.5L225 -110.5L225 -123.5L235 -123.5L235 -136.5Z" stroke-width="1.25"/>
+                  <path d="M16 286.65L19.5 291.2L16 295.75L12.5 291.2Z" fill="#b07b3e" stroke="none"/>
+                  <path d="M5 253.5L5 266.5L15 266.5L15 279.5L25 279.5L25 292.5L35 292.5L35 305.5L45 305.5L45 318.5L35 318.5L35 331.5L25 331.5L25 344.5L15 344.5L15 357.5L5 357.5L5 370.5L-5 370.5L-5 357.5L-15 357.5L-15 344.5L-25 344.5L-25 331.5L-35 331.5L-35 318.5L-45 318.5L-45 305.5L-35 305.5L-35 292.5L-25 292.5L-25 279.5L-15 279.5L-15 266.5L-5 266.5L-5 253.5Z" stroke-width="1.3"/>
+                  <path d="M-13 247L-7 247" stroke-width="1.35"/>
+                  <path d="M7 247L13 247" stroke-width="1.35"/>
+                  <path d="M17 260L23 260" stroke-width="1.35"/>
+                  <path d="M27 273L33 273" stroke-width="1.35"/>
+                  <path d="M37 286L43 286" stroke-width="1.35"/>
+                  <path d="M47 299L53 299" stroke-width="1.35"/>
+                  <path d="M-13 208L-7 208" stroke-width="1.35"/>
+                  <path d="M7 208L13 208" stroke-width="1.35"/>
+                  <path d="M17 221L23 221" stroke-width="1.35"/>
+                  <path d="M27 234L33 234" stroke-width="1.35"/>
+                  <path d="M37 247L43 247" stroke-width="1.35"/>
+                  <path d="M47 260L53 260" stroke-width="1.35"/>
+                  <path d="M57 273L63 273" stroke-width="1.35"/>
+                  <path d="M67 286L73 286" stroke-width="1.35"/>
+                  <path d="M77 299L83 299" stroke-width="1.35"/>
+                  <path d="M5 175.5L5 188.5L15 188.5L15 201.5L25 201.5L25 214.5L35 214.5L35 227.5L45 227.5L45 240.5L55 240.5L55 253.5L65 253.5L65 266.5L75 266.5L75 279.5L85 279.5L85 292.5L95 292.5L95 305.5L105 305.5L105 318.5L95 318.5L95 331.5L85 331.5L85 344.5L75 344.5L75 357.5L65 357.5L65 370.5L55 370.5L55 383.5L45 383.5L45 396.5L35 396.5L35 409.5L25 409.5L25 422.5L15 422.5L15 435.5L5 435.5L5 448.5L-5 448.5L-5 435.5L-15 435.5L-15 422.5L-25 422.5L-25 409.5L-35 409.5L-35 396.5L-45 396.5L-45 383.5L-55 383.5L-55 370.5L-65 370.5L-65 357.5L-75 357.5L-75 344.5L-85 344.5L-85 331.5L-95 331.5L-95 318.5L-105 318.5L-105 305.5L-95 305.5L-95 292.5L-85 292.5L-85 279.5L-75 279.5L-75 266.5L-65 266.5L-65 253.5L-55 253.5L-55 240.5L-45 240.5L-45 227.5L-35 227.5L-35 214.5L-25 214.5L-25 201.5L-15 201.5L-15 188.5L-5 188.5L-5 175.5Z" stroke-width="1.25"/>
+                  <path d="M224 286.65L227.5 291.2L224 295.75L220.5 291.2Z" fill="#b07b3e" stroke="none"/>
+                  <path d="M245 253.5L245 266.5L255 266.5L255 279.5L265 279.5L265 292.5L275 292.5L275 305.5L285 305.5L285 318.5L275 318.5L275 331.5L265 331.5L265 344.5L255 344.5L255 357.5L245 357.5L245 370.5L235 370.5L235 357.5L225 357.5L225 344.5L215 344.5L215 331.5L205 331.5L205 318.5L195 318.5L195 305.5L205 305.5L205 292.5L215 292.5L215 279.5L225 279.5L225 266.5L235 266.5L235 253.5Z" stroke-width="1.3"/>
+                  <path d="M227 247L233 247" stroke-width="1.35"/>
+                  <path d="M247 247L253 247" stroke-width="1.35"/>
+                  <path d="M217 260L223 260" stroke-width="1.35"/>
+                  <path d="M207 273L213 273" stroke-width="1.35"/>
+                  <path d="M197 286L203 286" stroke-width="1.35"/>
+                  <path d="M187 299L193 299" stroke-width="1.35"/>
+                  <path d="M227 208L233 208" stroke-width="1.35"/>
+                  <path d="M247 208L253 208" stroke-width="1.35"/>
+                  <path d="M217 221L223 221" stroke-width="1.35"/>
+                  <path d="M207 234L213 234" stroke-width="1.35"/>
+                  <path d="M197 247L203 247" stroke-width="1.35"/>
+                  <path d="M187 260L193 260" stroke-width="1.35"/>
+                  <path d="M177 273L183 273" stroke-width="1.35"/>
+                  <path d="M167 286L173 286" stroke-width="1.35"/>
+                  <path d="M157 299L163 299" stroke-width="1.35"/>
+                  <path d="M245 175.5L245 188.5L255 188.5L255 201.5L265 201.5L265 214.5L275 214.5L275 227.5L285 227.5L285 240.5L295 240.5L295 253.5L305 253.5L305 266.5L315 266.5L315 279.5L325 279.5L325 292.5L335 292.5L335 305.5L345 305.5L345 318.5L335 318.5L335 331.5L325 331.5L325 344.5L315 344.5L315 357.5L305 357.5L305 370.5L295 370.5L295 383.5L285 383.5L285 396.5L275 396.5L275 409.5L265 409.5L265 422.5L255 422.5L255 435.5L245 435.5L245 448.5L235 448.5L235 435.5L225 435.5L225 422.5L215 422.5L215 409.5L205 409.5L205 396.5L195 396.5L195 383.5L185 383.5L185 370.5L175 370.5L175 357.5L165 357.5L165 344.5L155 344.5L155 331.5L145 331.5L145 318.5L135 318.5L135 305.5L145 305.5L145 292.5L155 292.5L155 279.5L165 279.5L165 266.5L175 266.5L175 253.5L185 253.5L185 240.5L195 240.5L195 227.5L205 227.5L205 214.5L215 214.5L215 201.5L225 201.5L225 188.5L235 188.5L235 175.5Z" stroke-width="1.25"/>
+                </g>
+                <g id="layer-primary" data-role="primary" stroke="#b07b3e" opacity="1" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="4">
+                  <path d="M125 123.5L125 136.5L135 136.5L135 149.5L145 149.5L145 162.5L135 162.5L135 175.5L125 175.5L125 188.5L115 188.5L115 175.5L105 175.5L105 162.5L95 162.5L95 149.5L105 149.5L105 136.5L115 136.5L115 123.5Z" stroke-width="1.6"/>
+                  <path d="M120 146.25L127.5 156L120 165.75L112.5 156Z" fill="#b07b3e" stroke="none"/>
+                  <path d="M125 97.5L125 110.5L135 110.5L135 123.5L145 123.5L145 136.5L155 136.5L155 149.5L165 149.5L165 162.5L155 162.5L155 175.5L145 175.5L145 188.5L135 188.5L135 201.5L125 201.5L125 214.5L115 214.5L115 201.5L105 201.5L105 188.5L95 188.5L95 175.5L85 175.5L85 162.5L75 162.5L75 149.5L85 149.5L85 136.5L95 136.5L95 123.5L105 123.5L105 110.5L115 110.5L115 97.5Z" stroke-width="1.6"/>
+                  <path d="M125 19.5L125 32.5L135 32.5L135 45.5L145 45.5L145 58.5L155 58.5L155 71.5L165 71.5L165 84.5L175 84.5L175 97.5L185 97.5L185 110.5L195 110.5L195 123.5L205 123.5L205 136.5L215 136.5L215 149.5L225 149.5L225 162.5L215 162.5L215 175.5L205 175.5L205 188.5L195 188.5L195 201.5L185 201.5L185 214.5L175 214.5L175 227.5L165 227.5L165 240.5L155 240.5L155 253.5L145 253.5L145 266.5L135 266.5L135 279.5L125 279.5L125 292.5L115 292.5L115 279.5L105 279.5L105 266.5L95 266.5L95 253.5L85 253.5L85 240.5L75 240.5L75 227.5L65 227.5L65 214.5L55 214.5L55 201.5L45 201.5L45 188.5L35 188.5L35 175.5L25 175.5L25 162.5L15 162.5L15 149.5L25 149.5L25 136.5L35 136.5L35 123.5L45 123.5L45 110.5L55 110.5L55 97.5L65 97.5L65 84.5L75 84.5L75 71.5L85 71.5L85 58.5L95 58.5L95 45.5L105 45.5L105 32.5L115 32.5L115 19.5Z" stroke-width="1.7"/>
+                  <path d="M0 -9.75L7.5 0L0 9.75L-7.5 0Z" stroke-width="1.5"/>
+                  <path d="M0 9.75L0 35.1" stroke-width="1.65"/>
+                  <path d="M-10.5 27.3L-10.5 35.1L10.5 35.1L10.5 27.3" stroke-width="1.55"/>
+                  <path d="M-7.5 0L-27 0" stroke-width="1.65"/>
+                  <path d="M7.5 0L27 0" stroke-width="1.65"/>
+                  <path d="M21 -13.65L27 -13.65L27 13.65L21 13.65" stroke-width="1.55"/>
+                  <path d="M5 -97.5L5 -84.5L15 -84.5L15 -71.5L25 -71.5L25 -58.5L35 -58.5L35 -45.5L45 -45.5L45 -32.5L55 -32.5L55 -19.5L65 -19.5L65 -6.5L75 -6.5L75 6.5L65 6.5L65 19.5L55 19.5L55 32.5L45 32.5L45 45.5L35 45.5L35 58.5L25 58.5L25 71.5L15 71.5L15 84.5L5 84.5L5 97.5L-5 97.5L-5 84.5L-15 84.5L-15 71.5L-25 71.5L-25 58.5L-35 58.5L-35 45.5L-45 45.5L-45 32.5L-55 32.5L-55 19.5L-65 19.5L-65 6.5L-75 6.5L-75 -6.5L-65 -6.5L-65 -19.5L-55 -19.5L-55 -32.5L-45 -32.5L-45 -45.5L-35 -45.5L-35 -58.5L-25 -58.5L-25 -71.5L-15 -71.5L-15 -84.5L-5 -84.5L-5 -97.5Z" stroke-width="1.65"/>
+                  <path d="M240 -9.75L247.5 0L240 9.75L232.5 0Z" stroke-width="1.5"/>
+                  <path d="M240 9.75L240 35.1" stroke-width="1.65"/>
+                  <path d="M229.5 27.3L229.5 35.1L250.5 35.1L250.5 27.3" stroke-width="1.55"/>
+                  <path d="M232.5 0L213 0" stroke-width="1.65"/>
+                  <path d="M219 -13.65L213 -13.65L213 13.65L219 13.65" stroke-width="1.55"/>
+                  <path d="M247.5 0L267 0" stroke-width="1.65"/>
+                  <path d="M245 -97.5L245 -84.5L255 -84.5L255 -71.5L265 -71.5L265 -58.5L275 -58.5L275 -45.5L285 -45.5L285 -32.5L295 -32.5L295 -19.5L305 -19.5L305 -6.5L315 -6.5L315 6.5L305 6.5L305 19.5L295 19.5L295 32.5L285 32.5L285 45.5L275 45.5L275 58.5L265 58.5L265 71.5L255 71.5L255 84.5L245 84.5L245 97.5L235 97.5L235 84.5L225 84.5L225 71.5L215 71.5L215 58.5L205 58.5L205 45.5L195 45.5L195 32.5L185 32.5L185 19.5L175 19.5L175 6.5L165 6.5L165 -6.5L175 -6.5L175 -19.5L185 -19.5L185 -32.5L195 -32.5L195 -45.5L205 -45.5L205 -58.5L215 -58.5L215 -71.5L225 -71.5L225 -84.5L235 -84.5L235 -97.5Z" stroke-width="1.65"/>
+                  <path d="M0 302.25L7.5 312L0 321.75L-7.5 312Z" stroke-width="1.5"/>
+                  <path d="M0 302.25L0 276.9" stroke-width="1.65"/>
+                  <path d="M-10.5 284.7L-10.5 276.9L10.5 276.9L10.5 284.7" stroke-width="1.55"/>
+                  <path d="M-7.5 312L-27 312" stroke-width="1.65"/>
+                  <path d="M7.5 312L27 312" stroke-width="1.65"/>
+                  <path d="M21 298.35L27 298.35L27 325.65L21 325.65" stroke-width="1.55"/>
+                  <path d="M5 214.5L5 227.5L15 227.5L15 240.5L25 240.5L25 253.5L35 253.5L35 266.5L45 266.5L45 279.5L55 279.5L55 292.5L65 292.5L65 305.5L75 305.5L75 318.5L65 318.5L65 331.5L55 331.5L55 344.5L45 344.5L45 357.5L35 357.5L35 370.5L25 370.5L25 383.5L15 383.5L15 396.5L5 396.5L5 409.5L-5 409.5L-5 396.5L-15 396.5L-15 383.5L-25 383.5L-25 370.5L-35 370.5L-35 357.5L-45 357.5L-45 344.5L-55 344.5L-55 331.5L-65 331.5L-65 318.5L-75 318.5L-75 305.5L-65 305.5L-65 292.5L-55 292.5L-55 279.5L-45 279.5L-45 266.5L-35 266.5L-35 253.5L-25 253.5L-25 240.5L-15 240.5L-15 227.5L-5 227.5L-5 214.5Z" stroke-width="1.65"/>
+                  <path d="M240 302.25L247.5 312L240 321.75L232.5 312Z" stroke-width="1.5"/>
+                  <path d="M240 302.25L240 276.9" stroke-width="1.65"/>
+                  <path d="M229.5 284.7L229.5 276.9L250.5 276.9L250.5 284.7" stroke-width="1.55"/>
+                  <path d="M232.5 312L213 312" stroke-width="1.65"/>
+                  <path d="M219 298.35L213 298.35L213 325.65L219 325.65" stroke-width="1.55"/>
+                  <path d="M247.5 312L267 312" stroke-width="1.65"/>
+                  <path d="M245 214.5L245 227.5L255 227.5L255 240.5L265 240.5L265 253.5L275 253.5L275 266.5L285 266.5L285 279.5L295 279.5L295 292.5L305 292.5L305 305.5L315 305.5L315 318.5L305 318.5L305 331.5L295 331.5L295 344.5L285 344.5L285 357.5L275 357.5L275 370.5L265 370.5L265 383.5L255 383.5L255 396.5L245 396.5L245 409.5L235 409.5L235 396.5L225 396.5L225 383.5L215 383.5L215 370.5L205 370.5L205 357.5L195 357.5L195 344.5L185 344.5L185 331.5L175 331.5L175 318.5L165 318.5L165 305.5L175 305.5L175 292.5L185 292.5L185 279.5L195 279.5L195 266.5L205 266.5L205 253.5L215 253.5L215 240.5L225 240.5L225 227.5L235 227.5L235 214.5Z" stroke-width="1.65"/>
+                  <path d="M120 -11.7L129 0L120 11.7L111 0Z" stroke-width="1.45"/>
+                  <path d="M120 -4.55L123.5 0L120 4.55L116.5 0Z" fill="#b07b3e" stroke="none"/>
+                  <path d="M120 300.3L129 312L120 323.7L111 312Z" stroke-width="1.45"/>
+                  <path d="M120 307.45L123.5 312L120 316.55L116.5 312Z" fill="#b07b3e" stroke="none"/>
+                  <path d="M0 144.3L9 156L0 167.7L-9 156Z" stroke-width="1.45"/>
+                  <path d="M0 151.45L3.5 156L0 160.55L-3.5 156Z" fill="#b07b3e" stroke="none"/>
+                  <path d="M240 144.3L249 156L240 167.7L231 156Z" stroke-width="1.45"/>
+                  <path d="M240 151.45L243.5 156L240 160.55L236.5 156Z" fill="#b07b3e" stroke="none"/>
+                </g>
+              </g>
+          </g>
+        </defs>
+        <use href="#tn02-tile" x="0" y="0"/>
+        <use href="#tn02-tile" x="420" y="0"/>
+        <use href="#tn02-tile" x="840" y="0"/>
+        <use href="#tn02-tile" x="1260" y="0"/>
+        <use href="#tn02-tile" x="1680" y="0"/>
+        <use href="#tn02-tile" x="0" y="546"/>
+        <use href="#tn02-tile" x="420" y="546"/>
+        <use href="#tn02-tile" x="840" y="546"/>
+        <use href="#tn02-tile" x="1260" y="546"/>
+        <use href="#tn02-tile" x="1680" y="546"/>
+        <use href="#tn02-tile" x="0" y="1092"/>
+        <use href="#tn02-tile" x="420" y="1092"/>
+        <use href="#tn02-tile" x="840" y="1092"/>
+        <use href="#tn02-tile" x="1260" y="1092"/>
+        <use href="#tn02-tile" x="1680" y="1092"/>
+        <use href="#tn02-tile" x="0" y="1638"/>
+        <use href="#tn02-tile" x="420" y="1638"/>
+        <use href="#tn02-tile" x="840" y="1638"/>
+        <use href="#tn02-tile" x="1260" y="1638"/>
+        <use href="#tn02-tile" x="1680" y="1638"/>
+        <use href="#tn02-tile" x="0" y="2184"/>
+        <use href="#tn02-tile" x="420" y="2184"/>
+        <use href="#tn02-tile" x="840" y="2184"/>
+        <use href="#tn02-tile" x="1260" y="2184"/>
+        <use href="#tn02-tile" x="1680" y="2184"/>
+        <use href="#tn02-tile" x="0" y="2730"/>
+        <use href="#tn02-tile" x="420" y="2730"/>
+        <use href="#tn02-tile" x="840" y="2730"/>
+        <use href="#tn02-tile" x="1260" y="2730"/>
+        <use href="#tn02-tile" x="1680" y="2730"/>
+      </svg>
+
+      <!-- ============ ĐẦU TRANG ============ -->
+      <header class="page-header">
+        <img class="brand-logo" src="assets/logo-nang-cafe.jpg" width="596" height="321" alt="Logo Nâng Cafe">
+        <div class="header-meta">
+          <span class="header-kicker">CHUYÊN CÀ PHÊ · GIÁ NGHÌN ĐỒNG</span>
+          <span class="header-sub">ĐÁ / NÓNG CÙNG GIÁ</span>
+        </div>
+      </header>
+
+      <!-- ============ NỘI DUNG CHÍNH ============ -->
+      <div class="page-main">
+
+        <!-- 01 · CÀ PHÊ ROBUSTA GIA LAI (7 MÓN) -->
+        <section class="coffee-group" aria-labelledby="group-01-title">
+          <div class="group-header">
+            <span class="cat-badge" aria-hidden="true">01</span>
+            <div class="cat-heading">
+              <div class="cat-title-row">
+                <h2 class="cat-title" id="group-01-title">CÀ PHÊ ROBUSTA GIA LAI</h2>
+                <span class="cat-rule" aria-hidden="true"></span>
+              </div>
+              <p class="cat-sub">Đậm vị truyền thống · rang vừa giữ hậu ngọt</p>
+            </div>
+          </div>
+
+          <div class="product-rows">
+            <!-- Hàng 1: 4 món -->
+            <div class="products-grid" style="--shot: 292px; --name-lines: 1;">
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/ca-phe-den.png" alt="Cà phê đen" width="756" height="903" style="height: 199px;">
+                </div>
+                <span class="product-name">Cà phê đen</span>
+                <span class="product-en" lang="en">Black Coffee</span>
+                <span class="product-price">25</span>
+              </article>
+
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/ca-phe-nau.png" alt="Cà phê nâu" width="783" height="906" style="height: 200px;">
+                </div>
+                <span class="product-name">Cà phê nâu</span>
+                <span class="product-en" lang="en">Milk Coffee</span>
+                <span class="product-price">30</span>
+              </article>
+
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/bac-siu.png" alt="Bạc sỉu" width="672" height="1152" style="height: 281px;">
+                </div>
+                <span class="product-name">Bạc sỉu</span>
+                <span class="product-en" lang="en">Bac Xiu</span>
+                <span class="product-price">35</span>
+              </article>
+
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/ca-phe-muoi.png" alt="Cà phê muối" width="668" height="1124" style="height: 278px;">
+                </div>
+                <span class="product-name">Cà phê muối</span>
+                <span class="product-en" lang="en">Salted Coffee</span>
+                <span class="product-price">35</span>
+              </article>
+            </div>
+
+            <!-- Hàng 2: 3 món + ô ghi chú pha chế -->
+            <div class="products-grid" style="--shot: 370px; --name-lines: 1;">
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/ca-phe-hanh-nhan.png" alt="Cà phê hạnh nhân" width="759" height="1026" style="height: 250px;">
+                </div>
+                <span class="product-name">Cà phê hạnh nhân</span>
+                <span class="product-en" lang="en">Almond Coffee</span>
+                <span class="product-price">40</span>
+              </article>
+
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/ca-phe-thach-den.png" alt="Cà phê thạch đen" width="703" height="1265" style="height: 335px;">
+                </div>
+                <span class="product-name">Cà phê thạch đen</span>
+                <span class="product-en" lang="en">Grass Jelly Coffee</span>
+                <span class="product-price">45</span>
+              </article>
+
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/ca-phe-cot-dua.png" alt="Cà phê cốt dừa" width="682" height="1364" style="height: 366px;">
+                </div>
+                <span class="product-name">Cà phê cốt dừa</span>
+                <span class="product-en" lang="en">Coconut Coffee</span>
+                <span class="product-price">45</span>
+              </article>
+
+              <aside class="brew-card" aria-label="Ghi chú hạt cà phê Robusta Gia Lai">
+                <div class="brew-card-inner">
+                  <div class="brew-kicker">
+                    <span class="brew-dot" aria-hidden="true"></span>
+                    <span>Ghi chú pha chế</span>
+                  </div>
+                  <h3 class="brew-title">Robusta Gia Lai</h3>
+                  <p class="brew-lead">Hạt rang vừa, chiết xuất chậm để giữ vị đậm đà và hậu ngọt êm dịu.</p>
+                  <div class="brew-specs">
+                    <div class="brew-spec-row">
+                      <span class="brew-spec-key">Sắc vị</span>
+                      <span class="brew-spec-val">Đậm vị · Hậu ngọt</span>
+                    </div>
+                    <div class="brew-spec-row">
+                      <span class="brew-spec-key">Cách pha</span>
+                      <span class="brew-spec-val">Chiết xuất mới mỗi ly</span>
+                    </div>
+                    <div class="brew-spec-row">
+                      <span class="brew-spec-key">Phục vụ</span>
+                      <span class="brew-spec-val">Đá / Nóng cùng giá</span>
+                    </div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <!-- PHÂN NHÓM -->
+        <div class="group-divider" aria-hidden="true">
+          <span class="group-divider-diamond"></span>
+        </div>
+
+        <!-- 02 · CÀ PHÊ ARABICA BLEND & COLD BREW (8 MÓN) -->
+        <section class="coffee-group" aria-labelledby="group-02-title">
+          <div class="group-header">
+            <span class="cat-badge" aria-hidden="true">02</span>
+            <div class="cat-heading">
+              <div class="cat-title-row">
+                <h2 class="cat-title" id="group-02-title">CÀ PHÊ ARABICA BLEND &amp; COLD BREW</h2>
+                <span class="cat-rule" aria-hidden="true"></span>
+              </div>
+              <p class="cat-sub">Hương thơm thanh · pha máy &amp; ủ lạnh thủ công</p>
+            </div>
+          </div>
+
+          <div class="product-rows">
+            <!-- Hàng 1: 4 món -->
+            <div class="products-grid" style="--shot: 344px; --name-lines: 1;">
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/espresso.png" alt="Espresso" width="824" height="783" style="height: 194px;">
+                </div>
+                <span class="product-name">Espresso</span>
+                <span class="product-en" lang="en">Espresso</span>
+                <span class="product-price">35</span>
+              </article>
+
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/latte-cappu.png" alt="Latte / Cappuccino" width="1017" height="832" style="height: 250px;">
+                </div>
+                <span class="product-name">Latte / Cappu</span>
+                <span class="product-en" lang="en">Latte / Cappuccino</span>
+                <span class="product-price">50</span>
+              </article>
+
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/mocha.png" alt="Mocha" width="1167" height="1108" style="height: 270px;">
+                </div>
+                <span class="product-name">Mocha</span>
+                <span class="product-en" lang="en">Mocha</span>
+                <span class="product-price">55</span>
+              </article>
+
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/americano.png" alt="Americano" width="748" height="1303" style="height: 336px;">
+                </div>
+                <span class="product-name">Americano</span>
+                <span class="product-en" lang="en">Americano</span>
+                <span class="product-price">35</span>
+              </article>
+            </div>
+
+            <!-- Hàng 2: 4 món (2 món nên thử gắn sao) -->
+            <div class="products-grid" style="--shot: 368px; --name-lines: 1;">
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/ame-cam.png" alt="Ame cam" width="711" height="1260" style="height: 336px;">
+                </div>
+                <span class="product-name">Ame cam</span>
+                <span class="product-en" lang="en">Orange Americano</span>
+                <span class="product-price">50</span>
+              </article>
+
+              <article class="product">
+                <div class="shot">
+                  <span class="starred">
+                    <img src="assets/coldbrew-chanh-vang.png" alt="Cold brew chanh vàng" width="709" height="1362" style="height: 355px;">
+                    <svg class="star-badge" style="--star-top: 2px; --star-right: -30px;" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                      <g transform="rotate(-2.5 60 60)">
+                        <path class="rim" d="M60.00 16.60L71.44 43.72L100.49 47.77L77.95 66.22L85.76 94.43L60.18 80.20L34.61 94.21L41.41 65.56L18.13 47.47L48.14 44.27Z"></path>
+                        <path class="body" d="M60.00 16.60L71.44 43.72L100.49 47.77L77.95 66.22L85.76 94.43L60.18 80.20L34.61 94.21L41.41 65.56L18.13 47.47L48.14 44.27Z"></path>
+                      </g>
+                    </svg>
+                  </span>
+                </div>
+                <span class="product-name">Cold Brew Chanh vàng</span>
+                <span class="product-en" lang="en">Lemon Cold Brew</span>
+                <span class="product-price">50</span>
+              </article>
+
+              <article class="product">
+                <div class="shot">
+                  <img src="assets/coldbrew-vai.png" alt="Cold brew vải / sấu" width="642" height="1204" style="height: 334px;">
+                </div>
+                <span class="product-name">Cold Brew Vải / Sấu</span>
+                <span class="product-en" lang="en">Lychee / Sau</span>
+                <span class="product-price">50</span>
+              </article>
+
+              <article class="product">
+                <div class="shot">
+                  <span class="starred">
+                    <img src="assets/coldbrew-quyt.png" alt="Cold brew quýt" width="792" height="1416" style="height: 335px;">
+                    <svg class="star-badge" style="--star-top: -16px; --star-right: -30px;" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                      <g transform="rotate(-2.5 60 60)">
+                        <path class="rim" d="M60.00 16.60L71.44 43.72L100.49 47.77L77.95 66.22L85.76 94.43L60.18 80.20L34.61 94.21L41.41 65.56L18.13 47.47L48.14 44.27Z"></path>
+                        <path class="body" d="M60.00 16.60L71.44 43.72L100.49 47.77L77.95 66.22L85.76 94.43L60.18 80.20L34.61 94.21L41.41 65.56L18.13 47.47L48.14 44.27Z"></path>
+                      </g>
+                    </svg>
+                  </span>
+                </div>
+                <span class="product-name">Cold Brew Quýt</span>
+                <span class="product-en" lang="en">Tangerine Cold Brew</span>
+                <span class="product-price">50</span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ============ CHÂN TRANG ============ -->
+      <footer class="page-footer">
+        <span>NÂNG CAFE · ★ MÓN NÊN THỬ</span>
+        <span class="footer-hours">MỞ CỬA 7:00 — 22:00</span>
+      </footer>
+
+    </div>
+  </div>
+</main>
+
+<script>
+/* Tự thu nhỏ bảng A4 cho vừa bề ngang khung nhìn, không đổi tỉ lệ nội bộ. */
+(function () {
+  var root = document.documentElement;
+  function fit() {
+    var pad = window.innerWidth <= 600 ? 24 : 48;
+    var avail = Math.max(240, window.innerWidth - pad);
+    root.style.setProperty('--fit', Math.min(1, avail / 2100));
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>

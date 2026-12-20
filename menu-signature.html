@@ -6,7 +6,7 @@
 <title>NÂNG CAFE — Signature Menu (A4 dọc)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bitter:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Bitter:wght@600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" rel="stylesheet">
 
 <style>
 /* OD-LAYOUT-PRIMITIVES v1 — structure only: display, flex/grid, overflow, wrapping, ratio, geometry.
@@ -73,15 +73,17 @@
 
 <style>
 /* ==========================================================
-   NÂNG CAFE — SIGNATURE MENU (ĐỘC LẬP)
+   NÂNG CAFE — SIGNATURE MENU (ĐỘC LẬP · BỐ CỤC A4 DỌC)
    Khổ in: A4 dọc 210 × 297 mm · quy ước 10px = 1mm → 2100 × 2970 px
 
-   Định hướng thị giác:
-   Đảo sắc độ so với menu cơ bản (index.html — nền giấy kem sáng):
-   dùng nền xanh teal đậm đặc trưng của Nâng (#0b3d44) làm mặt trang,
-   viền vàng đồng mảnh, điểm nhấn cam (#f2a05c) và 5 thẻ món giấy kem
-   sáng (#f6eddd) có độ tương phản cao, bố cục tạp chí 2 chương cân đối
-   (01 Hạt dẻ Cao Bằng — 2 món · 02 Mác kham rừng đá — 3 món).
+   Kiến trúc bố cục A4 — lưới 3 cột thống nhất (620px × 3, khe 36px):
+   - Toàn bộ 5 món Signature dùng chung 1 cỡ thẻ dọc (620px) và 1 cỡ ảnh
+     ly tràn lề trên (620 × 577px = 62 × 57,7mm) để đồ uống làm nhân vật
+     chính khi cầm thực đơn A4 trên bàn.
+   - Hai ảnh nguyên liệu Cao Bằng dùng chung đúng 1 cột (620 × 413px,
+     tỉ lệ gốc 3:2) theo nhịp chéo: Hạt dẻ ở cột 1 trên · Mác kham ở cột 3 dưới.
+   - Chương 01 (2 món): 1 hàng 3 cột [Nguyên liệu + lời dẫn | Món 1 | Món 2].
+   - Chương 02 (3 món): dải dẫn 2 cột + ảnh cột 3, phía dưới là hàng 3 thẻ món.
 
    Toàn bộ bảng màu, bộ chữ, thang cỡ chữ và nhịp khoảng cách tập trung
    trong :root để dễ chỉnh sửa sau này.
@@ -89,22 +91,22 @@
 
 :root {
   /* --- Bảng màu thương hiệu đảo sắc độ --- */
-  --teal-deep:   #0b3d44;                 /* nền mặt trang chủ đạo */
-  --teal-frame:  #083036;                 /* viền bóng nhẹ dưới thẻ */
-  --paper:       #f6eddd;                 /* nền thẻ món + chữ chính trên teal (≈ 10.7:1) */
+  --teal-deep:   #083036;                 /* nền mặt trang chủ đạo */
+  --teal-frame:  #052227;                 /* khung nền ảnh hero */
+  --paper:       #f5eae0;                 /* nền thẻ món (khớp nền ảnh studio) + chữ chính trên teal (≈ 10.4:1) */
   --paper-soft:  #e0d5c3;                 /* chữ đoạn dẫn trên teal (≈ 8.3:1) */
-  --gold:        #e5b978;                 /* vàng đồng sáng: nhãn, tiêu đề phụ trên teal (≈ 6.9:1) */
+  --gold:        #e5b978;                 /* vàng đồng sáng: nhãn, câu dẫn trên teal (≈ 6.9:1) */
   --gold-line:   rgba(229, 185, 120, .36);/* đường kẻ mảnh và khung viền trang */
-  --gold-soft:   rgba(229, 185, 120, .20);/* viền ảnh hero */
-  --orange:      #f2a05c;                 /* cam Nâng: chấm tròn số chương, vạch nhấn */
+  --gold-soft:   rgba(229, 185, 120, .24);/* viền ảnh hero */
+  --orange:      #f2a05c;                 /* cam Nâng: chấm tròn số chương, hình thoi phân chương */
 
-  /* --- Màu chữ trên thẻ giấy kem (#f6eddd) --- */
-  --card-ink:    #0b3d44;                 /* tên món (≈ 10.7:1) */
-  --card-body:   #243e43;                 /* câu chuyện ngắn (≈ 9.3:1) */
-  --card-muted:  #5a5347;                 /* tên tiếng Anh + nhãn vị (≈ 6.4:1) */
-  --card-price:  #944e18;                 /* giá đồng cháy (≈ 5.5:1) */
-  --card-rule:   rgba(11, 61, 68, .14);   /* kẻ mảnh chân thẻ */
-  --card-opt-bg:   rgba(148, 78, 24, .07);/* nền tùy chọn làm nóng */
+  /* --- Màu chữ trên thẻ giấy kem (#f5eae0) --- */
+  --card-ink:    #0b3d44;                 /* tên món (≈ 10.4:1) */
+  --card-muted:  #5a5347;                 /* tên tiếng Anh + nhãn vị (≈ 6.2:1) */
+  --card-price:  #665e52;                 /* giá trầm nhẹ, không hút mắt (≈ 5.3:1) */
+  --card-warm:   #944e18;                 /* biểu tượng làm nóng */
+  --card-rule:   rgba(11, 61, 68, .13);   /* kẻ mảnh phân tách vùng chữ */
+  --card-opt-bg:   rgba(148, 78, 24, .08);/* nền tùy chọn làm nóng */
   --card-opt-line: rgba(148, 78, 24, .24);/* viền mảnh tùy chọn làm nóng */
 
   /* --- Nền ngoài màn hình xem --- */
@@ -115,40 +117,34 @@
   --font-serif:   'Source Serif 4', Georgia, serif;
   --font-sans:    'Be Vietnam Pro', system-ui, sans-serif;
   --font-num:     'Bitter', Georgia, serif;
+  --font-price:   'Be Vietnam Pro', system-ui, sans-serif;
 
   /* --- Thang chữ A4 in (10px = 1mm; 1pt ≈ 3.53px) --- */
-  --fs-kicker:     28px;   /* nhãn in hoa (7.9pt) */
-  --fs-masthead:   74px;   /* tiêu đề lớn ĐẶC BIỆT CỦA NÂNG (21.0pt) */
-  --fs-mast-sub:   33px;   /* phụ đề đầu trang (9.4pt) */
-  --fs-num:        32px;   /* số chương trong chấm cam */
-  --fs-chapter:    72px;   /* tên chương nguyên liệu (20.4pt) */
-  --fs-poetic:     40px;   /* câu dẫn nghiêng (11.3pt) */
-  --fs-intro:      34px;   /* đoạn giới thiệu nguyên liệu (9.6pt) */
-  --fs-dish:       48px;   /* tên món tiếng Việt (13.6pt) */
-  --fs-dish-en:    31px;   /* tên tiếng Anh nghiêng (8.8pt) */
-  --fs-story:      32px;   /* chuyện ngắn trên thẻ (9.1pt) */
-  --fs-tag:        25px;   /* nhãn hương vị trên thẻ (7.1pt) */
-  --fs-price:      52px;   /* giá món (14.7pt) */
-  --fs-option:     27px;   /* tùy chọn làm nóng (7.7pt) */
-  --fs-opt-price:  31px;   /* phụ phí tùy chọn (8.8pt) */
-  --fs-footer:     28px;   /* chân trang (7.9pt) */
+  --fs-kicker:     30px;   /* nhãn in hoa đầu trang (8.5pt) */
+  --fs-masthead:   88px;   /* tiêu đề lớn ĐẶC BIỆT CỦA NÂNG (24.9pt) */
+  --fs-mast-sub:   38px;   /* phụ đề đầu trang (10.8pt) */
+  --fs-num:        34px;   /* số chương trong chấm cam (9.6pt) */
+  --fs-chapter:    80px;   /* tên chương nguyên liệu (22.7pt) */
+  --fs-poetic:     43px;   /* câu dẫn nghiêng (12.2pt) */
+  --fs-intro:      38px;   /* đoạn giới thiệu nguyên liệu (10.8pt) */
+  --fs-dish:       54px;   /* tên món tiếng Việt (15.3pt) */
+  --fs-dish-trio:  47px;   /* tên món hàng 3 cột (13.3pt) */
+  --fs-dish-en:    35px;   /* tên tiếng Anh nghiêng (9.9pt) */
+  --fs-price:      38px;   /* giá món nét mỏng, nhẹ mắt (10.8pt) */
+  --fs-option:     33px;   /* tùy chọn làm nóng (9.3pt) */
+  --fs-opt-price:  30px;   /* phụ phí tùy chọn (8.5pt) */
+  --fs-footer:     33px;   /* chân trang (9.3pt) */
 
-  /* --- Nhịp khoảng cách & hình học (bội số của 4 / 8) --- */
-  --pad-top:       80px;
-  --pad-x:         88px;
-  --pad-bottom:    72px;
+  /* --- Lưới & nhịp khoảng cách A4 (2100 - 2×84 = 1932 = 3×620 + 2×36) --- */
+  --pad-top:       78px;
+  --pad-x:         84px;
+  --pad-bottom:    68px;
   --frame-inset:   32px;
-  --logo-w:       236px;   /* tỉ lệ gốc 673:330 → cao 116px */
-  --num-size:      64px;
-  --hero-w:       860px;   /* tỉ lệ gốc 3:2 → cao 573px */
-  --hero-gap:      56px;
-  --chapter-gap:   44px;
-  --card-gap:      40px;
-  --card-pad:      26px;
+  --col-gap:       36px;
+  --logo-w:       256px;   /* tỉ lệ gốc 673:330 → cao 126px */
+  --num-size:      66px;
   --card-radius:   24px;
-  --shot-w:       404px;   /* tỉ lệ gốc 2320:2160 → cao 376px */
-  --shot-radius:   14px;
-  --art-opacity:   .14;
+  --art-opacity:   .07;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -164,6 +160,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--teal-deep);
 }
 
 /* ---------- Khung xem trên màn hình (tự co vừa mọi bề ngang, kể cả 375px) ---------- */
@@ -191,12 +192,12 @@ body {
   color: var(--paper);
   padding: var(--pad-top) var(--pad-x) var(--pad-bottom);
   display: grid;
-  grid-template-rows: auto 1fr auto 1fr auto;
+  grid-template-rows: auto 1fr auto 1.24fr auto;
   box-shadow: 0 32px 84px rgba(0, 0, 0, .48);
   overflow: clip;
 }
 
-/* Khung viền mảnh vàng đồng ôm trọn mặt giấy A4 — tạo cảm giác ấn phẩm đặc biệt */
+/* Khung viền mảnh vàng đồng ôm trọn mặt giấy A4 */
 .board::before {
   content: "";
   position: absolute;
@@ -204,6 +205,18 @@ body {
   border: 1.5px solid var(--gold-line);
   pointer-events: none;
   z-index: 3;
+}
+
+/* Họa tiết thổ cẩm Tày - Nùng (Hướng 03 — Hồi Văn Mặt Địu) in chìm vector toàn trang */
+.board-pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.12;
 }
 
 /* ---------- 1. Đầu trang (Masthead) ---------- */
@@ -214,7 +227,7 @@ body {
   align-items: center;
   justify-content: space-between;
   column-gap: 48px;
-  padding-bottom: 40px;
+  padding-bottom: 36px;
   border-bottom: 1.5px solid var(--gold-line);
 }
 
@@ -235,7 +248,7 @@ body {
 .masthead-copy {
   display: grid;
   justify-items: end;
-  row-gap: 10px;
+  row-gap: 8px;
   text-align: right;
 }
 
@@ -276,17 +289,17 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  row-gap: var(--chapter-gap);
-  padding-block: 28px;
+  padding-block: 36px;
 }
 
-.chapter-intro,
+.chapter-grid,
+.chapter-banner,
 .cards {
   position: relative;
   z-index: 2;
 }
 
-/* Nét vẽ thực vật in chìm ở góc ngoài chương, không chạm vào chữ hay thẻ */
+/* Nét vẽ thực vật in chìm ở góc ngoài chương */
 .chapter-art {
   position: absolute;
   z-index: 1;
@@ -298,39 +311,57 @@ body {
 }
 
 .chapter-art--hat-de {
-  top: -12px;
-  right: -128px;
-  width: 310px;
+  bottom: -10px;
+  left: -104px;
+  width: 280px;
 }
 
 .chapter-art--mac-kham {
-  top: -18px;
-  left: -136px;
-  width: 360px;
+  top: 10px;
+  left: 860px;
+  width: 340px;
 }
 
-/* Dải mở đầu chương: ảnh nguyên liệu 3:2 đứng cạnh lời kể (đảo vế giữa 01 và 02) */
-.chapter-intro {
+/* Chương 01: 1 hàng 3 cột bằng nhau [Cột nguyên liệu + lời dẫn | Thẻ 1 | Thẻ 2] */
+.chapter-grid {
   display: grid;
-  grid-template-columns: var(--hero-w) minmax(0, 1fr);
-  column-gap: var(--hero-gap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  align-items: stretch;
+}
+
+.chapter-feature {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  row-gap: 24px;
+}
+
+.chapter-feature .chapter-story {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding-right: 0;
+}
+
+/* Chương 02: dải dẫn 2 cột trái + ảnh nguyên liệu đúng 1 cột phải */
+.chapter--trio {
+  row-gap: 44px;
+}
+
+.chapter-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: var(--col-gap);
   align-items: center;
 }
 
-.chapter--reverse .chapter-intro {
-  grid-template-columns: minmax(0, 1fr) var(--hero-w);
+.chapter-banner .chapter-story {
+  padding-right: 40px;
 }
 
-.chapter--reverse .chapter-hero {
-  order: 2;
-}
-
-.chapter--reverse .chapter-story {
-  order: 1;
-}
-
+/* Ảnh nguyên liệu (đồng nhất đúng 1 cột = 620 × 413px ở cả hai chương) */
 .chapter-hero {
-  border-radius: 18px;
+  border-radius: 20px;
   overflow: hidden;
   border: 1.5px solid var(--gold-soft);
   background: var(--teal-frame);
@@ -343,16 +374,19 @@ body {
   aspect-ratio: 3 / 2;
 }
 
+/* Khối tiêu đề & lời dẫn chương — thống nhất kết cấu ở cả 01 và 02 */
 .chapter-story {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  width: 100%;
 }
 
-.chapter-eyebrow {
+.chapter-index {
   display: flex;
   align-items: center;
   column-gap: 20px;
+  width: 100%;
 }
 
 .chapter-num {
@@ -364,30 +398,25 @@ body {
   border-radius: 50%;
   background: var(--orange);
   color: var(--teal-deep);
-  font-family: var(--font-sans);
+  font-family: var(--font-num);
   font-size: var(--fs-num);
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
-.chapter-kicker {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: var(--fs-kicker);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--gold);
+.chapter-rule {
+  flex: 1 1 auto;
+  height: 1.5px;
+  background: var(--gold-line);
 }
 
 .chapter-name {
-  margin-top: 20px;
+  margin-top: 18px;
   font-family: var(--font-display);
   font-size: var(--fs-chapter);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: 0.015em;
   color: var(--paper);
 }
@@ -398,56 +427,42 @@ body {
   font-style: italic;
   font-weight: 400;
   font-size: var(--fs-poetic);
-  line-height: 1.3;
+  line-height: 1.28;
+  text-wrap: balance;
   color: var(--gold);
 }
 
 .chapter-desc {
-  margin-top: 16px;
-  max-width: 1088px;
+  margin-top: 10px;
   font-family: var(--font-sans);
   font-size: var(--fs-intro);
   font-weight: 400;
-  line-height: 1.52;
+  line-height: 1.42;
+  text-wrap: balance;
   color: var(--paper-soft);
 }
 
-/* ---------- 3. Thẻ món nổi bật (giấy kem sáng trên nền teal đậm) ---------- */
+/* ---------- 3. Thẻ món dọc đồng nhất 3 cột (ảnh lớn trên · chữ dưới) ---------- */
 .cards {
-  --od-cols: 2;
-  --od-gap: var(--card-gap);
-}
-
-/* Chương ba món: giữ nguyên cấu tạo thẻ, chỉ thu ô ảnh và cỡ tên món
-   cho vừa cột hẹp hơn; tên món luôn chừa sẵn 2 dòng để cả hàng thẳng nhịp. */
-.cards--trio {
   --od-cols: 3;
-  --shot-w: 260px;
-  --fs-dish: 40px;
-  --fs-dish-en: 28px;
-}
-
-.cards--trio .dish-name {
-  min-height: calc(2 * 1.14em);
+  --od-gap: var(--col-gap);
 }
 
 .card {
-  display: grid;
-  grid-template-columns: var(--shot-w) minmax(0, 1fr);
-  column-gap: 28px;
-  align-items: stretch;
+  display: flex;
+  flex-direction: column;
   background: var(--paper);
   color: var(--card-ink);
   border-radius: var(--card-radius);
-  padding: var(--card-pad);
-  box-shadow: 0 16px 36px rgba(4, 24, 28, .34);
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(4, 24, 28, .36);
 }
 
 .card-media {
-  align-self: center;
-  border-radius: var(--shot-radius);
-  overflow: hidden;
+  flex: none;
   background: var(--paper);
+  overflow: hidden;
+  border-bottom: 1px solid var(--card-rule);
 }
 
 .card-media img {
@@ -457,11 +472,23 @@ body {
   aspect-ratio: 2320 / 2160;
 }
 
+/* Cân tỉ lệ ly Nước ép mác kham khớp chiều cao & đường chân ly với 2 món cùng hàng */
+.card-media--juice {
+  background: #f5eae1;
+}
+
+.card-media--juice img {
+  transform: scale(0.89) translateY(0.5%);
+}
+
 .card-body {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  row-gap: 26px;
   min-width: 0;
-  padding-block: 8px 4px;
+  padding: 26px 28px 28px;
 }
 
 .dish-name {
@@ -475,66 +502,22 @@ body {
 
 .dish-en {
   display: block;
-  margin-top: 8px;
+  margin-top: 6px;
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 500;
   font-size: var(--fs-dish-en);
-  line-height: 1.28;
-  color: var(--card-muted);
-}
-
-.dish-accent {
-  width: 56px;
-  height: 3.5px;
-  border-radius: 2px;
-  background: var(--orange);
-  margin: 16px 0 14px;
-}
-
-.dish-story {
-  font-family: var(--font-sans);
-  font-size: var(--fs-story);
-  font-weight: 400;
-  line-height: 1.48;
-  color: var(--card-body);
-  margin-bottom: 16px;
-}
-
-.dish-footer {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--card-rule);
-  display: flex;
-  flex-direction: column;
-  row-gap: 12px;
-}
-
-.dish-price-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  column-gap: 14px;
-}
-
-.dish-tag {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: var(--fs-tag);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: 1.25;
   color: var(--card-muted);
 }
 
 .dish-price {
   flex: none;
-  font-family: var(--font-num);
+  font-family: var(--font-price);
   font-size: var(--fs-price);
-  font-weight: 700;
+  font-weight: 300;
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
   color: var(--card-price);
 }
@@ -544,8 +527,8 @@ body {
   align-items: center;
   justify-content: space-between;
   column-gap: 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
+  padding: 13px 16px;
+  border-radius: 12px;
   background: var(--card-opt-bg);
   border: 1px solid var(--card-opt-line);
 }
@@ -553,7 +536,7 @@ body {
 .dish-option-label {
   display: inline-flex;
   align-items: center;
-  column-gap: 8px;
+  column-gap: 10px;
   font-family: var(--font-sans);
   font-size: var(--fs-option);
   font-weight: 600;
@@ -562,8 +545,8 @@ body {
 }
 
 .od-icon--warm {
-  --od-icon-size: 26px;
-  color: var(--card-price);
+  --od-icon-size: 30px;
+  color: var(--card-warm);
 }
 
 .dish-option-en {
@@ -575,12 +558,33 @@ body {
 
 .dish-option-price {
   flex: none;
-  font-family: var(--font-num);
+  font-family: var(--font-price);
   font-size: var(--fs-opt-price);
-  font-weight: 700;
+  font-weight: 300;
   line-height: 1;
+  letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
   color: var(--card-price);
+}
+
+/* Chương 02: gọn 1 hàng thông tin (tên + tiếng Anh bên trái · giá bên phải) */
+.card--compact .card-body {
+  padding: 22px 28px 26px;
+}
+
+.dish-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+
+.dish-titles {
+  min-width: 0;
+}
+
+.card--compact .dish-name {
+  font-size: var(--fs-dish-trio);
 }
 
 /* ---------- 4. Đường phân chương mảnh ---------- */
@@ -590,7 +594,7 @@ body {
   display: flex;
   align-items: center;
   column-gap: 24px;
-  margin-block: 8px;
+  margin-block: 4px;
 }
 
 .chapter-divider::before,
@@ -618,7 +622,7 @@ body {
   align-items: center;
   justify-content: space-between;
   column-gap: 32px;
-  padding-top: 32px;
+  padding-top: 30px;
   border-top: 1.5px solid var(--gold-line);
 }
 
@@ -664,8 +668,8 @@ body {
 }
 
 @media print {
-  body {
-    background: #fff;
+  html, body {
+    background: var(--teal-deep);
   }
   .stage {
     display: block;
@@ -690,6 +694,197 @@ body {
 <main class="stage">
   <div class="board-scaler">
     <div class="board">
+      <svg class="board-pattern" viewBox="0 0 2100 2970" width="2100" height="2970" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <clipPath id="tn03-clip"><rect width="320" height="320"/></clipPath>
+          <g id="tn03-tile" transform="scale(1.640625)">
+          <g clip-path="url(#tn03-clip)">
+              <g id="layer-secondary" data-role="secondary" stroke="#e5b978" opacity="0.5" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="4">
+                <path d="M160 0L320 160L160 320L0 160Z" stroke-width="1.15"/>
+                <path d="M160 149.5L170.5 160L160 170.5L149.5 160Z" stroke-width="1.1"/>
+                <path d="M176.26 176.26L208.08 208.08" stroke-width="1.2"/>
+                <path d="M186.52 181.57L202.07 177.32L205.61 184.4L193.94 188.28Z" stroke-width="1.15"/>
+                <path d="M181.57 186.52L177.32 202.07L184.4 205.61L188.28 193.94Z" stroke-width="1.15"/>
+                <path d="M143.74 176.26L111.92 208.08" stroke-width="1.2"/>
+                <path d="M138.43 186.52L142.68 202.07L135.6 205.61L131.72 193.94Z" stroke-width="1.15"/>
+                <path d="M133.48 181.57L117.93 177.32L114.39 184.4L126.06 188.28Z" stroke-width="1.15"/>
+                <path d="M143.74 143.74L111.92 111.92" stroke-width="1.2"/>
+                <path d="M133.48 138.43L117.93 142.68L114.39 135.6L126.06 131.72Z" stroke-width="1.15"/>
+                <path d="M138.43 133.48L142.68 117.93L135.6 114.39L131.72 126.06Z" stroke-width="1.15"/>
+                <path d="M176.26 143.74L208.08 111.92" stroke-width="1.2"/>
+                <path d="M181.57 133.48L177.32 117.93L184.4 114.39L188.28 126.06Z" stroke-width="1.15"/>
+                <path d="M186.52 138.43L202.07 142.68L205.61 135.6L193.94 131.72Z" stroke-width="1.15"/>
+                <path d="M160 73.8L164.2 78L160 82.2L155.8 78Z" stroke-width="1"/>
+                <path d="M242 155.8L246.2 160L242 164.2L237.8 160Z" stroke-width="1"/>
+                <path d="M160 237.8L164.2 242L160 246.2L155.8 242Z" stroke-width="1"/>
+                <path d="M78 155.8L82.2 160L78 164.2L73.8 160Z" stroke-width="1"/>
+                <path d="M0 -144.25L144.25 0L0 144.25L-144.25 0Z" stroke-width="1.15"/>
+                <path d="M0 -118.79L118.79 0L0 118.79L-118.79 0Z" stroke-width="1.1"/>
+                <path d="M123.04 14.85L116.67 21.21L110.31 14.85L116.67 8.49Z" stroke-width="1.1"/>
+                <path d="M106.07 31.82L99.7 38.18L93.34 31.82L99.7 25.46Z" stroke-width="1.1"/>
+                <path d="M89.1 48.79L82.73 55.15L76.37 48.79L82.73 42.43Z" stroke-width="1.1"/>
+                <path d="M72.12 65.76L65.76 72.12L59.4 65.76L65.76 59.4Z" stroke-width="1.1"/>
+                <path d="M55.15 82.73L48.79 89.1L42.43 82.73L48.79 76.37Z" stroke-width="1.1"/>
+                <path d="M38.18 99.7L31.82 106.07L25.46 99.7L31.82 93.34Z" stroke-width="1.1"/>
+                <path d="M21.21 116.67L14.85 123.04L8.49 116.67L14.85 110.31Z" stroke-width="1.1"/>
+                <path d="M131.52 -7.07L138.59 0L131.52 7.07L124.45 0Z" stroke-width="1.15"/>
+                <path d="M131.52 -2.83L134.35 0L131.52 2.83L128.69 0Z" fill="#e5b978" stroke="none"/>
+                <path d="M0 124.45L7.07 131.52L0 138.59L-7.07 131.52Z" stroke-width="1.15"/>
+                <path d="M0 128.69L2.83 131.52L0 134.35L-2.83 131.52Z" fill="#e5b978" stroke="none"/>
+                <path d="M38 -11.5L31 -11.5L31 11.5L38 11.5" stroke-width="1.15"/>
+                <path d="M68 0L75 5.5L82 0L75 -5.5Z" stroke-width="1.15"/>
+                <path d="M11.5 38L11.5 31L-11.5 31L-11.5 38" stroke-width="1.15"/>
+                <path d="M0 68L-5.5 75L0 82L5.5 75Z" stroke-width="1.15"/>
+                <path d="M39.6 35.36L47.16 33.73L48.79 26.16L41.22 27.79Z" stroke-width="1.1"/>
+                <path d="M39.6 39.6L41.22 47.16L48.79 48.79L47.16 41.22Z" stroke-width="1.1"/>
+                <path d="M35.36 39.6L27.79 41.22L26.16 48.79L33.73 47.16Z" stroke-width="1.1"/>
+                <path d="M35.36 35.36L33.73 27.79L26.16 26.16L27.79 33.73Z" stroke-width="1.1"/>
+                <path d="M37.48 34.48L40.48 37.48L37.48 40.48L34.48 37.48Z" fill="#e5b978" stroke="none"/>
+                <path d="M0 175.75L144.25 320L0 464.25L-144.25 320Z" stroke-width="1.15"/>
+                <path d="M0 201.21L118.79 320L0 438.79L-118.79 320Z" stroke-width="1.1"/>
+                <path d="M14.85 196.96L21.21 203.33L14.85 209.69L8.49 203.33Z" stroke-width="1.1"/>
+                <path d="M31.82 213.93L38.18 220.3L31.82 226.66L25.46 220.3Z" stroke-width="1.1"/>
+                <path d="M48.79 230.9L55.15 237.27L48.79 243.63L42.43 237.27Z" stroke-width="1.1"/>
+                <path d="M65.76 247.88L72.12 254.24L65.76 260.6L59.4 254.24Z" stroke-width="1.1"/>
+                <path d="M82.73 264.85L89.1 271.21L82.73 277.57L76.37 271.21Z" stroke-width="1.1"/>
+                <path d="M99.7 281.82L106.07 288.18L99.7 294.54L93.34 288.18Z" stroke-width="1.1"/>
+                <path d="M116.67 298.79L123.04 305.15L116.67 311.51L110.31 305.15Z" stroke-width="1.1"/>
+                <path d="M0 181.41L7.07 188.48L0 195.55L-7.07 188.48Z" stroke-width="1.15"/>
+                <path d="M0 185.65L2.83 188.48L0 191.31L-2.83 188.48Z" fill="#e5b978" stroke="none"/>
+                <path d="M131.52 312.93L138.59 320L131.52 327.07L124.45 320Z" stroke-width="1.15"/>
+                <path d="M131.52 317.17L134.35 320L131.52 322.83L128.69 320Z" fill="#e5b978" stroke="none"/>
+                <path d="M-11.5 282L-11.5 289L11.5 289L11.5 282" stroke-width="1.15"/>
+                <path d="M0 252L5.5 245L0 238L-5.5 245Z" stroke-width="1.15"/>
+                <path d="M38 308.5L31 308.5L31 331.5L38 331.5" stroke-width="1.15"/>
+                <path d="M68 320L75 325.5L82 320L75 314.5Z" stroke-width="1.15"/>
+                <path d="M39.6 280.4L47.16 278.78L48.79 271.21L41.22 272.84Z" stroke-width="1.1"/>
+                <path d="M39.6 284.64L41.22 292.21L48.79 293.84L47.16 286.27Z" stroke-width="1.1"/>
+                <path d="M35.36 284.64L27.79 286.27L26.16 293.84L33.73 292.21Z" stroke-width="1.1"/>
+                <path d="M35.36 280.4L33.73 272.84L26.16 271.21L27.79 278.78Z" stroke-width="1.1"/>
+                <path d="M37.48 279.52L40.48 282.52L37.48 285.52L34.48 282.52Z" fill="#e5b978" stroke="none"/>
+                <path d="M320 -144.25L464.25 0L320 144.25L175.75 0Z" stroke-width="1.15"/>
+                <path d="M320 -118.79L438.79 0L320 118.79L201.21 0Z" stroke-width="1.1"/>
+                <path d="M305.15 123.04L298.79 116.67L305.15 110.31L311.51 116.67Z" stroke-width="1.1"/>
+                <path d="M288.18 106.07L281.82 99.7L288.18 93.34L294.54 99.7Z" stroke-width="1.1"/>
+                <path d="M271.21 89.1L264.85 82.73L271.21 76.37L277.57 82.73Z" stroke-width="1.1"/>
+                <path d="M254.24 72.12L247.88 65.76L254.24 59.4L260.6 65.76Z" stroke-width="1.1"/>
+                <path d="M237.27 55.15L230.9 48.79L237.27 42.43L243.63 48.79Z" stroke-width="1.1"/>
+                <path d="M220.3 38.18L213.93 31.82L220.3 25.46L226.66 31.82Z" stroke-width="1.1"/>
+                <path d="M203.33 21.21L196.96 14.85L203.33 8.49L209.69 14.85Z" stroke-width="1.1"/>
+                <path d="M188.48 -7.07L195.55 0L188.48 7.07L181.41 0Z" stroke-width="1.15"/>
+                <path d="M188.48 -2.83L191.31 0L188.48 2.83L185.65 0Z" fill="#e5b978" stroke="none"/>
+                <path d="M320 124.45L327.07 131.52L320 138.59L312.93 131.52Z" stroke-width="1.15"/>
+                <path d="M320 128.69L322.83 131.52L320 134.35L317.17 131.52Z" fill="#e5b978" stroke="none"/>
+                <path d="M331.5 38L331.5 31L308.5 31L308.5 38" stroke-width="1.15"/>
+                <path d="M320 68L314.5 75L320 82L325.5 75Z" stroke-width="1.15"/>
+                <path d="M282 11.5L289 11.5L289 -11.5L282 -11.5" stroke-width="1.15"/>
+                <path d="M252 0L245 -5.5L238 0L245 5.5Z" stroke-width="1.15"/>
+                <path d="M284.64 35.36L292.21 33.73L293.84 26.16L286.27 27.79Z" stroke-width="1.1"/>
+                <path d="M284.64 39.6L286.27 47.16L293.84 48.79L292.21 41.22Z" stroke-width="1.1"/>
+                <path d="M280.4 39.6L272.84 41.22L271.21 48.79L278.78 47.16Z" stroke-width="1.1"/>
+                <path d="M280.4 35.36L278.78 27.79L271.21 26.16L272.84 33.73Z" stroke-width="1.1"/>
+                <path d="M282.52 34.48L285.52 37.48L282.52 40.48L279.52 37.48Z" fill="#e5b978" stroke="none"/>
+                <path d="M320 175.75L464.25 320L320 464.25L175.75 320Z" stroke-width="1.15"/>
+                <path d="M320 201.21L438.79 320L320 438.79L201.21 320Z" stroke-width="1.1"/>
+                <path d="M196.96 305.15L203.33 298.79L209.69 305.15L203.33 311.51Z" stroke-width="1.1"/>
+                <path d="M213.93 288.18L220.3 281.82L226.66 288.18L220.3 294.54Z" stroke-width="1.1"/>
+                <path d="M230.9 271.21L237.27 264.85L243.63 271.21L237.27 277.57Z" stroke-width="1.1"/>
+                <path d="M247.88 254.24L254.24 247.88L260.6 254.24L254.24 260.6Z" stroke-width="1.1"/>
+                <path d="M264.85 237.27L271.21 230.9L277.57 237.27L271.21 243.63Z" stroke-width="1.1"/>
+                <path d="M281.82 220.3L288.18 213.93L294.54 220.3L288.18 226.66Z" stroke-width="1.1"/>
+                <path d="M298.79 203.33L305.15 196.96L311.51 203.33L305.15 209.69Z" stroke-width="1.1"/>
+                <path d="M320 181.41L327.07 188.48L320 195.55L312.93 188.48Z" stroke-width="1.15"/>
+                <path d="M320 185.65L322.83 188.48L320 191.31L317.17 188.48Z" fill="#e5b978" stroke="none"/>
+                <path d="M188.48 312.93L195.55 320L188.48 327.07L181.41 320Z" stroke-width="1.15"/>
+                <path d="M188.48 317.17L191.31 320L188.48 322.83L185.65 320Z" fill="#e5b978" stroke="none"/>
+                <path d="M308.5 282L308.5 289L331.5 289L331.5 282" stroke-width="1.15"/>
+                <path d="M320 252L325.5 245L320 238L314.5 245Z" stroke-width="1.15"/>
+                <path d="M282 331.5L289 331.5L289 308.5L282 308.5" stroke-width="1.15"/>
+                <path d="M252 320L245 314.5L238 320L245 325.5Z" stroke-width="1.15"/>
+                <path d="M284.64 280.4L292.21 278.78L293.84 271.21L286.27 272.84Z" stroke-width="1.1"/>
+                <path d="M284.64 284.64L286.27 292.21L293.84 293.84L292.21 286.27Z" stroke-width="1.1"/>
+                <path d="M280.4 284.64L272.84 286.27L271.21 293.84L278.78 292.21Z" stroke-width="1.1"/>
+                <path d="M280.4 280.4L278.78 272.84L271.21 271.21L272.84 278.78Z" stroke-width="1.1"/>
+                <path d="M282.52 279.52L285.52 282.52L282.52 285.52L279.52 282.52Z" fill="#e5b978" stroke="none"/>
+              </g>
+              <g id="layer-primary" data-role="primary" stroke="#e5b978" opacity="1" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="4">
+                <path d="M160 11.51L308.49 160L160 308.49L11.51 160Z" stroke-width="1.55"/>
+                <path d="M160 42.62L277.38 160L160 277.38L42.62 160Z" stroke-width="1.55"/>
+                <path d="M164.24 31.31L168.84 26.71L180.51 38.38L175.91 42.97L170.08 37.14L165.48 41.74L175.2 51.46L179.8 46.86L184.4 42.27L196.06 53.93L191.47 58.53L185.63 52.7L181.04 57.29L190.76 67.02L195.36 62.42L199.95 57.82L211.62 69.49L207.02 74.09L201.19 68.25L196.59 72.85L206.32 82.57L210.91 77.98L215.51 73.38L227.18 85.05L222.58 89.64L216.75 83.81L212.15 88.41L221.87 98.13L226.47 93.53L231.06 88.94L242.73 100.6L238.14 105.2L232.3 99.37L227.71 103.96L237.43 113.68L242.02 109.09L246.62 104.49L258.29 116.16L253.69 120.76L247.86 114.92L243.26 119.52L252.98 129.24L257.58 124.64L262.18 120.05L273.84 131.72L269.25 136.31L263.41 130.48L258.82 135.07L268.54 144.8L273.14 140.2L277.73 135.6L289.4 147.27L284.8 151.87L278.97 146.03L274.37 150.63L284.1 160.35L288.69 155.76" stroke-width="1.45"/>
+                <path d="M288.69 164.24L293.29 168.84L281.62 180.51L277.03 175.91L282.86 170.08L278.26 165.48L268.54 175.2L273.14 179.8L277.73 184.4L266.07 196.06L261.47 191.47L267.3 185.63L262.71 181.04L252.98 190.76L257.58 195.36L262.18 199.95L250.51 211.62L245.91 207.02L251.75 201.19L247.15 196.59L237.43 206.32L242.02 210.91L246.62 215.51L234.95 227.18L230.36 222.58L236.19 216.75L231.59 212.15L221.87 221.87L226.47 226.47L231.06 231.06L219.4 242.73L214.8 238.14L220.63 232.3L216.04 227.71L206.32 237.43L210.91 242.02L215.51 246.62L203.84 258.29L199.24 253.69L205.08 247.86L200.48 243.26L190.76 252.98L195.36 257.58L199.95 262.18L188.28 273.84L183.69 269.25L189.52 263.41L184.93 258.82L175.2 268.54L179.8 273.14L184.4 277.73L172.73 289.4L168.13 284.8L173.97 278.97L169.37 274.37L159.65 284.1L164.24 288.69" stroke-width="1.45"/>
+                <path d="M155.76 288.69L151.16 293.29L139.49 281.62L144.09 277.03L149.92 282.86L154.52 278.26L144.8 268.54L140.2 273.14L135.6 277.73L123.94 266.07L128.53 261.47L134.37 267.3L138.96 262.71L129.24 252.98L124.64 257.58L120.05 262.18L108.38 250.51L112.98 245.91L118.81 251.75L123.41 247.15L113.68 237.43L109.09 242.02L104.49 246.62L92.82 234.95L97.42 230.36L103.25 236.19L107.85 231.59L98.13 221.87L93.53 226.47L88.94 231.06L77.27 219.4L81.86 214.8L87.7 220.63L92.29 216.04L82.57 206.32L77.98 210.91L73.38 215.51L61.71 203.84L66.31 199.24L72.14 205.08L76.74 200.48L67.02 190.76L62.42 195.36L57.82 199.95L46.16 188.28L50.75 183.69L56.59 189.52L61.18 184.93L51.46 175.2L46.86 179.8L42.27 184.4L30.6 172.73L35.2 168.13L41.03 173.97L45.63 169.37L35.9 159.65L31.31 164.24" stroke-width="1.45"/>
+                <path d="M31.31 155.76L26.71 151.16L38.38 139.49L42.97 144.09L37.14 149.92L41.74 154.52L51.46 144.8L46.86 140.2L42.27 135.6L53.93 123.94L58.53 128.53L52.7 134.37L57.29 138.96L67.02 129.24L62.42 124.64L57.82 120.05L69.49 108.38L74.09 112.98L68.25 118.81L72.85 123.41L82.57 113.68L77.98 109.09L73.38 104.49L85.05 92.82L89.64 97.42L83.81 103.25L88.41 107.85L98.13 98.13L93.53 93.53L88.94 88.94L100.6 77.27L105.2 81.86L99.37 87.7L103.96 92.29L113.68 82.57L109.09 77.98L104.49 73.38L116.16 61.71L120.76 66.31L114.92 72.14L119.52 76.74L129.24 67.02L124.64 62.42L120.05 57.82L131.72 46.16L136.31 50.75L130.48 56.59L135.07 61.18L144.8 51.46L140.2 46.86L135.6 42.27L147.27 30.6L151.87 35.2L146.03 41.03L150.63 45.63L160.35 35.9L155.76 31.31" stroke-width="1.45"/>
+                <path d="M160 18.58L168.49 27.06L160 35.55L151.51 27.06Z" stroke-width="1.45"/>
+                <path d="M160 23.81L163.25 27.06L160 30.32L156.75 27.06Z" fill="#e5b978" stroke="none"/>
+                <path d="M27.06 151.51L35.55 160L27.06 168.49L18.58 160Z" stroke-width="1.45"/>
+                <path d="M27.06 156.75L30.32 160L27.06 163.25L23.81 160Z" fill="#e5b978" stroke="none"/>
+                <path d="M292.94 151.51L301.42 160L292.94 168.49L284.45 160Z" stroke-width="1.45"/>
+                <path d="M292.94 156.75L296.19 160L292.94 163.25L289.68 160Z" fill="#e5b978" stroke="none"/>
+                <path d="M160 284.45L168.49 292.94L160 301.42L151.51 292.94Z" stroke-width="1.45"/>
+                <path d="M160 289.68L163.25 292.94L160 296.19L156.75 292.94Z" fill="#e5b978" stroke="none"/>
+                <path d="M195 160L174.78 166.12L184.75 184.75L166.12 174.78L160 195L153.88 174.78L135.25 184.75L145.22 166.12L125 160L145.22 153.88L135.25 135.25L153.88 145.22L160 125L166.12 145.22L184.75 135.25L174.78 153.88Z" stroke-width="1.55"/>
+                <path d="M160 155.8L164.2 160L160 164.2L155.8 160Z" fill="#e5b978" stroke="none"/>
+                <path d="M196.77 196.77L211.12 198.68L213.03 213.03L198.68 211.12Z" stroke-width="1.45"/>
+                <path d="M123.23 196.77L121.32 211.12L106.97 213.03L108.88 198.68Z" stroke-width="1.45"/>
+                <path d="M123.23 123.23L108.88 121.32L106.97 106.97L121.32 108.88Z" stroke-width="1.45"/>
+                <path d="M196.77 123.23L198.68 108.88L213.03 106.97L211.12 121.32Z" stroke-width="1.45"/>
+                <path d="M177 78L166.84 80.83L172.02 90.02L162.83 84.84L160 95L157.17 84.84L147.98 90.02L153.16 80.83L143 78L153.16 75.17L147.98 65.98L157.17 71.16L160 61L162.83 71.16L172.02 65.98L166.84 75.17Z" stroke-width="1.35"/>
+                <path d="M259 160L248.84 162.83L254.02 172.02L244.83 166.84L242 177L239.17 166.84L229.98 172.02L235.16 162.83L225 160L235.16 157.17L229.98 147.98L239.17 153.16L242 143L244.83 153.16L254.02 147.98L248.84 157.17Z" stroke-width="1.35"/>
+                <path d="M177 242L166.84 244.83L172.02 254.02L162.83 248.84L160 259L157.17 248.84L147.98 254.02L153.16 244.83L143 242L153.16 239.17L147.98 229.98L157.17 235.16L160 225L162.83 235.16L172.02 229.98L166.84 239.17Z" stroke-width="1.35"/>
+                <path d="M95 160L84.84 162.83L90.02 172.02L80.83 166.84L78 177L75.17 166.84L65.98 172.02L71.16 162.83L61 160L71.16 157.17L65.98 147.98L75.17 153.16L78 143L80.83 153.16L90.02 147.98L84.84 157.17Z" stroke-width="1.35"/>
+                <path d="M0 -14L14 0L0 14L-14 0Z" stroke-width="1.55"/>
+                <path d="M0 -5.2L5.2 0L0 5.2L-5.2 0Z" fill="#e5b978" stroke="none"/>
+                <path d="M14 0L58 0" stroke-width="1.65"/>
+                <path d="M43 -21L58 -21L58 21L43 21" stroke-width="1.55"/>
+                <path d="M0 14L0 58" stroke-width="1.65"/>
+                <path d="M21 43L21 58L-21 58L-21 43" stroke-width="1.55"/>
+                <path d="M0 306L14 320L0 334L-14 320Z" stroke-width="1.55"/>
+                <path d="M0 314.8L5.2 320L0 325.2L-5.2 320Z" fill="#e5b978" stroke="none"/>
+                <path d="M0 306L0 262" stroke-width="1.65"/>
+                <path d="M-21 277L-21 262L21 262L21 277" stroke-width="1.55"/>
+                <path d="M14 320L58 320" stroke-width="1.65"/>
+                <path d="M43 299L58 299L58 341L43 341" stroke-width="1.55"/>
+                <path d="M320 -14L334 0L320 14L306 0Z" stroke-width="1.55"/>
+                <path d="M320 -5.2L325.2 0L320 5.2L314.8 0Z" fill="#e5b978" stroke="none"/>
+                <path d="M320 14L320 58" stroke-width="1.65"/>
+                <path d="M341 43L341 58L299 58L299 43" stroke-width="1.55"/>
+                <path d="M306 0L262 0" stroke-width="1.65"/>
+                <path d="M277 21L262 21L262 -21L277 -21" stroke-width="1.55"/>
+                <path d="M320 306L334 320L320 334L306 320Z" stroke-width="1.55"/>
+                <path d="M320 314.8L325.2 320L320 325.2L314.8 320Z" fill="#e5b978" stroke="none"/>
+                <path d="M320 306L320 262" stroke-width="1.65"/>
+                <path d="M299 277L299 262L341 262L341 277" stroke-width="1.55"/>
+                <path d="M306 320L262 320" stroke-width="1.65"/>
+                <path d="M277 341L262 341L262 299L277 299" stroke-width="1.55"/>
+              </g>
+            </g>
+          </g>
+        </defs>
+        <use href="#tn03-tile" x="0" y="0"/>
+        <use href="#tn03-tile" x="525" y="0"/>
+        <use href="#tn03-tile" x="1050" y="0"/>
+        <use href="#tn03-tile" x="1575" y="0"/>
+        <use href="#tn03-tile" x="0" y="525"/>
+        <use href="#tn03-tile" x="525" y="525"/>
+        <use href="#tn03-tile" x="1050" y="525"/>
+        <use href="#tn03-tile" x="1575" y="525"/>
+        <use href="#tn03-tile" x="0" y="1050"/>
+        <use href="#tn03-tile" x="525" y="1050"/>
+        <use href="#tn03-tile" x="1050" y="1050"/>
+        <use href="#tn03-tile" x="1575" y="1050"/>
+        <use href="#tn03-tile" x="0" y="1575"/>
+        <use href="#tn03-tile" x="525" y="1575"/>
+        <use href="#tn03-tile" x="1050" y="1575"/>
+        <use href="#tn03-tile" x="1575" y="1575"/>
+        <use href="#tn03-tile" x="0" y="2100"/>
+        <use href="#tn03-tile" x="525" y="2100"/>
+        <use href="#tn03-tile" x="1050" y="2100"/>
+        <use href="#tn03-tile" x="1575" y="2100"/>
+        <use href="#tn03-tile" x="0" y="2625"/>
+        <use href="#tn03-tile" x="525" y="2625"/>
+        <use href="#tn03-tile" x="1050" y="2625"/>
+        <use href="#tn03-tile" x="1575" y="2625"/>
+      </svg>
 
       <!-- ============ ĐẦU TRANG ============ -->
       <header class="masthead">
@@ -704,54 +899,51 @@ body {
         </div>
       </header>
 
-      <!-- ============ CHƯƠNG 01 — HẠT DẺ CAO BẰNG (2 MÓN) ============ -->
+      <!-- ============ CHƯƠNG 01 — HẠT DẺ CAO BẰNG (1 CỘT NGUYÊN LIỆU + 2 THẺ MÓN) ============ -->
       <section class="chapter" aria-labelledby="chapter-01-title">
         <img class="chapter-art chapter-art--hat-de" src="assets/lineart-hat-de.png" width="724" height="639"
              alt="" aria-hidden="true">
 
-        <div class="chapter-intro">
-          <div class="chapter-hero">
-            <img class="od-media" src="assets/hero-chestnut-feature.png" width="1350" height="900"
-                 alt="Hạt dẻ Cao Bằng vỏ nâu bóng đổ tràn từ chiếc giỏ tre đan">
-          </div>
-          <div class="chapter-story">
-            <div class="chapter-eyebrow">
-              <span class="chapter-num" aria-hidden="true">01</span>
-              <span class="chapter-kicker">Nguyên liệu bản địa · Mùa thu</span>
+        <div class="chapter-grid">
+          <div class="chapter-feature">
+            <div class="chapter-hero">
+              <img class="od-media" src="assets/hero-chestnut-feature.png" width="1350" height="900"
+                   alt="Hạt dẻ Cao Bằng vỏ nâu bóng đổ tràn từ chiếc giỏ tre đan">
             </div>
-            <h2 class="chapter-name" id="chapter-01-title">HẠT DẺ CAO BẰNG</h2>
-            <p class="chapter-poetic">Hương bùi ấm mộc mạc của núi rừng.</p>
-            <p class="chapter-desc">Hạt dẻ rang xay mịn, nền béo bùi cho cà phê và matcha.</p>
+            <div class="chapter-story">
+              <div class="chapter-index">
+                <span class="chapter-num" aria-hidden="true">01</span>
+                <span class="chapter-rule" aria-hidden="true"></span>
+              </div>
+              <h2 class="chapter-name" id="chapter-01-title">HẠT DẺ<br>CAO BẰNG</h2>
+              <p class="chapter-poetic">Hương bùi ấm mộc&nbsp;mạc của núi&nbsp;rừng.</p>
+              <p class="chapter-desc">Hạt dẻ rang, xay&nbsp;mịn làm nền béo&nbsp;bùi.</p>
+            </div>
           </div>
-        </div>
 
-        <div class="cards od-grid">
           <article class="card">
             <div class="card-media">
-              <img class="od-media" src="assets/shot-chestnut-coffee.png" width="2320" height="2160"
-                   alt="Ly Cà phê hạt dẻ đá phân tầng giữa lớp kem sữa hạt dẻ và cà phê nâu">
+              <img class="od-media" src="assets/shot-chestnut-coffee-v2.jpg" width="1015" height="945"
+                   alt="Tách gốm Cà phê hạt dẻ với viên đá hoa hồng phủ bột cacao đặt trên đĩa sứ tối cùng ba hạt dẻ Cao Bằng">
             </div>
             <div class="card-body">
-              <h3 class="dish-name">Cà phê hạt dẻ</h3>
-              <p class="dish-en">Chestnut Coffee</p>
-              <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Robusta đậm vị quyện kem hạt dẻ rang, hậu ngọt dịu.</p>
-              <div class="dish-footer">
-                <div class="dish-price-row">
-                  <span class="dish-tag">Đậm vị · Bùi thơm</span>
-                  <span class="dish-price od-nowrap">55K</span>
+              <div class="dish-main-row">
+                <div class="dish-titles">
+                  <h3 class="dish-name">Cà phê hạt dẻ</h3>
+                  <p class="dish-en">Chestnut Coffee</p>
                 </div>
-                <div class="dish-option">
-                  <span class="dish-option-label">
-                    <svg class="od-icon od-icon--warm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
-                      <path d="M12 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
-                      <path d="M17 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
-                    </svg>
-                    Làm nóng · <em class="dish-option-en">Hot</em>
-                  </span>
-                  <span class="dish-option-price od-nowrap">+5K</span>
-                </div>
+                <span class="dish-price od-nowrap">55</span>
+              </div>
+              <div class="dish-option">
+                <span class="dish-option-label">
+                  <svg class="od-icon od-icon--warm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                    <path d="M12 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                    <path d="M17 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                  </svg>
+                  Làm nóng · <em class="dish-option-en">Hot</em>
+                </span>
+                <span class="dish-option-price od-nowrap">+5</span>
               </div>
             </div>
           </article>
@@ -762,26 +954,23 @@ body {
                    alt="Ly Matcha hạt dẻ với lớp matcha xanh mịn trên nền sữa hạt dẻ">
             </div>
             <div class="card-body">
-              <h3 class="dish-name">Matcha hạt dẻ</h3>
-              <p class="dish-en">Chestnut Matcha</p>
-              <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Matcha đánh mịn trên nền sữa hạt dẻ béo bùi.</p>
-              <div class="dish-footer">
-                <div class="dish-price-row">
-                  <span class="dish-tag">Êm dịu · Béo thơm</span>
-                  <span class="dish-price od-nowrap">60K</span>
+              <div class="dish-main-row">
+                <div class="dish-titles">
+                  <h3 class="dish-name">Matcha hạt dẻ</h3>
+                  <p class="dish-en">Chestnut Matcha</p>
                 </div>
-                <div class="dish-option">
-                  <span class="dish-option-label">
-                    <svg class="od-icon od-icon--warm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
-                      <path d="M12 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
-                      <path d="M17 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
-                    </svg>
-                    Làm nóng · <em class="dish-option-en">Hot</em>
-                  </span>
-                  <span class="dish-option-price od-nowrap">+5K</span>
-                </div>
+                <span class="dish-price od-nowrap">60</span>
+              </div>
+              <div class="dish-option">
+                <span class="dish-option-label">
+                  <svg class="od-icon od-icon--warm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                    <path d="M12 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                    <path d="M17 18c-1.4-2-1.4-4 0-6s1.4-4 0-6"/>
+                  </svg>
+                  Làm nóng · <em class="dish-option-en">Hot</em>
+                </span>
+                <span class="dish-option-price od-nowrap">+5</span>
               </div>
             </div>
           </article>
@@ -793,81 +982,72 @@ body {
         <span class="divider-mark"></span>
       </div>
 
-      <!-- ============ CHƯƠNG 02 — MÁC KHAM RỪNG ĐÁ (3 MÓN) ============ -->
-      <section class="chapter chapter--reverse" aria-labelledby="chapter-02-title">
+      <!-- ============ CHƯƠNG 02 — MÁC KHAM RỪNG ĐÁ (DẢI DẪN 2+1 + 3 THẺ MÓN) ============ -->
+      <section class="chapter chapter--trio" aria-labelledby="chapter-02-title">
         <img class="chapter-art chapter-art--mac-kham" src="assets/lineart-mac-kham.png" width="967" height="829"
              alt="" aria-hidden="true">
 
-        <div class="chapter-intro">
+        <div class="chapter-banner">
+          <div class="chapter-story">
+            <div class="chapter-index">
+              <span class="chapter-num" aria-hidden="true">02</span>
+              <span class="chapter-rule" aria-hidden="true"></span>
+            </div>
+            <h2 class="chapter-name" id="chapter-02-title">MÁC KHAM RỪNG ĐÁ</h2>
+            <p class="chapter-poetic">Chua thanh dịu nhẹ, hậu ngọt sâu.</p>
+            <p class="chapter-desc">Quả rừng sườn núi đá, ba cách thưởng thức.</p>
+          </div>
           <div class="chapter-hero">
             <img class="od-media" src="assets/hero-mac-kham.png" width="1500" height="1000"
                  alt="Quả mác kham vỏ xanh trong đựng trong bát thuỷ tinh bên cành lá tươi">
           </div>
-          <div class="chapter-story">
-            <div class="chapter-eyebrow">
-              <span class="chapter-num" aria-hidden="true">02</span>
-              <span class="chapter-kicker">Quả rừng Cao Bằng · Thanh mát</span>
-            </div>
-            <h2 class="chapter-name" id="chapter-02-title">MÁC KHAM RỪNG ĐÁ</h2>
-            <p class="chapter-poetic">Chua thanh dịu nhẹ, hậu ngọt sâu.</p>
-            <p class="chapter-desc">Quả rừng chua thanh — vào cold brew, trà và nước ép.</p>
-          </div>
         </div>
 
-        <div class="cards cards--trio od-grid">
-          <article class="card">
+        <div class="cards od-grid">
+          <article class="card card--compact">
             <div class="card-media">
               <img class="od-media" src="assets/shot-mac-kham-coldbrew.png" width="2320" height="2160"
                    alt="Ly Cold brew mác kham xếp lớp: cà phê ủ lạnh nâu sẫm trên nền nước mác kham vàng">
             </div>
             <div class="card-body">
-              <h3 class="dish-name">Cold brew mác kham</h3>
-              <p class="dish-en">Mác Kham Cold Brew</p>
-              <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Cà phê ủ lạnh xếp lớp trên nền mác kham chua thanh.</p>
-              <div class="dish-footer">
-                <div class="dish-price-row">
-                  <span class="dish-tag">Ủ lạnh</span>
-                  <span class="dish-price od-nowrap">50K</span>
+              <div class="dish-main-row">
+                <div class="dish-titles">
+                  <h3 class="dish-name">Cold brew mác kham</h3>
+                  <p class="dish-en">Mác Kham Cold Brew</p>
                 </div>
+                <span class="dish-price od-nowrap">50</span>
               </div>
             </div>
           </article>
 
-          <article class="card">
+          <article class="card card--compact">
             <div class="card-media">
               <img class="od-media" src="assets/shot-mac-kham-tea.png" width="2320" height="2160"
                    alt="Ly Trà mác kham đá màu hổ phách sáng">
             </div>
             <div class="card-body">
-              <h3 class="dish-name">Trà mác kham</h3>
-              <p class="dish-en">Mác Kham Tea</p>
-              <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Trà nhài thơm nhẹ quyện vị chua dịu của mác kham.</p>
-              <div class="dish-footer">
-                <div class="dish-price-row">
-                  <span class="dish-tag">Thanh mát</span>
-                  <span class="dish-price od-nowrap">50K</span>
+              <div class="dish-main-row">
+                <div class="dish-titles">
+                  <h3 class="dish-name">Trà mác kham</h3>
+                  <p class="dish-en">Mác Kham Tea</p>
                 </div>
+                <span class="dish-price od-nowrap">50</span>
               </div>
             </div>
           </article>
 
-          <article class="card">
-            <div class="card-media">
+          <article class="card card--compact">
+            <div class="card-media card-media--juice">
               <img class="od-media" src="assets/shot-mac-kham-juice.png" width="2320" height="2160"
                    alt="Ly Nước ép mác kham màu vàng chanh mát lạnh">
             </div>
             <div class="card-body">
-              <h3 class="dish-name">Nước ép mác kham</h3>
-              <p class="dish-en">Mác Kham Juice</p>
-              <div class="dish-accent" aria-hidden="true"></div>
-              <p class="dish-story">Ép tươi, chua thanh, hậu ngọt mát dần.</p>
-              <div class="dish-footer">
-                <div class="dish-price-row">
-                  <span class="dish-tag">Ép tươi</span>
-                  <span class="dish-price od-nowrap">45K</span>
+              <div class="dish-main-row">
+                <div class="dish-titles">
+                  <h3 class="dish-name">Nước ép mác kham</h3>
+                  <p class="dish-en">Mác Kham Juice</p>
                 </div>
+                <span class="dish-price od-nowrap">45</span>
               </div>
             </div>
           </article>
